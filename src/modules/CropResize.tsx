@@ -1,0 +1,268 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import toast from 'react-hot-toast';
+import { Check } from 'lucide-react';
+import { ToolShell, ToolGrid } from '@/components/layout/ToolShell';
+import { Dropzone } from '@/components/ui/Dropzone';
+import { Button } from '@/components/ui/Button';
+import { GlassCard } from '@/components/ui/GlassCard';
+import { ResultPanel } from '@/components/ui/ResultPanel';
+import { useImageUpload } from '@/hooks/useImageUpload';
+import { cropImage } from '@/lib/image';
+import { ASPECT_PRESETS, SOCIAL_PRESETS } from '@/lib/presets';
+import { moduleBySlug } from '@/lib/modules';
+import { cn } from '@/lib/cn';
+import type { Crop, ProcessedResult } from '@/types';
+
+const meta = moduleBySlug('crop-resize')!;
+
+export function CropResize() {
+  const { images, addFiles, clear } = useImageUpload();
+  const source = images[0];
+  const [ratio, setRatio] = useState<number | null>(null);
+  const [crop, setCrop] = useState<Crop>({ x: 0, y: 0, width: 0, height: 0 });
+  const [result, setResult] = useState<ProcessedResult | null>(null);
+  const [busy, setBusy] = useState(false);
+  const imgRef = useRef<HTMLImageElement>(null);
+  const [display, setDisplay] = useState({ w: 0, h: 0 });
+  const drag = useRef<{ mode: string; sx: number; sy: number; start: Crop } | null>(null);
+
+  // Initialize crop to centered 80% when image loads or ratio changes.
+  useEffect(() => {
+    if (!source) return;
+    const { width, height } = source;
+    let cw = width * 0.8;
+    let ch = height * 0.8;
+    if (ratio) {
+      if (cw / ch > ratio) cw = ch * ratio;
+      else ch = cw / ratio;
+    }
+    setCrop({ x: (width - cw) / 2, y: (height - ch) / 2, width: cw, height: ch });
+  }, [source, ratio]);
+
+  const scale = useMemo(
+    () => (source && display.w ? display.w / source.width : 1),
+    [source, display.w],
+  );
+
+  const onImgLoad = () => {
+    if (imgRef.current) {
+      setDisplay({ w: imgRef.current.clientWidth, h: imgRef.current.clientHeight });
+    }
+  };
+
+  useEffect(() => {
+    const handler = () => onImgLoad();
+    window.addEventListener('resize', handler);
+    return () => window.removeEventListener('resize', handler);
+  }, []);
+
+  const startDrag = (mode: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    drag.current = { mode, sx: e.clientX, sy: e.clientY, start: { ...crop } };
+  };
+
+  useEffect(() => {
+    const move = (e: MouseEvent) => {
+      if (!drag.current || !source) return;
+      const { mode, sx, sy, start } = drag.current;
+      const dx = (e.clientX - sx) / scale;
+      const dy = (e.clientY - sy) / scale;
+      let { x, y, width, height } = start;
+      const W = source.width;
+      const H = source.height;
+
+      if (mode === 'move') {
+        x = Math.max(0, Math.min(W - width, start.x + dx));
+        y = Math.max(0, Math.min(H - height, start.y + dy));
+      } else {
+        if (mode.includes('e')) width = start.width + dx;
+        if (mode.includes('s')) height = start.height + dy;
+        if (mode.includes('w')) {
+          width = start.width - dx;
+          x = start.x + dx;
+        }
+        if (mode.includes('n')) {
+          height = start.height - dy;
+          y = start.y + dy;
+        }
+        if (ratio) {
+          if (mode.includes('e') || mode.includes('w')) height = width / ratio;
+          else width = height * ratio;
+        }
+        width = Math.max(20, width);
+        height = Math.max(20, height);
+        x = Math.max(0, Math.min(x, W - width));
+        y = Math.max(0, Math.min(y, H - height));
+      }
+      setCrop({ x, y, width, height });
+    };
+    const up = () => (drag.current = null);
+    window.addEventListener('mousemove', move);
+    window.addEventListener('mouseup', up);
+    return () => {
+      window.removeEventListener('mousemove', move);
+      window.removeEventListener('mouseup', up);
+    };
+  }, [scale, ratio, source]);
+
+  const apply = async () => {
+    if (!source) return;
+    setBusy(true);
+    try {
+      const res = await cropImage(source.url, {
+        x: Math.round(crop.x),
+        y: Math.round(crop.y),
+        width: Math.round(crop.width),
+        height: Math.round(crop.height),
+      });
+      setResult(res);
+      toast.success('Cropped!');
+    } catch {
+      toast.error('Crop failed.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const reset = () => {
+    clear();
+    setResult(null);
+  };
+
+  const handles = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'];
+
+  return (
+    <ToolShell {...meta}>
+      {!source ? (
+        <GlassCard>
+          <Dropzone onFiles={addFiles} />
+        </GlassCard>
+      ) : result ? (
+        <GlassCard className="mx-auto max-w-3xl">
+          <ResultPanel result={result} onReset={reset} originalSize={source.size} />
+        </GlassCard>
+      ) : (
+        <ToolGrid>
+          <div className="flex flex-col gap-4">
+            <GlassCard>
+              <h3 className="label">Aspect ratio</h3>
+              <div className="grid grid-cols-2 gap-2">
+                {ASPECT_PRESETS.map((p) => (
+                  <button
+                    key={p.label}
+                    onClick={() => setRatio(p.ratio)}
+                    className={cn(
+                      'rounded-xl border px-3 py-2 text-sm font-semibold transition',
+                      ratio === p.ratio
+                        ? 'border-brand-500 bg-brand-500/10 text-brand-600 dark:text-brand-300'
+                        : 'border-slate-200 hover:bg-slate-500/5 dark:border-white/10',
+                    )}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </GlassCard>
+
+            <GlassCard>
+              <h3 className="label">Social presets</h3>
+              <div className="flex flex-wrap gap-2">
+                {SOCIAL_PRESETS.slice(0, 6).map((s) => (
+                  <button
+                    key={s.label}
+                    onClick={() => setRatio(s.width / s.height)}
+                    className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold transition hover:bg-slate-500/5 dark:border-white/10"
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+            </GlassCard>
+
+            <GlassCard>
+              <h3 className="label">Crop dimensions (px)</h3>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="label">Width</label>
+                  <input
+                    type="number"
+                    className="input"
+                    value={Math.round(crop.width)}
+                    onChange={(e) =>
+                      setCrop((c) => ({ ...c, width: Number(e.target.value) }))
+                    }
+                  />
+                </div>
+                <div>
+                  <label className="label">Height</label>
+                  <input
+                    type="number"
+                    className="input"
+                    value={Math.round(crop.height)}
+                    onChange={(e) =>
+                      setCrop((c) => ({ ...c, height: Number(e.target.value) }))
+                    }
+                  />
+                </div>
+              </div>
+              <Button onClick={apply} loading={busy} className="mt-4 w-full">
+                <Check className="h-4 w-4" /> Apply crop
+              </Button>
+            </GlassCard>
+          </div>
+
+          <GlassCard className="flex items-center justify-center">
+            <div className="relative inline-block max-w-full">
+              <img
+                ref={imgRef}
+                src={source.url}
+                alt={source.name}
+                onLoad={onImgLoad}
+                className="max-h-[520px] w-auto max-w-full select-none rounded-xl"
+                draggable={false}
+              />
+              {/* Dim overlay */}
+              <div
+                className="absolute cursor-move rounded-sm shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] outline-dashed outline-2 outline-white"
+                style={{
+                  left: crop.x * scale,
+                  top: crop.y * scale,
+                  width: crop.width * scale,
+                  height: crop.height * scale,
+                }}
+                onMouseDown={startDrag('move')}
+              >
+                {/* Rule-of-thirds */}
+                <div className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3">
+                  {Array.from({ length: 9 }).map((_, i) => (
+                    <div key={i} className="border border-white/20" />
+                  ))}
+                </div>
+                {/* Handles */}
+                {handles.map((h) => (
+                  <span
+                    key={h}
+                    onMouseDown={startDrag(h)}
+                    className={cn(
+                      'absolute h-3 w-3 rounded-full border-2 border-brand-500 bg-white',
+                      h.includes('n') && '-top-1.5',
+                      h.includes('s') && '-bottom-1.5',
+                      h.includes('e') && '-right-1.5',
+                      h.includes('w') && '-left-1.5',
+                      h === 'n' && 'left-1/2 -translate-x-1/2',
+                      h === 's' && 'left-1/2 -translate-x-1/2',
+                      h === 'e' && 'top-1/2 -translate-y-1/2',
+                      h === 'w' && 'top-1/2 -translate-y-1/2',
+                      h.length === 2 ? 'cursor-nwse-resize' : 'cursor-ns-resize',
+                    )}
+                  />
+                ))}
+              </div>
+            </div>
+          </GlassCard>
+        </ToolGrid>
+      )}
+    </ToolShell>
+  );
+}

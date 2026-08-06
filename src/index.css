@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply font-sans antialiased text-slate-800 dark:text-slate-100;
+  margin: 0;
+}
+
+/* App background — animated aurora gradient */
+.app-bg {
+  @apply bg-slate-50 dark:bg-[#0a0b14];
+  position: relative;
+  isolation: isolate;
+}
+.app-bg::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(60% 50% at 12% 10%, rgba(99, 102, 241, 0.18), transparent 60%),
+    radial-gradient(55% 45% at 88% 8%, rgba(34, 211, 238, 0.16), transparent 60%),
+    radial-gradient(50% 50% at 75% 95%, rgba(168, 85, 247, 0.14), transparent 60%);
+  pointer-events: none;
+}
+.app-bg::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: 36px 36px;
+  @apply bg-grid-light dark:bg-grid-dark;
+  pointer-events: none;
+  mask-image: radial-gradient(circle at 50% 30%, black, transparent 85%);
+}
+
+/* Glassmorphism */
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/40 bg-white/60 shadow-xl backdrop-blur-xl
+      dark:border-white/10 dark:bg-white/[0.04];
+  }
+  .glass-soft {
+    @apply rounded-2xl border border-white/30 bg-white/40 backdrop-blur-md
+      dark:border-white/5 dark:bg-white/[0.02];
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r
+      from-brand-600 to-accent-500 px-4 py-2.5 text-sm font-semibold text-white
+      shadow-glow transition active:scale-[0.98] disabled:cursor-not-allowed
+      disabled:opacity-50 hover:brightness-110;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200
+      bg-white/70 px-4 py-2.5 text-sm font-semibold text-slate-700 transition
+      hover:bg-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50
+      dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:bg-white/10;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-200 bg-white/70 px-3 py-2 text-sm
+      outline-none transition focus:border-brand-400 focus:ring-2 focus:ring-brand-400/30
+      dark:border-white/10 dark:bg-white/5 dark:text-slate-100;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-500
+      dark:text-slate-400;
+  }
+}
+
+/* Range slider */
+input[type='range'] {
+  @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-slate-200 dark:bg-white/10;
+  accent-color: #6366f1;
+}
+
+/* Checkerboard for transparency preview */
+.checkerboard {
+  background-image:
+    linear-gradient(45deg, #cbd5e1 25%, transparent 25%),
+    linear-gradient(-45deg, #cbd5e1 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #cbd5e1 75%),
+    linear-gradient(-45deg, transparent 75%, #cbd5e1 75%);
+  background-size: 20px 20px;
+  background-position: 0 0, 0 10px, 10px -10px, -10px 0px;
+  background-color: #f1f5f9;
+}
+.dark .checkerboard {
+  background-image:
+    linear-gradient(45deg, #334155 25%, transparent 25%),
+    linear-gradient(-45deg, #334155 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #334155 75%),
+    linear-gradient(-45deg, transparent 75%, #334155 75%);
+  background-color: #1e293b;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-300 dark:bg-white/10;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
