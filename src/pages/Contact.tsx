@@ -1,14 +1,17 @@
-import { useState } from 'react';
+import { useState, type FormEvent } from 'react';
 import toast from 'react-hot-toast';
 import { Github, Mail, MessageSquare } from 'lucide-react';
 import { PageShell } from '@/components/layout/PageShell';
+import { submitToWeb3Forms } from '@/lib/web3forms';
+
+const CONTACT_EMAIL = 'shifaarif586@gmail.com';
 
 const CHANNELS = [
   {
     icon: Mail,
     label: 'Email',
-    value: 'hello@pixelforge.app',
-    href: 'mailto:hello@pixelforge.app',
+    value: CONTACT_EMAIL,
+    href: `mailto:${CONTACT_EMAIL}`,
   },
   { icon: Github, label: 'GitHub issues', value: 'Report a bug', href: 'https://github.com' },
   { icon: MessageSquare, label: 'Feedback', value: 'Feature requests welcome', href: null },
@@ -16,6 +19,32 @@ const CHANNELS = [
 
 export function Contact() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
+
+  const submit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = Object.fromEntries(new FormData(form));
+
+    setSending(true);
+    try {
+      await submitToWeb3Forms({
+        subject: `PixelForge contact — ${data.name || 'no name'}`,
+        from_name: 'PixelForge contact form',
+        name: String(data.name ?? ''),
+        email: String(data.email ?? ''),
+        message: String(data.message ?? ''),
+        botcheck: String(data.botcheck ?? ''),
+      });
+      setSent(true);
+      form.reset();
+      toast.success('Message sent — we will get back to you.');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'That did not go through.');
+    } finally {
+      setSending(false);
+    }
+  };
 
   return (
     <PageShell
@@ -53,12 +82,10 @@ export function Contact() {
         })}
       </div>
 
+      {/* Typing again means a new message, so drop the "sent" confirmation. */}
       <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          setSent(true);
-          toast.success('Thanks — your message is ready to send.');
-        }}
+        onSubmit={submit}
+        onInput={() => sent && setSent(false)}
         className="space-y-4"
       >
         <div className="grid gap-4 sm:grid-cols-2">
@@ -66,7 +93,7 @@ export function Contact() {
             <label className="label" htmlFor="name">
               Name
             </label>
-            <input id="name" required className="input" placeholder="Jane Doe" />
+            <input id="name" name="name" required className="input" placeholder="Jane Doe" />
           </div>
           <div>
             <label className="label" htmlFor="email">
@@ -74,6 +101,7 @@ export function Contact() {
             </label>
             <input
               id="email"
+              name="email"
               type="email"
               required
               className="input"
@@ -87,14 +115,26 @@ export function Contact() {
           </label>
           <textarea
             id="message"
+            name="message"
             required
             rows={5}
             className="input resize-y"
             placeholder="Tell us what's on your mind…"
           />
         </div>
-        <button type="submit" className="btn-primary">
-          {sent ? 'Message sent' : 'Send message'}
+
+        {/* Honeypot: invisible to people, irresistible to bots. */}
+        <input
+          type="text"
+          name="botcheck"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
+
+        <button type="submit" disabled={sending} className="btn-primary">
+          {sending ? 'Sending…' : sent ? 'Message sent' : 'Send message'}
         </button>
         <p className="text-xs text-slate-400">
           This form does not upload your images or any file — it only sends the text above.

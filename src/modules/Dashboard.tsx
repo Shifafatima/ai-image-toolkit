@@ -8,6 +8,7 @@ import { GlassCard } from '@/components/ui/GlassCard';
 import { BackgroundRemoverWorkspace } from '@/components/bg/BackgroundRemoverWorkspace';
 import { DemoVideo } from '@/components/home/DemoVideo';
 import { FaqAccordion } from '@/components/home/FaqAccordion';
+import { FeedbackSection } from '@/components/home/FeedbackSection';
 import { ShowcaseCard } from '@/components/home/ShowcaseCard';
 import { cn } from '@/lib/cn';
 
@@ -384,6 +385,18 @@ export function Dashboard() {
             </Link>
           </div>
         </div>
+      </section>
+
+      {/* ── Feedback, and a tip jar for anyone who wants to ────────────── */}
+      <section className="mb-16">
+        <SectionHeading
+          eyebrow="Your turn"
+          title="Tell us how it went"
+          subtitle="This is built and maintained by one person. Feedback shapes what gets fixed next — and tips are welcome, never expected."
+        />
+        <Reveal>
+          <FeedbackSection />
+        </Reveal>
       </section>
 
       {/* ── Closing CTA ────────────────────────────────────────────────── */}
