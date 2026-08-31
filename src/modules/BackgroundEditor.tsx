@@ -10,6 +10,7 @@ import { Spinner } from '@/components/ui/Progress';
 import { ResultPanel } from '@/components/ui/ResultPanel';
 import { useImageUpload } from '@/hooks/useImageUpload';
 import { applyBackground, loadImageElement } from '@/lib/image';
+import { removeImageBackground } from '@/lib/bgRemoval';
 import { GRADIENT_PRESETS, SOLID_COLORS } from '@/lib/presets';
 import { moduleBySlug } from '@/lib/modules';
 import { cn } from '@/lib/cn';
@@ -41,8 +42,10 @@ export function BackgroundEditor() {
       setBusy(true);
       setStage('Isolating subject with AI…');
       try {
-        const { removeBackground } = await import('@imgly/background-removal');
-        const blob = await removeBackground(source.file);
+        // Go through the shared pipeline, not @imgly directly: it self-hosts
+        // the model and — critically here — refines the cutout's edges. A soft
+        // halo is far more obvious once you composite onto a new background.
+        const blob = await removeImageBackground(source.file, (label) => setStage(label));
         if (!cancelled) setCutout(URL.createObjectURL(blob));
       } catch {
         if (!cancelled) toast.error('Could not isolate subject.');

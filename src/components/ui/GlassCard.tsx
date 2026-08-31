@@ -21,7 +21,7 @@ export function GlassCard({ children, className, hover = false, delay = 0 }: Pro
         className,
       )}
     >
-      {children}
+      {children} 
     </motion.div>
-  );
+  ); 
 }

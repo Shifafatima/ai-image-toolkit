@@ -9,6 +9,8 @@ interface Props {
   compact?: boolean;
   label?: string;
   hint?: string;
+  /** Extra classes on the drop target — e.g. `flex-1` to fill a taller card. */
+  className?: string;
 }
 
 export function Dropzone({
@@ -17,6 +19,7 @@ export function Dropzone({
   compact = false,
   label,
   hint,
+  className,
 }: Props) {
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     accept: { 'image/*': [] },
@@ -33,6 +36,7 @@ export function Dropzone({
         isDragActive
           ? 'border-brand-500 bg-brand-500/10 shadow-glow'
           : 'border-slate-300 bg-white/40 hover:border-brand-400 hover:bg-white/60 dark:border-white/15 dark:bg-white/[0.02] dark:hover:border-brand-400/60',
+        className,
       )}
     >
       <input {...getInputProps()} />

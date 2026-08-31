@@ -114,3 +114,79 @@ input[type='range'] {
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* Use-case showcase cards: the background layer wipes away on hover or keyboard
+   focus, leaving the subject standing on the transparency checkerboard.
+   Touch devices, which have no hover, get a static 50/50 split instead. */
+.cutout-wipe {
+  clip-path: inset(0 0 0 0%);
+  transition: clip-path 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cutout-card:hover .cutout-wipe,
+.cutout-card:focus .cutout-wipe {
+  clip-path: inset(0 0 0 100%);
+}
+
+.cutout-edge {
+  left: 0;
+  opacity: 0;
+}
+.cutout-card:hover .cutout-edge,
+.cutout-card:focus .cutout-edge {
+  animation: cutout-sweep 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes cutout-sweep {
+  0% {
+    left: 0%;
+    opacity: 0;
+  }
+  12%,
+  88% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0;
+  }
+}
+
+.cutout-before,
+.cutout-after,
+.cutout-hint {
+  transition: opacity 0.3s ease;
+}
+.cutout-after {
+  opacity: 0;
+}
+.cutout-card:hover .cutout-after,
+.cutout-card:focus .cutout-after {
+  opacity: 1;
+}
+.cutout-card:hover .cutout-before,
+.cutout-card:focus .cutout-before,
+.cutout-card:hover .cutout-hint,
+.cutout-card:focus .cutout-hint {
+  opacity: 0;
+}
+
+@media (hover: none) {
+  .cutout-wipe {
+    clip-path: inset(0 0 0 50%);
+  }
+  .cutout-after {
+    opacity: 1;
+  }
+  .cutout-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cutout-wipe {
+    transition: none;
+  }
+  .cutout-card:hover .cutout-edge,
+  .cutout-card:focus .cutout-edge {
+    animation: none;
+  }
+}

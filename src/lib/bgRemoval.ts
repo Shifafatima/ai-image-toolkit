@@ -12,6 +12,7 @@
  * (fast AND it never blocks the main thread). See pickDevice().
  */
 import type { Config } from '@imgly/background-removal';
+import { refineCutout, type RefineOptions } from './matting';
 
 export type BgProgress = (stage: string, pct: number) => void;
 
@@ -173,7 +174,8 @@ function baseConfig(
       if (key.startsWith('fetch')) {
         onProgress('Loading AI model…', Math.min(70, 10 + pct * 0.6));
       } else {
-        onProgress('Removing background…', 70 + pct * 0.3);
+        // Stop short of 100 — edge refinement still has to run after this.
+        onProgress('Removing background…', 70 + pct * 0.25);
       }
     },
   };
@@ -181,12 +183,17 @@ function baseConfig(
 
 /**
  * Remove the background from an image, returning a transparent PNG blob.
- * Normalizes the input first, then tries self-hosted assets, then the CDN.
+ * Normalizes the input first, then tries self-hosted assets, then the CDN, and
+ * finally cleans up the mask's soft edges (see {@link refineCutout}).
+ *
+ * @param refine Edge-refinement overrides, or `false` to return the model's raw
+ *               mask untouched.
  */
 export async function removeImageBackground(
   input: File | Blob,
   onProgress?: BgProgress,
   quality?: BgQuality,
+  refine: RefineOptions | false = {},
 ): Promise<Blob> {
   // Normalize up front — converts AVIF/etc. to PNG and throws a friendly
   // UnsupportedImageError for anything the browser can't decode.
@@ -203,21 +210,32 @@ export async function removeImageBackground(
   const useLocal = SELF_HOSTED_QUALITIES.has(chosen) && (await localAssetsAvailable());
   const primaryPath = useLocal ? LOCAL_PUBLIC_PATH : CDN_PUBLIC_PATH;
 
+  let cutout: Blob;
   try {
-    return await removeBackground(
+    cutout = await removeBackground(
       normalized,
       baseConfig(primaryPath, device, chosen, onProgress),
     );
   } catch (err) {
     // If we were on local and it failed for any reason, try the CDN once.
-    if (useLocal) {
-      console.warn('Self-hosted model failed, retrying via CDN…', err);
-      return await removeBackground(
-        normalized,
-        baseConfig(CDN_PUBLIC_PATH, device, chosen, onProgress),
-      );
-    }
-    throw err;
+    if (!useLocal) throw err;
+    console.warn('Self-hosted model failed, retrying via CDN…', err);
+    cutout = await removeBackground(
+      normalized,
+      baseConfig(CDN_PUBLIC_PATH, device, chosen, onProgress),
+    );
+  }
+
+  if (refine === false) return cutout;
+
+  // The model hands back a soft, colour-contaminated edge; this is what turns
+  // it into a clean cutout. Never let it take the whole result down.
+  onProgress?.('Cleaning up edges…', 96);
+  try {
+    return await refineCutout(normalized, cutout, refine);
+  } catch (err) {
+    console.warn('Edge refinement failed, returning the raw cutout.', err);
+    return cutout;
   }
 }
 
