@@ -193,38 +193,16 @@ function FeedbackForm() {
         <Send className="h-4 w-4" />
         {sending ? 'Sending…' : 'Send feedback'}
       </button>
-      <p className="mt-3 text-xs text-slate-400">
-        Goes straight to our inbox. No images or files are sent — only the text above. Or
-        email{' '}
-        <a href={`mailto:${FEEDBACK_EMAIL}`} className="underline hover:text-brand-500">
-          {FEEDBACK_EMAIL}
-        </a>{' '}
-        directly.
-      </p>
     </form>
   );
 }
 
 /**
- * Hidden entirely when TIP_URL is unset, so visitors never meet a dead button.
- * During development it shows a reminder instead of vanishing silently.
+ * Hidden entirely when TIP_URL is unset — in development too, so the section
+ * looks the same here as it does live.
  */
 function TipCard() {
-  if (!TIP_URL) {
-    if (!import.meta.env.DEV) return null;
-    return (
-      <div className="glass border-dashed p-6 text-sm text-slate-500 dark:text-slate-400">
-        <p className="font-display text-base font-bold text-slate-900 dark:text-white">
-          Tip card (hidden)
-        </p>
-        <p className="mt-2">
-          Set <code className="font-mono text-xs">TIP_URL</code> in{' '}
-          <code className="font-mono text-xs">FeedbackSection.tsx</code> to show this to
-          visitors. This notice only appears while running <code>npm run dev</code>.
-        </p>
-      </div>
-    );
-  }
+  if (!TIP_URL) return null;
 
   return (
     <div className="glass flex h-full flex-col items-start gap-3 p-6 sm:p-7">

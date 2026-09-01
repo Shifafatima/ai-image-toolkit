@@ -91,3 +91,32 @@ export const SOLID_COLORS = [
   '#ec4899',
   '#8b5cf6',
 ];
+
+/**
+ * The swatch grid offered after a cutout is made. Wider than SOLID_COLORS —
+ * this one is browsed visually, so it walks the hue wheel at a few lightnesses
+ * rather than listing only the brand palette.
+ */
+export const BG_SWATCHES = [
+  '#ffffff',
+  '#f1f5f9',
+  '#94a3b8',
+  '#ef4444',
+  '#ec4899',
+  '#a21caf',
+  '#7c3aed',
+  '#4f46e5',
+  '#3b82f6',
+  '#0ea5e9',
+  '#06b6d4',
+  '#0d9488',
+  '#22c55e',
+  '#84cc16',
+  '#d9f99d',
+  '#facc15',
+  '#f59e0b',
+  '#f97316',
+  '#78350f',
+  '#1e293b',
+  '#000000',
+];

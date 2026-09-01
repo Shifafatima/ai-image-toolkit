@@ -9,13 +9,14 @@ import { BeforeAfterSlider } from '@/components/ui/BeforeAfterSlider';
 import { ResultPanel } from '@/components/ui/ResultPanel';
 import { CutoutEditor } from '@/components/ui/CutoutEditor';
 import { useImageUpload } from '@/hooks/useImageUpload';
-import { blobToResult, loadImageElement } from '@/lib/image';
+import { applyBackground, blobToResult, loadImageElement } from '@/lib/image';
 import {
   detectDevice,
   removeImageBackground,
   UnsupportedImageError,
   type BgQuality,
 } from '@/lib/bgRemoval';
+import { BackgroundPicker, type BgFill } from '@/components/bg/BackgroundPicker';
 import type { RefineOptions } from '@/lib/matting';
 import { cn } from '@/lib/cn';
 import type { ProcessedResult } from '@/types';
@@ -80,12 +81,18 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [stage, setStage] = useState('');
-  const [result, setResult] = useState<ProcessedResult | null>(null);
+  /** The transparent PNG straight out of the model — never overwritten by a
+      background choice, so swatches stay non-destructive. */
+  const [cutout, setCutout] = useState<ProcessedResult | null>(null);
+  const [bg, setBg] = useState<BgFill>(null);
+  const [composited, setComposited] = useState<ProcessedResult | null>(null);
   const [quality, setQuality] = useState<BgQuality>('balanced');
   const [edge, setEdge] = useState('clean');
   const [refining, setRefining] = useState(false);
 
   const source = images[0];
+  /** What the preview and the export panel show: the cutout, or it on a background. */
+  const result = composited ?? cutout;
 
   // Default to the model that suits this browser's inference backend.
   useEffect(() => {
@@ -113,7 +120,7 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
       );
       const img = await loadImageElement(blob);
       const res = await blobToResult(blob, img.naturalWidth, img.naturalHeight, 'png', source.name);
-      setResult(res);
+      setCutout(res);
       setProgress(100);
       toast.success('Background removed!');
     } catch (e) {
@@ -132,6 +139,40 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
     }
   };
 
+  // Re-composite whenever the cutout or the chosen background changes. The
+  // colour input fires continuously while dragging, so wait for a pause first.
+  useEffect(() => {
+    if (!cutout) return;
+    if (!bg) {
+      setComposited((prev) => {
+        if (prev) URL.revokeObjectURL(prev.url);
+        return null;
+      });
+      return;
+    }
+    let cancelled = false;
+    const timer = window.setTimeout(async () => {
+      try {
+        const res = await applyBackground(cutout.blob, bg, 'png');
+        if (cancelled) {
+          URL.revokeObjectURL(res.url);
+          return;
+        }
+        setComposited((prev) => {
+          if (prev) URL.revokeObjectURL(prev.url);
+          return { ...res, name: cutout.name };
+        });
+      } catch (e) {
+        console.error('Compositing background failed:', e);
+        toast.error('Could not apply that background.');
+      }
+    }, 120);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [cutout, bg]);
+
   const applyRefined = async (blob: Blob) => {
     if (!source) return;
     const img = await loadImageElement(blob);
@@ -142,14 +183,16 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
       'png',
       source.name,
     );
-    setResult(res);
+    setCutout(res);
     setRefining(false);
     toast.success('Cutout updated');
   };
 
   const reset = () => {
     clear();
-    setResult(null);
+    setCutout(null);
+    setComposited(null);
+    setBg(null);
     setRefining(false);
     setProgress(0);
   };
@@ -172,12 +215,12 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
         {refining && result ? (
           <CutoutEditor
             originalUrl={source.url}
-            cutoutUrl={result.url}
+            cutoutUrl={cutout!.url}
             onApply={applyRefined}
             onCancel={() => setRefining(false)}
           />
         ) : result ? (
-          <BeforeAfterSlider before={source.url} after={result.url} afterTransparent />
+          <BeforeAfterSlider before={source.url} after={result.url} afterTransparent={!bg} />
         ) : (
           <div className="checkerboard overflow-hidden rounded-2xl border border-white/20">
             <img
@@ -272,10 +315,15 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
                   <Wand2 className="h-4 w-4" /> Refine cutout
                 </Button>
               )}
+              {!refining && (
+                <div className="mb-4">
+                  <BackgroundPicker value={bg} onChange={setBg} />
+                </div>
+              )}
               <ResultPanel
                 result={result}
-                transparent
-                formats={['png', 'webp']}
+                transparent={!bg}
+                formats={bg ? ['png', 'jpeg', 'webp'] : ['png', 'webp']}
                 onReset={reset}
               />
             </>
