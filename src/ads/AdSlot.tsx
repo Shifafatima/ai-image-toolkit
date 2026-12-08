@@ -25,6 +25,9 @@ interface Props {
 export function AdSlot(props: Props) {
   const { pathname } = useLocation();
   if (!ADS_ENABLED && !SHOW_AD_PLACEHOLDERS) return null;
+  // No ad-unit ID yet for this placement: render nothing rather than an empty labelled box
+  // (Auto ads, switched on in the AdSense dashboard, can fill the page meanwhile).
+  if (ADS_ENABLED && !AD_SLOTS[props.placement]) return null;
   return <AdUnit key={pathname + props.placement} {...props} />;
 }
 
