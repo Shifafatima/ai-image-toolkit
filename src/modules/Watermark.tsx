@@ -31,7 +31,7 @@ export function Watermark() {
   const { images, addFiles, clear } = useImageUpload();
   const source = images[0];
   const [type, setType] = useState<'text' | 'logo'>('text');
-  const [text, setText] = useState('© PixelForge');
+  const [text, setText] = useState('© Lumacut');
   const [color, setColor] = useState('#ffffff');
   const [position, setPosition] = useState<WatermarkPosition>('bottom-right');
   const [opacity, setOpacity] = useState(70);

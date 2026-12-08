@@ -50,8 +50,8 @@ function FeedbackForm() {
     setSending(true);
     try {
       await submitToWeb3Forms({
-        subject: `PixelForge feedback${rating ? ` — ${rating}/5` : ''}`,
-        from_name: 'PixelForge feedback form',
+        subject: `Lumacut feedback${rating ? ` — ${rating}/5` : ''}`,
+        from_name: 'Lumacut feedback form',
         name: name.trim() || 'Anonymous',
         email: email.trim() || undefined,
         rating: rating ? `${rating}/5` : 'not rated',

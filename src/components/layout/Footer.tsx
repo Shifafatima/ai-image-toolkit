@@ -44,7 +44,7 @@ export function Footer() {
               <Sparkles className="h-5 w-5" />
             </span>
             <span className="font-display text-lg font-extrabold text-slate-900 dark:text-white">
-              Pixel<span className="text-brand-500">Forge</span>
+              Luma<span className="text-brand-500">cut</span>
             </span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-slate-400">
@@ -84,7 +84,7 @@ export function Footer() {
             Legal &amp; help
           </p>
           <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-            © {new Date().getFullYear()} PixelForge. All processing runs on your device.
+            © {new Date().getFullYear()} Lumacut. All processing runs on your device.
           </p>
           <div className="mt-4 flex flex-col gap-3">
             {LEGAL.map((l) => (

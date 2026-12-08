@@ -1,4 +1,4 @@
-# PixelForge — Launch, SEO/GEO & Ad Monetization Plan
+# Lumacut — Launch, SEO/GEO & Ad Monetization Plan
 
 ## 0. What is already done in the code
 
@@ -32,7 +32,7 @@
 
 ## 1. Domain (week 0)
 
-- **Choice:** a short, brandable `.com`, e.g. `pixelforge.app` or `pixelforgetools.com`. Exact-match names like `removebg-free.com` look spammy and cap the brand.
+- **Choice:** **`lumacuttools.com`**, registered on Cloudflare Registrar (at-cost renewals, same dashboard as hosting). The brand stays "Lumacut"; lumacut.com was already taken, and the old "PixelForge" name was dropped because every pixelforge .com variant was taken.
 - **Registrar:** **Cloudflare Registrar**, which sells at cost with no markup on renewals, or Porkbun or Namecheap. Turn on WHOIS privacy and auto-renew.
 - **Budget:** about $10–15 per year for a `.com`. `.app` and `.io` cost more.
 
@@ -51,7 +51,7 @@ The app is 100% static and all image processing runs in the visitor's browser, s
 1. Push the repo to GitHub.
 2. In Pages, connect the repo.
 3. Set the build command to `npm run build` and the output directory to `dist`.
-4. Add the env var `VITE_SITE_URL=https://www.your-domain.com`.
+4. Add the env var `VITE_SITE_URL=https://lumacuttools.com`.
 5. Add the custom domain. Redirect apex to `www`, or the reverse, but pick one and keep it.
 
 ## 3. Before launch checklist
@@ -63,7 +63,7 @@ The app is 100% static and all image processing runs in the visitor's browser, s
 
 ## 4. Get indexed (day 1)
 
-1. **Google Search Console:** verify via DNS TXT, submit `https://www.your-domain.com/sitemap.xml`, then use URL Inspection → *Request indexing* on the home page and the top 3 tools.
+1. **Google Search Console:** verify via DNS TXT, submit `https://lumacuttools.com/sitemap.xml`, then use URL Inspection → *Request indexing* on the home page and the top 3 tools.
 2. **Bing Webmaster Tools:** import from GSC in one click. Bing also feeds ChatGPT search, DuckDuckGo and Copilot, which matters for GEO.
 3. **IndexNow** (optional): Cloudflare has a one-toggle "Crawler Hints" setting that pings Bing and Yandex on changes.
 
@@ -94,7 +94,7 @@ Tool sites rank on **tool pages** and win long-tail searches with **guides**.
 - **Apply once the site has real content:** all tool pages, about 10+ guides, About, Contact, Privacy and Terms. Thin "tool-only" sites often get rejected for "low value content", so the SEO text sections and guides help here.
 - **Step-by-step (the code side is done; these are dashboard steps):**
   1. **Sign up** at adsense.google.com with the live domain.
-  2. **Copy your publisher ID** (`ca-pub-…`) into `VITE_ADSENSE_CLIENT` on your host, then redeploy. The script, verification meta and `ads.txt` appear automatically. Check `https://your-domain.com/ads.txt`.
+  2. **Copy your publisher ID** (`ca-pub-…`) into `VITE_ADSENSE_CLIENT` on your host, then redeploy. The script, verification meta and `ads.txt` appear automatically. Check `https://lumacuttools.com/ads.txt`.
   3. **Click "Request review"** in AdSense. Approval usually takes days to a few weeks.
   4. **Set up the consent message:** Privacy & messaging → European regulations → create a GDPR message. Use the **3-choice** layout (Consent / Do not consent / Manage options), add your Privacy Policy URL, and publish. Do the same for "US state regulations" if offered. The site's footer link reopens this message.
   5. **Create 3 ad units** once approved. Each should be a Display ad, Responsive, named `after-tool`, `in-content` and `home`. Put their slot IDs into `VITE_AD_SLOT_AFTER_TOOL`, `VITE_AD_SLOT_IN_CONTENT` and `VITE_AD_SLOT_HOME`, then redeploy.

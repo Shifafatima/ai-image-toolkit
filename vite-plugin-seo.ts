@@ -175,7 +175,7 @@ export function seoPrerender(siteUrl: string): Plugin {
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap(siteUrl));
       fs.writeFileSync(path.join(outDir, 'robots.txt'), robots(siteUrl));
       fs.writeFileSync(path.join(outDir, 'llms.txt'), llmsTxt(siteUrl));
-      if (siteUrl === SITE.defaultUrl) {
+      if (siteUrl.includes('example.com')) {
         this.warn(
           `VITE_SITE_URL is not set — canonical URLs and sitemap use ${siteUrl}. Set it to your real domain before deploying.`,
         );

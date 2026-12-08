@@ -17,10 +17,10 @@ import { LANDINGS } from './landings';
 export { LANDINGS };
 
 export const SITE = {
-  name: 'PixelForge',
+  name: 'Lumacut',
   tagline: 'Free AI Image Toolkit — runs 100% in your browser',
-  /** Fallback when VITE_SITE_URL is not set. Change once you buy the domain. */
-  defaultUrl: 'https://www.example.com',
+  /** Production domain; VITE_SITE_URL overrides it (e.g. for a staging deploy). */
+  defaultUrl: 'https://lumacuttools.com',
   ogImage: '/og-image.png',
   locale: 'en_US',
   twitter: '',
@@ -71,7 +71,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     description:
       'Remove the background from any photo in seconds with on-device AI. Free, no sign-up, no watermark, no upload — download a transparent PNG or WEBP.',
     h1: 'AI Background Remover',
-    intro: `PixelForge's background remover is a free online tool that automatically erases the background from a photo and exports a transparent PNG or WEBP. A segmentation model runs on your own CPU or GPU (WebGPU when available). ${PRIVACY_LINE}`,
+    intro: `Lumacut's background remover is a free online tool that automatically erases the background from a photo and exports a transparent PNG or WEBP. A segmentation model runs on your own CPU or GPU (WebGPU when available). ${PRIVACY_LINE}`,
     steps: [
       'Open the Background Remover and drop in a JPG, PNG or WEBP image.',
       'Wait a few seconds while the AI model separates the subject from the background.',
@@ -97,7 +97,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     description:
       'Crop and resize images online for free. Free-form crop, preset aspect ratios (1:1, 16:9, 4:5), social media sizes and exact pixel dimensions. No upload.',
     h1: 'Crop & Resize Image',
-    intro: `The PixelForge Crop & Resize Studio crops images freely or to a fixed aspect ratio and resizes them to exact pixel dimensions or social-media presets. ${PRIVACY_LINE}`,
+    intro: `The Lumacut Crop & Resize Studio crops images freely or to a fixed aspect ratio and resizes them to exact pixel dimensions or social-media presets. ${PRIVACY_LINE}`,
     steps: [
       'Upload a JPG, PNG or WEBP image.',
       'Pick a ratio preset (1:1, 4:5, 16:9…) or drag the crop box freely, and set a target width and height.',
@@ -119,7 +119,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     description:
       'Compress JPG, PNG and WEBP images in your browser. Adjust quality with a slider and see file-size savings live. Free, private, no upload, no limits.',
     h1: 'Image Compressor',
-    intro: `The PixelForge Image Compressor reduces the file size of JPG, PNG and WEBP images using a quality slider, showing the before/after size so you can choose the best trade-off. ${PRIVACY_LINE}`,
+    intro: `The Lumacut Image Compressor reduces the file size of JPG, PNG and WEBP images using a quality slider, showing the before/after size so you can choose the best trade-off. ${PRIVACY_LINE}`,
     steps: [
       'Upload one or more images.',
       'Choose an output format (JPG, WEBP or PNG) and drag the quality slider.',
@@ -141,7 +141,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     description:
       'Convert images between PNG, JPG and WEBP online for free. Single files or batches, converted instantly in your browser with no upload and no watermark.',
     h1: 'Image Converter (PNG, JPG, WEBP)',
-    intro: `The PixelForge Image Converter converts images between PNG, JPG (JPEG) and WEBP, one at a time or in batches. ${PRIVACY_LINE}`,
+    intro: `The Lumacut Image Converter converts images between PNG, JPG (JPEG) and WEBP, one at a time or in batches. ${PRIVACY_LINE}`,
     steps: [
       'Upload the images you want to convert.',
       'Choose the target format: PNG, JPG or WEBP.',
@@ -163,7 +163,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     description:
       'Upscale images 2x or 4x online with adjustable sharpening. Enlarge small photos for print or web for free — processed in your browser, no upload.',
     h1: 'Image Upscaler (2x / 4x)',
-    intro: `The PixelForge Upscaler enlarges images to 2× or 4× their original resolution with high-quality resampling and an adjustable sharpness control. ${PRIVACY_LINE}`,
+    intro: `The Lumacut Upscaler enlarges images to 2× or 4× their original resolution with high-quality resampling and an adjustable sharpness control. ${PRIVACY_LINE}`,
     steps: [
       'Upload a JPG, PNG or WEBP image.',
       'Pick 2× or 4× and adjust the sharpness slider.',
@@ -181,7 +181,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     description:
       'Replace a photo background with a solid colour, gradient, blur or your own image. Free online background changer that runs privately in your browser.',
     h1: 'Background Editor',
-    intro: `The PixelForge Background Editor removes a photo's background and replaces it with a solid colour, a gradient, a blurred version of the original, or a custom image. ${PRIVACY_LINE}`,
+    intro: `The Lumacut Background Editor removes a photo's background and replaces it with a solid colour, a gradient, a blurred version of the original, or a custom image. ${PRIVACY_LINE}`,
     steps: [
       'Upload a photo with a clear subject.',
       'Choose a new background: colour, gradient, blur or your own image.',
@@ -199,7 +199,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     description:
       'Add a text or logo watermark to photos online. Control position, size and opacity, then download. Free, private and no upload required.',
     h1: 'Watermark Tool',
-    intro: `The PixelForge Watermark Tool adds a text or logo watermark to images with control over position, scale and opacity. ${PRIVACY_LINE}`,
+    intro: `The Lumacut Watermark Tool adds a text or logo watermark to images with control over position, scale and opacity. ${PRIVACY_LINE}`,
     steps: [
       'Upload the photo you want to protect.',
       'Type watermark text or upload a logo, then set position, size and opacity.',
@@ -217,7 +217,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     description:
       'Bulk resize, compress and convert many images at once, then download a single ZIP. Free batch image processor that runs entirely in your browser.',
     h1: 'Batch Image Processing',
-    intro: `PixelForge Batch Processing applies the same operation — resize, compress or convert — to many images at once and returns a single ZIP file. ${PRIVACY_LINE}`,
+    intro: `Lumacut Batch Processing applies the same operation — resize, compress or convert — to many images at once and returns a single ZIP file. ${PRIVACY_LINE}`,
     steps: [
       'Drop a set of images.',
       'Choose the operation and output format (JPG, WEBP or PNG).',
@@ -235,7 +235,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     description:
       'Resize one image to every social media size in one click: Instagram post & story, Facebook, X/Twitter, LinkedIn, YouTube thumbnail and more. Free.',
     h1: 'Social Media Image Toolkit',
-    intro: `The PixelForge Social Media Toolkit exports one image at the correct dimensions for each major platform — including Instagram posts and stories, Facebook, X (Twitter), LinkedIn and YouTube thumbnails. ${PRIVACY_LINE}`,
+    intro: `The Lumacut Social Media Toolkit exports one image at the correct dimensions for each major platform — including Instagram posts and stories, Facebook, X (Twitter), LinkedIn and YouTube thumbnails. ${PRIVACY_LINE}`,
     steps: [
       'Upload one image.',
       'Select the platforms and formats you need.',
@@ -256,7 +256,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
 
 export const HOME_FAQS: Faq[] = [
   {
-    q: 'Is PixelForge really free?',
+    q: 'Is Lumacut really free?',
     a: 'Yes. There is no account, credit system or watermark. All computation happens on your own device, so there is no per-image cost.',
   },
   {
@@ -283,7 +283,7 @@ export const PAGES: PageSeo[] = [
     description:
       'Free AI image tools that run in your browser: background remover, compressor, converter, upscaler, crop & resize, watermark and batch. No upload, no sign-up.',
     h1: 'Remove image backgrounds 100% automatically',
-    intro: `PixelForge is a free, browser-based AI image toolkit. It removes image backgrounds automatically and also compresses, converts (PNG/JPG/WEBP), upscales, crops, resizes, watermarks and batch-processes images. ${PRIVACY_LINE}`,
+    intro: `Lumacut is a free, browser-based AI image toolkit. It removes image backgrounds automatically and also compresses, converts (PNG/JPG/WEBP), upscales, crops, resizes, watermarks and batch-processes images. ${PRIVACY_LINE}`,
     faqs: HOME_FAQS,
   },
   {
@@ -293,9 +293,9 @@ export const PAGES: PageSeo[] = [
     changefreq: 'weekly',
     title: 'All Free Online Image Tools',
     description:
-      'Every PixelForge tool in one place: remove backgrounds, compress, convert, upscale, crop, resize, watermark and batch-process images — free and private.',
+      'Every Lumacut tool in one place: remove backgrounds, compress, convert, upscale, crop, resize, watermark and batch-process images — free and private.',
     h1: 'All image tools',
-    intro: `A directory of every free PixelForge image tool. ${PRIVACY_LINE}`,
+    intro: `A directory of every free Lumacut image tool. ${PRIVACY_LINE}`,
   },
   ...Object.entries(TOOL_SEO).map(
     ([slug, t]): PageSeo => ({
@@ -314,9 +314,9 @@ export const PAGES: PageSeo[] = [
     changefreq: 'monthly',
     title: 'How It Works — In-Browser AI Image Processing',
     description:
-      'How PixelForge removes backgrounds and edits images entirely in your browser with WebGPU and WebAssembly — no servers, no uploads.',
+      'How Lumacut removes backgrounds and edits images entirely in your browser with WebGPU and WebAssembly — no servers, no uploads.',
     h1: 'How it works',
-    intro: `PixelForge runs AI models and image processing directly in the browser using WebGPU and WebAssembly. ${PRIVACY_LINE}`,
+    intro: `Lumacut runs AI models and image processing directly in the browser using WebGPU and WebAssembly. ${PRIVACY_LINE}`,
   },
   {
     path: '/faq',
@@ -325,9 +325,9 @@ export const PAGES: PageSeo[] = [
     changefreq: 'monthly',
     title: 'FAQ — Free Online Image Tools',
     description:
-      'Answers about PixelForge: privacy, file formats, limits, offline use, batch processing and why the first AI run is slower.',
+      'Answers about Lumacut: privacy, file formats, limits, offline use, batch processing and why the first AI run is slower.',
     h1: 'Frequently asked questions',
-    intro: 'Quick answers to the most common questions about PixelForge.',
+    intro: 'Quick answers to the most common questions about Lumacut.',
     faqs: [
       { q: 'Are my images uploaded anywhere?', a: 'No. Every tool runs in your browser. Your files stay on your device from open to export.' },
       { q: 'Do I need an account?', a: 'No sign-up, no email, no limits on how many images you process.' },
@@ -344,9 +344,9 @@ export const PAGES: PageSeo[] = [
     priority: 0.5,
     changefreq: 'yearly',
     title: 'About',
-    description: 'About PixelForge — free, private image tools that run entirely in your browser.',
-    h1: 'About PixelForge',
-    intro: `PixelForge builds free image tools that respect privacy. ${PRIVACY_LINE}`,
+    description: 'About Lumacut — free, private image tools that run entirely in your browser.',
+    h1: 'About Lumacut',
+    intro: `Lumacut builds free image tools that respect privacy. ${PRIVACY_LINE}`,
   },
   {
     path: '/contact',
@@ -354,9 +354,9 @@ export const PAGES: PageSeo[] = [
     priority: 0.4,
     changefreq: 'yearly',
     title: 'Contact',
-    description: 'Contact the PixelForge team with feedback, bug reports or partnership enquiries.',
+    description: 'Contact the Lumacut team with feedback, bug reports or partnership enquiries.',
     h1: 'Contact',
-    intro: 'Send feedback, bug reports or partnership enquiries to the PixelForge team.',
+    intro: 'Send feedback, bug reports or partnership enquiries to the Lumacut team.',
   },
   {
     path: '/privacy',
@@ -364,9 +364,9 @@ export const PAGES: PageSeo[] = [
     priority: 0.3,
     changefreq: 'yearly',
     title: 'Privacy Policy',
-    description: 'PixelForge privacy policy: images never leave your device. Details on cookies, analytics and advertising.',
+    description: 'Lumacut privacy policy: images never leave your device. Details on cookies, analytics and advertising.',
     h1: 'Privacy Policy',
-    intro: 'How PixelForge handles your data.',
+    intro: 'How Lumacut handles your data.',
   },
   {
     path: '/terms',
@@ -374,9 +374,9 @@ export const PAGES: PageSeo[] = [
     priority: 0.3,
     changefreq: 'yearly',
     title: 'Terms of Service',
-    description: 'Terms of service for using PixelForge image tools.',
+    description: 'Terms of service for using Lumacut image tools.',
     h1: 'Terms of Service',
-    intro: 'The terms that apply when you use PixelForge.',
+    intro: 'The terms that apply when you use Lumacut.',
   },
 ];
 

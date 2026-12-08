@@ -1,6 +1,6 @@
-# PixelForge launch copy kit
+# Lumacut launch copy kit
 
-Replace `https://your-domain.com` with the real domain before posting. Graphics are in `marketing/graphics/`.
+Links use the live domain, https://lumacuttools.com. Graphics are in `marketing/graphics/`.
 
 **Positioning in one line:** Free AI image tools that run 100% in your browser. Your photos never leave your device.
 
@@ -15,13 +15,13 @@ Replace `https://your-domain.com` with the real domain before posting. Graphics 
 
 ## Product Hunt
 
-- **Name:** PixelForge
+- **Name:** Lumacut
 - **Tagline (60 chars max):** Free AI background remover that never uploads your photos
 - **Topics:** Design Tools, Photography, Privacy, Artificial Intelligence
 
 **Description:**
 
-> PixelForge is a free image toolkit that runs entirely in your browser. You can remove backgrounds with on-device AI, compress to an exact size (20KB, 50KB, 100KB), convert PNG/JPG/WEBP, resize for social media, upscale, and add watermarks. There is no upload, no account and no watermark on your results.
+> Lumacut is a free image toolkit that runs entirely in your browser. You can remove backgrounds with on-device AI, compress to an exact size (20KB, 50KB, 100KB), convert PNG/JPG/WEBP, resize for social media, upscale, and add watermarks. There is no upload, no account and no watermark on your results.
 
 **Maker's first comment:**
 
@@ -37,7 +37,7 @@ Gallery: `og-image-1200x630.png`, then screenshots of the tool pages at 1270×76
 
 ## Show HN
 
-**Title:** Show HN: PixelForge – background removal and image tools that run fully in the browser
+**Title:** Show HN: Lumacut – background removal and image tools that run fully in the browser
 
 > I built a set of image tools (background removal, compress-to-target-size, format conversion, resize, upscale) where all processing happens client-side. Background removal uses an ONNX model via WebAssembly, with a cross-origin-isolation service worker for multi-threading on static hosting.
 >
@@ -72,12 +72,12 @@ Read each subreddit's self-promotion rules first. Lead with value and disclose t
 **X / Threads:**
 
 > Removed this background in 5 seconds — and the photo never left my laptop. 🔒
-> PixelForge is free, no sign-up, no watermark.
-> 👉 https://your-domain.com/tool/background-remover
+> Lumacut is free, no sign-up, no watermark.
+> 👉 https://lumacuttools.com/tool/background-remover
 
 > Need a photo under 50KB for a job or visa form?
 > Drop it here → pick 50KB → download. Done.
-> https://your-domain.com/compress-image-to-50kb
+> https://lumacuttools.com/compress-image-to-50kb
 
 **Instagram** (graphic: `instagram-post-1080.png`):
 
@@ -86,13 +86,13 @@ Read each subreddit's self-promotion rules first. Lead with value and disclose t
 
 **Pinterest** (graphic: `pinterest-pin-compress.png`):
 
-- **Link:** https://your-domain.com/compress-image-to-50kb
+- **Link:** https://lumacuttools.com/compress-image-to-50kb
 - **Title:** Compress Image to 50KB, 100KB or 200KB — Free Online
 - **Description:** Shrink a photo to an exact file size for job applications, visa forms and exam portals. Free, no sign-up, and your image never leaves your device.
 
 **LinkedIn:**
 
-> I shipped a small side project: PixelForge, a free image toolkit where all the AI runs in your browser. No uploads means it's safe for signatures, ID scans and client work. Would love feedback from designers and marketers. 🔗 https://your-domain.com
+> I shipped a small side project: Lumacut, a free image toolkit where all the AI runs in your browser. No uploads means it's safe for signatures, ID scans and client work. Would love feedback from designers and marketers. 🔗 https://lumacuttools.com
 
 ---
 
@@ -100,7 +100,7 @@ Read each subreddit's self-promotion rules first. Lead with value and disclose t
 
 **50 words:**
 
-> PixelForge is a free, privacy-first image toolkit. It removes backgrounds with on-device AI, compresses photos to an exact KB size, converts between PNG, JPG and WEBP, and resizes for social media, all inside the browser. Images are never uploaded, and there's no sign-up and no watermark.
+> Lumacut is a free, privacy-first image toolkit. It removes backgrounds with on-device AI, compresses photos to an exact KB size, converts between PNG, JPG and WEBP, and resizes for social media, all inside the browser. Images are never uploaded, and there's no sign-up and no watermark.
 
 **25 words:**
 

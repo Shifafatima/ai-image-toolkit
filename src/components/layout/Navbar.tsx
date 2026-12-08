@@ -20,7 +20,7 @@ function Brand({ onClick }: { onClick?: () => void }) {
       </div>
       <div>
         <p className="font-display text-lg font-extrabold leading-none text-slate-900 dark:text-white">
-          PixelForge
+          Lumacut
         </p>
         <p className="text-[11px] font-medium text-slate-400">AI Image Toolkit</p>
       </div>

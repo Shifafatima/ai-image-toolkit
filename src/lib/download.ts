@@ -16,7 +16,7 @@ export function downloadResult(result: ProcessedResult) {
  */
 export async function downloadAll(
   results: ProcessedResult[],
-  zipName = 'pixelforge-export.zip',
+  zipName = 'lumacut-export.zip',
   onProgress?: (pct: number) => void,
 ) {
   if (!results.length) return;
@@ -30,7 +30,7 @@ export async function downloadAll(
 /** Bundle multiple processed results into a ZIP and download it. */
 export async function downloadZip(
   results: ProcessedResult[],
-  zipName = 'pixelforge-export.zip',
+  zipName = 'lumacut-export.zip',
   onProgress?: (pct: number) => void,
 ) {
   const zip = new JSZip();

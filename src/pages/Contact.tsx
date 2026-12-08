@@ -29,8 +29,8 @@ export function Contact() {
     setSending(true);
     try {
       await submitToWeb3Forms({
-        subject: `PixelForge contact — ${data.name || 'no name'}`,
-        from_name: 'PixelForge contact form',
+        subject: `Lumacut contact — ${data.name || 'no name'}`,
+        from_name: 'Lumacut contact form',
         name: String(data.name ?? ''),
         email: String(data.email ?? ''),
         message: String(data.message ?? ''),

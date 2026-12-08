@@ -10,7 +10,7 @@ export function About() {
     >
       <Section heading="What this is">
         <p>
-          PixelForge is a set of {MODULES.length} image tools — background removal, cropping,
+          Lumacut is a set of {MODULES.length} image tools — background removal, cropping,
           compression, format conversion, upscaling, watermarking, batch processing and social
           exports — bundled into one interface. Everything happens on your own machine.
         </p>

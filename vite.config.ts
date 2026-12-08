@@ -13,7 +13,7 @@ import { SITE } from './src/seo/content';
 // Note: do NOT add COOP/COEP headers on the host — COEP blocks ad iframes.
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  // Your production domain, e.g. https://www.pixelforge.app — set it in .env.production
+  // Your production domain, e.g. https://lumacuttools.com — set it in .env.production
   // or in your host's environment variables. Used for canonical URLs + sitemap.
   const siteUrl = (env.VITE_SITE_URL || SITE.defaultUrl).replace(/\/+$/, '');
 

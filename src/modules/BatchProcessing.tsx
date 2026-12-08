@@ -23,7 +23,7 @@ export function BatchProcessing() {
   const [resize, setResize] = useState(false);
   const [maxWidth, setMaxWidth] = useState(1920);
   const [watermark, setWatermark] = useState(false);
-  const [wmText, setWmText] = useState('© PixelForge');
+  const [wmText, setWmText] = useState('© Lumacut');
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [done, setDone] = useState(0);
@@ -59,7 +59,7 @@ export function BatchProcessing() {
         setProgress(((i + 1) / images.length) * 100);
       }
       if (results.length > 1) toast.success('Building ZIP…');
-      await downloadAll(results, 'pixelforge-batch.zip');
+      await downloadAll(results, 'lumacut-batch.zip');
       toast.success(
         results.length > 1
           ? `Processed & zipped ${results.length} images`

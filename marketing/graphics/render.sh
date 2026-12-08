@@ -7,5 +7,6 @@ r() { "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-acce
   --force-device-scale-factor=1 --window-size="$2" --screenshot="$PWD/$3" "file://$PWD/src/$1" 2>/dev/null; }
 r og.html 1200,630 og-image-1200x630.png
 r instagram.html 1080,1080 instagram-post-1080.png
+r pinterest.html 1000,1500 pinterest-pin-compress.png
 cp og-image-1200x630.png ../../public/og-image.png
-echo "Rendered og-image-1200x630.png, instagram-post-1080.png → public/og-image.png updated"
+echo "Rendered og-image-1200x630.png, instagram-post-1080.png, pinterest-pin-compress.png → public/og-image.png updated"

@@ -15,7 +15,7 @@ export function Privacy() {
     >
       <Section heading="Your images are never uploaded">
         <p>
-          Every tool on PixelForge runs inside your browser using WebAssembly and WebGPU. Images
+          Every tool on Lumacut runs inside your browser using WebAssembly and WebGPU. Images
           you open are read straight from your disk into browser memory — they are never
           transmitted to our servers or anyone else's, and we cannot see them.
         </p>
@@ -31,14 +31,14 @@ export function Privacy() {
 
       <Section heading="Advertising" id="advertising">
         <p>
-          PixelForge is free because it is supported by advertising. We use Google AdSense to
+          Lumacut is free because it is supported by advertising. We use Google AdSense to
           show ads. Google and its partners may use cookies, device identifiers and similar
           technologies to serve ads based on your visits to this and other websites, to limit how
           often you see an ad and to measure ad performance.
         </p>
         <p>
           Google's use of advertising cookies enables it and its partners to serve ads based on
-          your visits to PixelForge and/or other sites on the Internet. You can learn{' '}
+          your visits to Lumacut and/or other sites on the Internet. You can learn{' '}
           <a className={a} href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">
             how Google uses information from sites that use its services
           </a>
@@ -110,7 +110,7 @@ export function Privacy() {
 
       <Section heading="Children">
         <p>
-          PixelForge is not directed at children under 13 (or under 16 in the EEA), and we do not
+          Lumacut is not directed at children under 13 (or under 16 in the EEA), and we do not
           knowingly collect personal information from them.
         </p>
       </Section>
