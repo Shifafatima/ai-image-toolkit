@@ -8,8 +8,23 @@ export function DashboardLayout() {
   const location = useLocation();
 
   useEffect(() => {
-    window.scrollTo({ top: 0 });
-  }, [location.pathname]);
+    const id = location.hash.slice(1);
+    if (!id) {
+      window.scrollTo({ top: 0 });
+      return;
+    }
+    // Deep link like /privacy#cookies: the page mounts after the exit animation,
+    // so poll briefly for the target element before scrolling to it.
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      const el = document.getElementById(decodeURIComponent(id));
+      if (el || ++tries > 20) {
+        window.clearInterval(timer);
+        el?.scrollIntoView({ block: 'start' });
+      }
+    }, 50);
+    return () => window.clearInterval(timer);
+  }, [location.pathname, location.hash]);
 
   return (
     <div className="app-bg flex min-h-screen flex-col">

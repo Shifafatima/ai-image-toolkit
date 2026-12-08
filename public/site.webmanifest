@@ -1,0 +1,10 @@
+{
+  "name": "PixelForge — Free AI Image Toolkit",
+  "short_name": "PixelForge",
+  "description": "Remove backgrounds, compress, convert and resize images free — 100% in your browser.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0d17",
+  "theme_color": "#6366f1",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

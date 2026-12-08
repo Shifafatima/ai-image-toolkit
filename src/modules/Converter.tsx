@@ -14,9 +14,9 @@ import type { ImageFormat, ProcessedResult } from '@/types';
 
 const meta = moduleBySlug('converter')!;
 
-export function Converter() {
+export function Converter({ format: initialFormat = 'png' }: { format?: ImageFormat } = {}) {
   const { images, addFiles, remove, clear } = useImageUpload({ multiple: true });
-  const [format, setFormat] = useState<ImageFormat>('png');
+  const [format, setFormat] = useState<ImageFormat>(initialFormat);
   const [results, setResults] = useState<ProcessedResult[]>([]);
   const [busy, setBusy] = useState(false);
 

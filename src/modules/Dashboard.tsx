@@ -1,9 +1,9 @@
 import { useCallback, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, Quote, Sparkles, Wand2 } from 'lucide-react';
+import { ArrowRight, Check, Sparkles, Wand2 } from 'lucide-react';
 import { MODULES, moduleBySlug } from '@/lib/modules';
-import { FAQS, FEATURES, STATS, STEPS, TESTIMONIALS, USE_CASES } from '@/lib/homeContent';
+import { FAQS, FEATURES, STATS, STEPS, USE_CASES } from '@/lib/homeContent';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { BackgroundRemoverWorkspace } from '@/components/bg/BackgroundRemoverWorkspace';
 import { DemoVideo } from '@/components/home/DemoVideo';
@@ -11,6 +11,7 @@ import { FaqAccordion } from '@/components/home/FaqAccordion';
 import { FeedbackSection } from '@/components/home/FeedbackSection';
 import { ShowcaseCard } from '@/components/home/ShowcaseCard';
 import { cn } from '@/lib/cn';
+import { AdSlot } from '@/ads/AdSlot';
 
 const HERO_POINTS = [
   'Transparent PNG in a few seconds',
@@ -172,6 +173,8 @@ export function Dashboard() {
         </div>
       </section>
 
+      <AdSlot placement="home" />
+
       {/* ── Use cases, shown rather than described ─────────────────────── */}
       <section className="mb-16">
         <SectionHeading
@@ -261,39 +264,6 @@ export function Dashboard() {
             </div>
           </GlassCard>
         ))}
-      </section>
-
-      {/* ── Testimonials ───────────────────────────────────────────────── */}
-      <section className="mb-16">
-        <SectionHeading eyebrow="From the community" title="What people use it for" />
-        <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-          {TESTIMONIALS.map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.08}>
-              <figure
-                className={cn(
-                  'glass flex h-full flex-col p-6',
-                  i === 1 && 'lg:-translate-y-3 lg:shadow-glow',
-                )}
-              >
-                <Quote className="h-6 w-6 text-brand-500/40" />
-                <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                  {t.quote}
-                </blockquote>
-                <figcaption className="mt-5 flex items-center gap-3 border-t border-slate-200/70 pt-4 dark:border-white/10">
-                  <span className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-accent-500 font-display text-sm font-bold text-white">
-                    {t.name.charAt(0)}
-                  </span>
-                  <span>
-                    <span className="block font-display text-sm font-bold text-slate-900 dark:text-white">
-                      {t.name}
-                    </span>
-                    <span className="block text-xs text-slate-400">{t.role}</span>
-                  </span>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
       </section>
 
       {/* ── Toolkit: one featured tool, the rest as a compact list ─────── */}

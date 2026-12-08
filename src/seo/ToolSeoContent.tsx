@@ -1,0 +1,106 @@
+import { Link } from 'react-router-dom';
+import { LANDINGS, TOOL_SEO, type PageSeo } from './content';
+import { MODULES } from '@/lib/modules';
+import { AdSlot } from '@/ads/AdSlot';
+import { ShareBar } from '@/components/marketing/ShareBar';
+
+const h2 = 'font-display text-xl font-bold text-slate-900 dark:text-white';
+const chip =
+  'inline-block rounded-full border border-slate-200 px-3 py-1 hover:border-brand-500 hover:text-brand-600 dark:border-white/10 dark:hover:text-brand-300';
+
+/**
+ * Visible, crawlable copy under each tool or landing page: what it is, how to
+ * use it, FAQs and internal links. Gives every page unique text (needed both
+ * for ranking and for AdSense approval — thin pages get rejected).
+ */
+export function SeoContent({ page, toolSlug }: { page: Pick<PageSeo, 'h1' | 'intro' | 'steps' | 'faqs' | 'path'>; toolSlug: string }) {
+  const related = MODULES.filter((m) => m.slug !== toolSlug).slice(0, 5);
+  // Same-tool landings first (most relevant), then a few others.
+  const tasks = [
+    ...LANDINGS.filter((l) => l.tool === toolSlug),
+    ...LANDINGS.filter((l) => l.tool !== toolSlug),
+  ]
+    .filter((l) => l.path !== page.path)
+    .slice(0, 8);
+  const isLanding = page.path !== `/tool/${toolSlug}`;
+  const mainTool = MODULES.find((m) => m.slug === toolSlug);
+
+  return (
+    <section className="mx-auto mt-14 w-full max-w-4xl space-y-10 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+      <ShareBar title={page.h1} />
+
+      <div>
+        <h2 className={h2}>{isLanding ? `About this tool` : `About the ${page.h1}`}</h2>
+        <p className="mt-3">{page.intro}</p>
+        {isLanding && mainTool && (
+          <p className="mt-3">
+            Need more control? Open the full{' '}
+            <Link className="font-semibold text-brand-600 dark:text-brand-300" to={`/tool/${toolSlug}`}>
+              {mainTool.title}
+            </Link>
+            .
+          </p>
+        )}
+      </div>
+
+      {page.steps && (
+        <div>
+          <h2 className={h2}>How to use it</h2>
+          <ol className="mt-3 list-decimal space-y-2 pl-5">
+            {page.steps.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      <AdSlot placement="inContent" className="!my-0" />
+
+      {page.faqs && (
+        <div>
+          <h2 className={h2}>Frequently asked questions</h2>
+          <dl className="mt-3 space-y-4">
+            {page.faqs.map((f) => (
+              <div key={f.q}>
+                <dt className="font-semibold text-slate-900 dark:text-white">{f.q}</dt>
+                <dd className="mt-1">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      )}
+
+      <nav aria-label="Popular tasks">
+        <h2 className={h2}>Popular tasks</h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {tasks.map((l) => (
+            <li key={l.path}>
+              <Link to={l.path} className={chip}>
+                {l.h1}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Related tools">
+        <h2 className={h2}>More free image tools</h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {related.map((m) => (
+            <li key={m.slug}>
+              <Link to={`/tool/${m.slug}`} className={chip}>
+                {m.title}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </section>
+  );
+}
+
+export function ToolSeoContent({ slug }: { slug: string }) {
+  const t = TOOL_SEO[slug];
+  if (!t) return null;
+  return <SeoContent page={{ ...t, path: `/tool/${slug}` }} toolSlug={slug} />;
+}

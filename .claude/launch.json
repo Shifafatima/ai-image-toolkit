@@ -3,8 +3,8 @@
   "configurations": [
     {
       "name": "ai-image-toolkit",
-      "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "PATH=/Users/mac/.local/node/bin:$PATH /Users/mac/.local/node/bin/npm run dev -- --open=false"],
       "port": 5173
     }
   ]

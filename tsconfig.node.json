@@ -5,7 +5,8 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "allowSyntheticDefaultImports": true,
-    "strict": true
+    "strict": true,
+    "outDir": "./node_modules/.tmp/tsconfig-node"
   },
-  "include": ["vite.config.ts"]
+  "include": ["vite.config.ts", "vite-plugin-seo.ts", "vite-plugin-marketing.ts", "src/seo/content.ts", "src/seo/landings.ts"]
 }

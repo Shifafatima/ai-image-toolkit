@@ -8,9 +8,6 @@ import { submitToWeb3Forms } from '@/lib/web3forms';
  * CONFIGURE ME
  * ──────────────────────────────────────────────────────────────────────────── */
 
-/** Shown as a direct fallback if the form itself ever fails to send. */
-const FEEDBACK_EMAIL = 'shifaarif586@gmail.com';
-
 /**
  * Your tipping page — a Payoneer payment request, Ko-fi, or anything else that
  * accepts money. Leave it empty and the tip card is hidden from visitors.

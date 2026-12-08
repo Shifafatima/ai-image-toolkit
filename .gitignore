@@ -51,3 +51,6 @@ coverage/
 # blobs). Too big for git; when it's absent the app falls back to the imgly
 # CDN automatically — see src/lib/bgRemoval.ts.
 public/imgly/
+# Stale tsc output — Vite would load these instead of vite.config.ts
+vite.config.js
+vite.config.d.ts

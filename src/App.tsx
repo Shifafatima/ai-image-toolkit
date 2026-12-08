@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { DashboardLayout } from './components/layout/DashboardLayout';
 import { Dashboard } from './modules/Dashboard';
@@ -10,7 +10,11 @@ import { Faq } from './pages/Faq';
 import { HowItWorks } from './pages/HowItWorks';
 import { Privacy } from './pages/Privacy';
 import { Terms } from './pages/Terms';
+import { NotFound } from './pages/NotFound';
 import { useTheme } from './hooks/useTheme';
+import { Seo } from './seo/Seo';
+import { LANDINGS } from './seo/content';
+import { LandingPage } from './pages/LandingPage';
 
 export default function App() {
   const { theme } = useTheme();
@@ -27,9 +31,13 @@ export default function App() {
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          {LANDINGS.map((p) => (
+            <Route key={p.path} path={p.path} element={<LandingPage page={p} />} />
+          ))}
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
+      <Seo />
 
       <Toaster
         position="bottom-right"

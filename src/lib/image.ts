@@ -209,6 +209,73 @@ export async function compressImage(
   return blobToResult(blob, w, h, format, 'compressed.png');
 }
 
+/**
+ * Compress to fit under a target byte size (e.g. "compress image to 50KB").
+ * Binary-searches the encoder quality; if even the lowest acceptable quality
+ * is too big, scales the image down step by step and tries again.
+ * PNG is lossless, so for PNG only the scaling step applies.
+ */
+export async function compressToTarget(
+  src: string | Blob,
+  targetBytes: number,
+  format: ImageFormat = 'jpeg',
+  maxWidth?: number,
+): Promise<ProcessedResult & { hitTarget: boolean }> {
+  const img = await loadImageElement(src);
+  let w = img.naturalWidth;
+  let h = img.naturalHeight;
+  if (maxWidth && w > maxWidth) {
+    h = Math.round((h * maxWidth) / w);
+    w = maxWidth;
+  }
+
+  const encode = async (cw: number, ch: number, q: number) => {
+    const canvas = makeCanvas(cw, ch);
+    const ctx = get2d(canvas);
+    if (format !== 'png') {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, cw, ch);
+    }
+    ctx.drawImage(img, 0, 0, cw, ch);
+    return canvasToBlob(canvas, format, q);
+  };
+
+  let best: { blob: Blob; w: number; h: number } | null = null;
+  let smallest: { blob: Blob; w: number; h: number } | null = null;
+
+  for (let pass = 0; pass < 12 && w >= 16 && h >= 16; pass++) {
+    if (format === 'png') {
+      const blob = await encode(w, h, 1);
+      if (!smallest || blob.size < smallest.blob.size) smallest = { blob, w, h };
+      if (blob.size <= targetBytes) {
+        best = { blob, w, h };
+        break;
+      }
+    } else {
+      let lo = 0.1;
+      let hi = 0.95;
+      for (let i = 0; i < 7; i++) {
+        const q = (lo + hi) / 2;
+        const blob = await encode(w, h, q);
+        if (!smallest || blob.size < smallest.blob.size) smallest = { blob, w, h };
+        if (blob.size <= targetBytes) {
+          if (!best || blob.size > best.blob.size) best = { blob, w, h };
+          lo = q;
+        } else {
+          hi = q;
+        }
+      }
+      if (best) break;
+    }
+    w = Math.round(w * 0.8);
+    h = Math.round(h * 0.8);
+  }
+
+  const pick = best ?? smallest!;
+  const res = await blobToResult(pick.blob, pick.w, pick.h, format, 'compressed.png');
+  return { ...res, hitTarget: Boolean(best) };
+}
+
 export async function convertImage(
   src: string | Blob,
   format: ImageFormat,

@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { openConsentSettings } from '@/ads/AdSlot';
 import { Sparkles } from 'lucide-react';
 
 const FEATURED = [
@@ -27,6 +28,12 @@ const muted =
   'text-sm text-slate-500 transition hover:text-slate-900 dark:text-slate-400 dark:hover:text-white';
 
 export function Footer() {
+  const navigate = useNavigate();
+  const cookieChoices = () => {
+    // Google's CMP (AdSense Privacy & messaging) handles the choices UI when ads are live;
+    // otherwise send people to the cookie section of the privacy policy.
+    if (!openConsentSettings()) navigate('/privacy#cookies');
+  };
   return (
     <footer className="mt-16 border-t border-slate-200/70 bg-white/50 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.02]">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr_1fr] lg:px-6">
@@ -89,6 +96,13 @@ export function Footer() {
                 {l.label}
               </Link>
             ))}
+            <button
+              type="button"
+              onClick={cookieChoices}
+              className="text-left text-sm font-bold text-slate-900 transition hover:text-brand-600 dark:text-white dark:hover:text-brand-300"
+            >
+              Privacy &amp; cookie choices
+            </button>
           </div>
         </div>
       </div>

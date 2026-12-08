@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { motion } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
+import { useToolHeading } from './ToolHeading';
 
 interface Props {
   title: string;
@@ -12,6 +13,11 @@ interface Props {
 
 /** Standard header + content frame shared by every tool page. */
 export function ToolShell({ title, description, icon: Icon, gradient, children }: Props) {
+  const override = useToolHeading();
+  if (override) {
+    title = override.title;
+    description = override.description;
+  }
   return (
     <div className="mx-auto w-full max-w-6xl">
       <motion.div

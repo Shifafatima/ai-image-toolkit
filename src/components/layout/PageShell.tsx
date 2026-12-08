@@ -28,9 +28,17 @@ export function PageShell({ title, subtitle, children }: Props) {
   );
 }
 
-export function Section({ heading, children }: { heading: string; children: ReactNode }) {
+export function Section({
+  heading,
+  id,
+  children,
+}: {
+  heading: string;
+  id?: string;
+  children: ReactNode;
+}) {
   return (
-    <section>
+    <section id={id} className="scroll-mt-24">
       <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
         {heading}
       </h2>

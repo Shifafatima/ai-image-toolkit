@@ -18,11 +18,11 @@ import type { BackgroundMode, ProcessedResult } from '@/types';
 
 const meta = moduleBySlug('background-editor')!;
 
-export function BackgroundEditor() {
+export function BackgroundEditor({ color: initialColor = '#6366f1' }: { color?: string } = {}) {
   const { images, addFiles, clear } = useImageUpload();
   const source = images[0];
   const [mode, setMode] = useState<BackgroundMode>('color');
-  const [color, setColor] = useState('#6366f1');
+  const [color, setColor] = useState(initialColor);
   const [gradient, setGradient] = useState(GRADIENT_PRESETS[0]);
   const [angle, setAngle] = useState(135);
   const [blur, setBlur] = useState(16);

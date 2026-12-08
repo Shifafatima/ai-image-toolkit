@@ -132,27 +132,6 @@ export const STATS = [
   { icon: Gauge, label: 'Cost', value: 'Free & unlimited' },
 ];
 
-export const TESTIMONIALS = [
-  {
-    quote:
-      'I run every product shot through this before it goes on the store. Same clean backdrop across the whole catalogue, and I am not uploading unreleased products to someone else’s server.',
-    name: 'Marta L.',
-    role: 'Shopify store owner',
-  },
-  {
-    quote:
-      'The refine brush is what sold me. The model gets 95% of the way there and I spend twenty seconds fixing the hair instead of half an hour in Photoshop.',
-    name: 'Dan R.',
-    role: 'Freelance designer',
-  },
-  {
-    quote:
-      'Our HR team cuts out staff headshots for the intranet. Nothing leaves the laptop, so legal stopped asking questions.',
-    name: 'Priya S.',
-    role: 'Internal comms lead',
-  },
-];
-
 export const FAQS = [
   {
     q: 'Is the background remover really free?',
