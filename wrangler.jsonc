@@ -1,0 +1,14 @@
+// Cloudflare Workers deploy config: serves the prerendered Vite build in dist/ as static assets.
+// Cloudflare's build runs `npm run build`, then `npx wrangler deploy` reads this file.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ai-image-toolkit",
+  "compatibility_date": "2026-05-01",
+  "assets": {
+    "directory": "./dist",
+    // /about/index.html is served at /about, matching the canonical URLs (no trailing slash).
+    "html_handling": "drop-trailing-slash",
+    // Unknown paths get the prerendered dist/404.html with a 404 status.
+    "not_found_handling": "404-page"
+  }
+}

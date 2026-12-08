@@ -54,3 +54,6 @@ public/imgly/
 # Stale tsc output — Vite would load these instead of vite.config.ts
 vite.config.js
 vite.config.d.ts
+
+# Wrangler local state
+.wrangler/
