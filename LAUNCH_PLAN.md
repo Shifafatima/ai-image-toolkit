@@ -57,7 +57,7 @@ The app is 100% static and all image processing runs in the visitor's browser, s
 ## 3. Before launch checklist
 
 - [ ] Set `VITE_SITE_URL` (see `.env.example`). The build warns until you do.
-- [ ] Set `VITE_CONTACT_EMAIL` to an inbox on **your** domain. Cloudflare Email Routing is free.
+- [x] Contact email is support@lumacuttools.com (Cloudflare Email Routing forwards it; `VITE_CONTACT_EMAIL` overrides).
 - [ ] Add an `/about` byline with a real person or company name. This counts toward E-E-A-T and AdSense trust.
 - [ ] Run Lighthouse on the home page and one tool page. Target 90+ on Performance, SEO and Accessibility.
 

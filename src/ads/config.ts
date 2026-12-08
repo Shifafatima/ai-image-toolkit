@@ -26,5 +26,5 @@ export const AD_SLOTS = {
 
 export type AdPlacement = keyof typeof AD_SLOTS;
 
-/** Contact email shown in Privacy/Terms. Falls back to the /contact page. */
-export const CONTACT_EMAIL: string = (env.VITE_CONTACT_EMAIL || '').trim();
+/** Contact email shown on Contact/Privacy/Terms. Cloudflare Email Routing forwards it; VITE_CONTACT_EMAIL overrides. */
+export const CONTACT_EMAIL: string = (env.VITE_CONTACT_EMAIL || 'support@lumacuttools.com').trim();

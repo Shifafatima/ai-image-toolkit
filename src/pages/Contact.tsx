@@ -3,8 +3,7 @@ import toast from 'react-hot-toast';
 import { Github, Mail, MessageSquare } from 'lucide-react';
 import { PageShell } from '@/components/layout/PageShell';
 import { submitToWeb3Forms } from '@/lib/web3forms';
-
-const CONTACT_EMAIL = 'shifaarif586@gmail.com';
+import { CONTACT_EMAIL } from '@/ads/config';
 
 const CHANNELS = [
   {
