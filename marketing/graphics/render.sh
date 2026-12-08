@@ -8,5 +8,6 @@ r() { "$CHROME" --headless=new --disable-gpu --hide-scrollbars --allow-file-acce
 r og.html 1200,630 og-image-1200x630.png
 r instagram.html 1080,1080 instagram-post-1080.png
 r pinterest.html 1000,1500 pinterest-pin-compress.png
+r logo.html 600,160 logo-600x160.png
 cp og-image-1200x630.png ../../public/og-image.png
-echo "Rendered og-image-1200x630.png, instagram-post-1080.png, pinterest-pin-compress.png → public/og-image.png updated"
+echo "Rendered og-image-1200x630.png, instagram-post-1080.png, pinterest-pin-compress.png, logo-600x160.png → public/og-image.png updated"
