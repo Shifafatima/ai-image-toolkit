@@ -27,7 +27,7 @@ export function DashboardLayout() {
   }, [location.pathname, location.hash]);
 
   return (
-    <div className="app-bg flex min-h-screen flex-col">
+    <div className={`app-bg flex min-h-screen flex-col${location.pathname.startsWith('/guides') ? ' paper' : ''}`}>
       <Navbar />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 lg:px-6">
         <AnimatePresence mode="wait">

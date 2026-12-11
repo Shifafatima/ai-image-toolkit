@@ -489,6 +489,9 @@ export function jsonLd(p: PageSeo, siteUrl: string): Record<string, unknown> {
       image: absUrl(siteUrl, SITE.ogImage),
       mainEntityOfPage: { '@id': url + '#webpage' },
       articleSection: p.guide.category,
+      ...(p.guide.sources?.length
+        ? { citation: p.guide.sources.map((s) => ({ '@type': 'CreativeWork', name: s.title, url: s.url })) }
+        : {}),
       wordCount: guideText(p.guide).split(/\s+/).length + p.intro.split(/\s+/).length,
       inLanguage: 'en-US',
     });

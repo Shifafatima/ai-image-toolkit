@@ -1,56 +1,84 @@
+import { Fragment } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowRight, BookOpen, Clock } from 'lucide-react';
-import { GUIDES, GUIDE_AUTHOR, guideBySlug, readMinutes, type Block } from '@/seo/guides';
+import { ArrowRight, ExternalLink } from 'lucide-react';
+import { GUIDES, GUIDE_AUTHOR, guideBySlug, readMinutes, type Block, type Guide } from '@/seo/guides';
 import { AdSlot } from '@/ads/AdSlot';
 import { NotFound } from './NotFound';
+
+/*
+ * Guides are styled as plain long-form reading pages (think Medium or a print
+ * magazine): a serif body at a comfortable measure, a sans headline, a clear
+ * byline and dates, and the sources each guide was checked against. The layout
+ * drops the app's aurora/grid background on /guides (see .paper in index.css).
+ */
 
 const fmtDate = (iso: string) =>
   new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', {
     year: 'numeric',
-    month: 'long',
+    month: 'short',
     day: 'numeric',
     timeZone: 'UTC',
   });
 
+const INK = 'text-[#242424] dark:text-neutral-100';
+const MUTED = 'text-[#6b6b6b] dark:text-neutral-400';
+const RULE = 'border-neutral-200 dark:border-white/10';
+
+function Avatar({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
+  const dim = size === 'lg' ? 'h-14 w-14 text-xl' : 'h-10 w-10 text-base';
+  return (
+    <span
+      aria-hidden
+      className={`${dim} flex shrink-0 items-center justify-center rounded-full bg-[#242424] font-serif font-semibold text-white dark:bg-neutral-200 dark:text-[#121212]`}
+    >
+      L
+    </span>
+  );
+}
+
+function Dateline({ g }: { g: Guide }) {
+  return (
+    <>
+      {readMinutes(g)} min read <span aria-hidden>·</span>{' '}
+      {g.updated !== g.published ? 'Updated ' : ''}
+      <time dateTime={g.updated}>{fmtDate(g.updated)}</time>
+    </>
+  );
+}
+
 /** /guides — index of every article. */
 export function Guides() {
   return (
-    <div className="mx-auto w-full max-w-5xl">
-      <header className="mb-8">
-        <h1 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+    <div className="mx-auto w-full max-w-[720px]">
+      <header className={`border-b pb-8 ${RULE}`}>
+        <h1 className={`font-sans text-[34px] font-bold tracking-[-0.02em] sm:text-[42px] ${INK}`}>
           Image guides
         </h1>
-        <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+        <p className={`mt-3 font-serif text-lg leading-relaxed ${MUTED}`}>
           Practical, in-depth guides on getting images right — file sizes, formats, product
-          photos, resizing, upscaling, watermarks and website speed. Written by {GUIDE_AUTHOR}.
+          photos, printing, ID photos and website speed. Written and checked by {GUIDE_AUTHOR}.
         </p>
       </header>
-      <div className="grid gap-5 sm:grid-cols-2">
+      <ul>
         {GUIDES.map((g) => (
-          <Link
-            key={g.slug}
-            to={`/guides/${g.slug}`}
-            className="glass group flex flex-col p-6 transition hover:-translate-y-0.5"
-          >
-            <span className="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
-              {g.category}
-            </span>
-            <h2 className="mt-2 font-display text-lg font-bold leading-snug text-slate-900 dark:text-white">
-              {g.h1}
-            </h2>
-            <p className="mt-2 flex-1 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-              {g.description}
-            </p>
-            <span className="mt-4 flex items-center gap-3 text-xs text-slate-400">
-              <span className="flex items-center gap-1">
-                <Clock className="h-3.5 w-3.5" /> {readMinutes(g)} min read
-              </span>
-              <time dateTime={g.updated}>{fmtDate(g.updated)}</time>
-              <ArrowRight className="ml-auto h-4 w-4 text-brand-500 transition group-hover:translate-x-0.5" />
-            </span>
-          </Link>
+          <li key={g.slug} className={`border-b ${RULE}`}>
+            <Link to={`/guides/${g.slug}`} className="group block py-7">
+              <span className={`text-[13px] font-medium ${MUTED}`}>{g.category}</span>
+              <h2
+                className={`mt-1.5 font-sans text-xl font-bold leading-snug tracking-[-0.01em] group-hover:underline sm:text-[22px] ${INK}`}
+              >
+                {g.h1}
+              </h2>
+              <p className={`mt-2 line-clamp-2 font-serif text-base leading-relaxed ${MUTED}`}>
+                {g.description}
+              </p>
+              <p className={`mt-3 text-[13px] ${MUTED}`}>
+                <Dateline g={g} />
+              </p>
+            </Link>
+          </li>
         ))}
-      </div>
+      </ul>
     </div>
   );
 }
@@ -59,7 +87,9 @@ function BlockView({ b }: { b: Block }) {
   switch (b.type) {
     case 'h2':
       return (
-        <h2 className="pt-4 font-display text-xl font-bold text-slate-900 dark:text-white">
+        <h2
+          className={`!mt-12 font-sans text-[22px] font-bold leading-snug tracking-[-0.012em] sm:text-2xl ${INK}`}
+        >
           {b.text}
         </h2>
       );
@@ -67,37 +97,39 @@ function BlockView({ b }: { b: Block }) {
       return <p>{b.text}</p>;
     case 'tip':
       return (
-        <p className="rounded-xl border border-brand-500/20 bg-brand-500/5 p-4 text-slate-700 dark:text-slate-200">
-          <strong>Tip:</strong> {b.text}
-        </p>
+        <blockquote className="border-l-[3px] border-[#242424] pl-5 italic dark:border-neutral-300">
+          {b.text}
+        </blockquote>
       );
     case 'ul':
       return (
-        <ul className="list-disc space-y-2 pl-5">
+        <ul className="list-disc space-y-3 pl-7 marker:text-[#242424] dark:marker:text-neutral-300">
           {b.items.map((i) => (
-            <li key={i}>{i}</li>
+            <li key={i} className="pl-1">
+              {i}
+            </li>
           ))}
         </ul>
       );
     case 'ol':
       return (
-        <ol className="list-decimal space-y-2 pl-5">
+        <ol className="list-decimal space-y-3 pl-7">
           {b.items.map((i) => (
-            <li key={i}>{i}</li>
+            <li key={i} className="pl-1">
+              {i}
+            </li>
           ))}
         </ol>
       );
     case 'table':
       return (
-        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-white/10">
-          <table className="w-full text-left text-sm">
-            <caption className="px-4 pt-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">
-              {b.caption}
-            </caption>
+        <figure className="overflow-x-auto">
+          <table className="w-full border-collapse text-left font-sans text-[15px] leading-snug">
+            <caption className={`pb-3 text-left text-sm ${MUTED}`}>{b.caption}</caption>
             <thead>
-              <tr className="border-b border-slate-200 dark:border-white/10">
+              <tr className={`border-b-2 border-[#242424] dark:border-neutral-300`}>
                 {b.head.map((h) => (
-                  <th key={h} scope="col" className="px-4 py-2 font-semibold text-slate-900 dark:text-white">
+                  <th key={h} scope="col" className={`py-2 pr-4 font-semibold ${INK}`}>
                     {h}
                   </th>
                 ))}
@@ -105,14 +137,14 @@ function BlockView({ b }: { b: Block }) {
             </thead>
             <tbody>
               {b.rows.map((r, ri) => (
-                <tr key={ri} className="border-b border-slate-100 last:border-0 dark:border-white/5">
+                <tr key={ri} className={`border-b ${RULE}`}>
                   {r.map((c, ci) =>
                     ci === 0 ? (
-                      <th key={ci} scope="row" className="px-4 py-2 font-medium text-slate-800 dark:text-slate-100">
+                      <th key={ci} scope="row" className={`py-2.5 pr-4 font-medium ${INK}`}>
                         {c}
                       </th>
                     ) : (
-                      <td key={ci} className="px-4 py-2">
+                      <td key={ci} className="py-2.5 pr-4">
                         {c}
                       </td>
                     ),
@@ -121,12 +153,28 @@ function BlockView({ b }: { b: Block }) {
               ))}
             </tbody>
           </table>
-        </div>
+        </figure>
       );
   }
 }
 
-/** /guides/:slug — one article. */
+/**
+ * Where in-article ads go: before a section heading (never mid-list or mid-table),
+ * skipping the first section so the reader gets content before any ad. Two for
+ * shorter guides, three when there are six or more later sections.
+ * Together with the ad after the article, every guide gets at least three.
+ */
+function articleAdPositions(body: Block[]): Set<number> {
+  const heads = body.flatMap((b, i) => (b.type === 'h2' && i > 0 ? [i] : []));
+  if (heads.length === 0) return new Set();
+  const want = Math.min(heads.length, heads.length >= 6 ? 3 : 2);
+  // Evenly spaced from the second section on, stopping short of the last one so
+  // the final in-article ad never sits right on top of the after-article ad.
+  return new Set(
+    Array.from({ length: want }, (_, k) => heads[Math.floor((k * heads.length) / want)]),
+  );
+}
+
 export function GuidePage() {
   const { slug = '' } = useParams();
   const g = guideBySlug(slug);
@@ -137,74 +185,145 @@ export function GuidePage() {
     ...others.filter((x) => x.category === g.category),
     ...others.filter((x) => x.category !== g.category),
   ].slice(0, 3);
-  const half = Math.ceil(g.body.length / 2);
-  // Put the in-content ad at a section boundary near the middle, never mid-list.
-  const adAt = g.body.findIndex((b, i) => i >= half && b.type === 'h2');
+  const adAt = articleAdPositions(g.body);
 
   return (
-    <article className="mx-auto w-full max-w-3xl">
-      <nav aria-label="Breadcrumb" className="mb-4 text-xs text-slate-400">
-        <Link to="/" className="hover:text-slate-700 dark:hover:text-white">Home</Link> /{' '}
-        <Link to="/guides" className="hover:text-slate-700 dark:hover:text-white">Guides</Link>
+    <article className="mx-auto w-full max-w-[680px]">
+      <nav aria-label="Breadcrumb" className={`mb-6 text-sm ${MUTED}`}>
+        <Link to="/guides" className="hover:underline">
+          Guides
+        </Link>{' '}
+        <span aria-hidden>/</span> {g.category}
       </nav>
-      <header className="mb-8">
-        <span className="text-[11px] font-bold uppercase tracking-wider text-brand-600 dark:text-brand-300">
-          {g.category}
-        </span>
-        <h1 className="mt-2 font-display text-3xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white sm:text-4xl">
+
+      <header>
+        <h1
+          className={`font-sans text-[32px] font-bold leading-[1.18] tracking-[-0.02em] sm:text-[42px] ${INK}`}
+        >
           {g.h1}
         </h1>
-        <p className="mt-3 flex flex-wrap gap-x-3 text-xs text-slate-400">
-          <span>By {GUIDE_AUTHOR}</span>
-          <span>
-            Updated <time dateTime={g.updated}>{fmtDate(g.updated)}</time>
-          </span>
-          <span>{readMinutes(g)} min read</span>
+        <p className={`mt-4 font-serif text-[20px] leading-[1.5] sm:text-[22px] ${MUTED}`}>
+          {g.description}
         </p>
+        <div className="mt-8 flex items-center gap-3">
+          <Avatar />
+          <div className="text-[15px] leading-tight">
+            <Link to="/about" className={`font-medium hover:underline ${INK}`}>
+              {GUIDE_AUTHOR}
+            </Link>
+            <p className={`mt-1 text-sm ${MUTED}`}>
+              <Dateline g={g} />
+            </p>
+          </div>
+        </div>
+        <div className={`mt-6 flex flex-wrap items-center gap-x-4 gap-y-1 border-y py-3 text-[13px] ${RULE} ${MUTED}`}>
+          {g.updated !== g.published ? (
+            <span>
+              First published <time dateTime={g.published}>{fmtDate(g.published)}</time>
+            </span>
+          ) : null}
+          {g.sources?.length ? (
+            <a href="#sources" className="hover:underline">
+              Checked against {g.sources.length} official source{g.sources.length > 1 ? 's' : ''}
+            </a>
+          ) : null}
+          <Link to="/about" className="hover:underline">
+            How we write our guides
+          </Link>
+        </div>
       </header>
 
-      <div className="glass space-y-4 p-6 text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 sm:p-8">
-        <p className="text-base font-medium text-slate-800 dark:text-slate-100">{g.intro}</p>
+      <div
+        className={`mt-10 space-y-7 font-serif text-[18px] leading-[1.65] sm:text-[20px] sm:leading-[1.6] ${INK} [&_p]:text-pretty`}
+      >
+        <p>{g.intro}</p>
         {g.body.map((b, i) => (
-          <div key={i}>
-            {i === adAt && <AdSlot placement="inContent" />}
+          <Fragment key={i}>
+            {adAt.has(i) && <AdSlot placement="article" className="!my-12 font-sans" />}
             <BlockView b={b} />
-          </div>
+          </Fragment>
         ))}
+
         {g.faqs?.length ? (
-          <section className="pt-4">
-            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+          <section>
+            <h2 className={`!mt-12 font-sans text-[22px] font-bold tracking-[-0.012em] sm:text-2xl ${INK}`}>
               Frequently asked questions
             </h2>
-            <dl className="mt-3 space-y-4">
+            <dl className="mt-6 space-y-6">
               {g.faqs.map((f) => (
                 <div key={f.q}>
-                  <dt className="font-semibold text-slate-900 dark:text-white">{f.q}</dt>
-                  <dd className="mt-1">{f.a}</dd>
+                  <dt className={`font-sans text-[17px] font-semibold sm:text-lg ${INK}`}>{f.q}</dt>
+                  <dd className="mt-2">{f.a}</dd>
                 </div>
               ))}
             </dl>
           </section>
         ) : null}
-        <div className="pt-4">
-          <Link to={`/tool/${g.tool}`} className="btn-primary inline-flex items-center gap-2">
-            <BookOpen className="h-4 w-4" /> {g.toolLabel}
-          </Link>
-        </div>
       </div>
 
-      <section className="mt-10">
-        <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-          More guides
-        </h2>
-        <ul className="mt-3 space-y-2">
+      <div className="mt-12">
+        <Link
+          to={`/tool/${g.tool}`}
+          className="inline-flex items-center gap-2 rounded-full bg-[#242424] px-5 py-2.5 font-sans text-[15px] font-medium text-white transition hover:bg-black dark:bg-neutral-100 dark:text-[#121212] dark:hover:bg-white"
+        >
+          {g.toolLabel} <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+
+      {g.sources?.length ? (
+        <section id="sources" className={`mt-12 scroll-mt-24 border-t pt-8 ${RULE}`}>
+          <h2 className={`font-sans text-base font-bold ${INK}`}>Sources</h2>
+          <ol className={`mt-3 list-decimal space-y-2 pl-5 font-sans text-[15px] ${MUTED}`}>
+            {g.sources.map((s) => (
+              <li key={s.url}>
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 underline decoration-neutral-300 underline-offset-2 hover:text-[#242424] dark:decoration-neutral-600 dark:hover:text-white"
+                >
+                  {s.title} <ExternalLink aria-hidden className="h-3.5 w-3.5" />
+                </a>
+              </li>
+            ))}
+          </ol>
+          <p className={`mt-4 font-sans text-[13px] ${MUTED}`}>
+            Specs change. We re-check these sources when we update a guide; the date at the top
+            shows the last review.
+          </p>
+        </section>
+      ) : null}
+
+      <AdSlot placement="article" className="font-sans" />
+
+      <section className={`mt-4 flex gap-4 border-t pt-8 ${RULE}`}>
+        <Avatar size="lg" />
+        <div>
+          <p className={`font-sans text-lg font-bold ${INK}`}>Written by {GUIDE_AUTHOR}</p>
+          <p className={`mt-2 font-serif text-base leading-relaxed ${MUTED}`}>
+            We build Lumacut's free, in-browser image tools and test every size, format and
+            setting in these guides with real files before we publish. Found something out of
+            date?{' '}
+            <Link to="/contact" className="underline underline-offset-2 hover:text-[#242424] dark:hover:text-white">
+              Tell us
+            </Link>
+            .
+          </p>
+        </div>
+      </section>
+
+      <section className={`mt-12 border-t pt-8 ${RULE}`}>
+        <h2 className={`font-sans text-base font-bold ${INK}`}>More from Lumacut</h2>
+        <ul>
           {related.map((r) => (
-            <li key={r.slug}>
-              <Link
-                to={`/guides/${r.slug}`}
-                className="text-sm font-semibold text-brand-600 hover:underline dark:text-brand-300"
-              >
-                {r.h1}
+            <li key={r.slug} className={`border-b last:border-0 ${RULE}`}>
+              <Link to={`/guides/${r.slug}`} className="group block py-5">
+                <span className={`font-sans text-lg font-bold leading-snug group-hover:underline ${INK}`}>
+                  {r.h1}
+                </span>
+                <span className={`mt-1 block font-sans text-[13px] ${MUTED}`}>
+                  <Dateline g={r} />
+                </span>
               </Link>
             </li>
           ))}

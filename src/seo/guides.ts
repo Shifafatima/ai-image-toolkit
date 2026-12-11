@@ -51,6 +51,13 @@ export interface Guide {
   body: Block[];
   /** Short, self-contained answers to the questions people actually search. */
   faqs?: GuideFaq[];
+  /** Official or primary references the guide's facts were checked against. Only real, verified URLs. */
+  sources?: GuideSource[];
+}
+
+export interface GuideSource {
+  title: string;
+  url: string;
 }
 
 export const GUIDE_AUTHOR = 'The Lumacut team';
@@ -67,6 +74,10 @@ export const GUIDES: Guide[] = [
     category: 'Compression',
     published: '2026-12-11',
     updated: '2026-12-11',
+    sources: [
+      { title: 'Learn Images — web.dev (Google)', url: 'https://web.dev/learn/images' },
+      { title: 'JPEG — Wikipedia', url: 'https://en.wikipedia.org/wiki/JPEG' },
+    ],
     tool: 'compressor',
     toolLabel: 'Open the Image Compressor',
     body: [
@@ -140,6 +151,11 @@ export const GUIDES: Guide[] = [
     category: 'Formats',
     published: '2026-12-11',
     updated: '2026-12-11',
+    sources: [
+      { title: 'Image file type and format guide — MDN Web Docs', url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types' },
+      { title: 'WebP: An image format for the Web — Google for Developers', url: 'https://developers.google.com/speed/webp' },
+      { title: 'PNG Specification (Third Edition) — W3C', url: 'https://www.w3.org/TR/png-3/' },
+    ],
     tool: 'converter',
     toolLabel: 'Open the Image Converter',
     body: [
@@ -217,6 +233,10 @@ export const GUIDES: Guide[] = [
     category: 'Background removal',
     published: '2026-12-11',
     updated: '2026-12-11',
+    sources: [
+      { title: 'Requirements and Best Practices for Images in Your Etsy Shop — Etsy Help', url: 'https://help.etsy.com/hc/en-us/articles/115015663347-Requirements-and-Best-Practices-for-Images-in-Your-Etsy-Shop' },
+      { title: 'Image SEO best practices — Google Search Central', url: 'https://developers.google.com/search/docs/appearance/google-images' },
+    ],
     tool: 'background-remover',
     toolLabel: 'Open the AI Background Remover',
     body: [
@@ -289,6 +309,10 @@ export const GUIDES: Guide[] = [
     category: 'Resizing',
     published: '2026-12-11',
     updated: '2026-12-11',
+    sources: [
+      { title: 'Image scaling — Wikipedia', url: 'https://en.wikipedia.org/wiki/Image_scaling' },
+      { title: 'The <img> element — MDN Web Docs', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img' },
+    ],
     tool: 'crop-resize',
     toolLabel: 'Open Crop & Resize',
     body: [
@@ -353,6 +377,10 @@ export const GUIDES: Guide[] = [
     category: 'Upscaling',
     published: '2026-12-11',
     updated: '2026-12-11',
+    sources: [
+      { title: 'Super-resolution imaging — Wikipedia', url: 'https://en.wikipedia.org/wiki/Super-resolution_imaging' },
+      { title: 'Image scaling — Wikipedia', url: 'https://en.wikipedia.org/wiki/Image_scaling' },
+    ],
     tool: 'upscaler',
     toolLabel: 'Open the AI Upscaler',
     body: [
@@ -414,6 +442,9 @@ export const GUIDES: Guide[] = [
     category: 'Watermarks',
     published: '2026-12-11',
     updated: '2026-12-11',
+    sources: [
+      { title: 'Digital watermarking — Wikipedia', url: 'https://en.wikipedia.org/wiki/Digital_watermarking' },
+    ],
     tool: 'watermark',
     toolLabel: 'Open the Watermark tool',
     body: [
@@ -476,6 +507,11 @@ export const GUIDES: Guide[] = [
     category: 'Web performance',
     published: '2026-12-11',
     updated: '2026-12-11',
+    sources: [
+      { title: 'Optimize Largest Contentful Paint — web.dev (Google)', url: 'https://web.dev/articles/optimize-lcp' },
+      { title: 'Learn Images — web.dev (Google)', url: 'https://web.dev/learn/images' },
+      { title: 'Image SEO best practices — Google Search Central', url: 'https://developers.google.com/search/docs/appearance/google-images' },
+    ],
     tool: 'compressor',
     toolLabel: 'Open the Image Compressor',
     body: [
@@ -539,6 +575,9 @@ export const GUIDES: Guide[] = [
     category: 'Selling online',
     published: '2026-12-12',
     updated: '2026-12-12',
+    sources: [
+      { title: 'Requirements and Best Practices for Images in Your Etsy Shop — Etsy Help', url: 'https://help.etsy.com/hc/en-us/articles/115015663347-Requirements-and-Best-Practices-for-Images-in-Your-Etsy-Shop' },
+    ],
     tool: 'crop-resize',
     toolLabel: 'Resize photos for Etsy',
     body: [
@@ -756,6 +795,9 @@ export const GUIDES: Guide[] = [
     category: 'Printing & crafts',
     published: '2026-12-12',
     updated: '2026-12-12',
+    sources: [
+      { title: 'Dye-sublimation printing — Wikipedia', url: 'https://en.wikipedia.org/wiki/Dye-sublimation_printing' },
+    ],
     tool: 'upscaler',
     toolLabel: 'Upscale a low-resolution design',
     body: [
@@ -955,6 +997,9 @@ export const GUIDES: Guide[] = [
     category: 'ID photos',
     published: '2026-12-12',
     updated: '2026-12-12',
+    sources: [
+      { title: 'Passport photos — U.S. Department of State, travel.state.gov', url: 'https://travel.state.gov/content/travel/en/passports/how-apply/photos.html' },
+    ],
     tool: 'crop-resize',
     toolLabel: 'Crop a photo to 2 × 2 inches',
     body: [

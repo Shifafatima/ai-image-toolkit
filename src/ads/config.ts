@@ -22,6 +22,8 @@ export const AD_SLOTS = {
   inContent: (env.VITE_AD_SLOT_IN_CONTENT || '').trim(),
   /** Home page, between sections. */
   home: (env.VITE_AD_SLOT_HOME || '').trim(),
+  /** Guide articles (3–4 per article). Falls back to the in-content unit. */
+  article: (env.VITE_AD_SLOT_ARTICLE || env.VITE_AD_SLOT_IN_CONTENT || '').trim(),
 } as const;
 
 export type AdPlacement = keyof typeof AD_SLOTS;

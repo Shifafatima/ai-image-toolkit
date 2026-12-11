@@ -45,6 +45,15 @@ body {
   mask-image: radial-gradient(circle at 50% 30%, black, transparent 85%);
 }
 
+/* Reading pages (guides): plain paper, no aurora or grid, like a print article. */
+.app-bg.paper {
+  @apply bg-white dark:bg-[#121212];
+}
+.app-bg.paper::before,
+.app-bg.paper::after {
+  display: none;
+}
+
 /* Glassmorphism */
 @layer components {
   .glass {
