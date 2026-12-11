@@ -63,6 +63,9 @@ export interface ToolPreset {
   format?: 'png' | 'jpeg' | 'webp';
   /** Background editor: solid background colour. */
   color?: string;
+  /** Crop & resize: exact output size in pixels (locks the crop to this ratio). */
+  width?: number;
+  height?: number;
 }
 
 const PRIVACY_LINE =

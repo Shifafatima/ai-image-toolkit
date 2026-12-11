@@ -16,7 +16,7 @@ import type { ImageFormat, ProcessedResult } from '@/types';
 const meta = moduleBySlug('compressor')!;
 
 /** Target-size presets in KB (0 = off, use the quality slider). */
-const TARGETS = [0, 20, 50, 100, 200, 500, 1024];
+const TARGETS = [0, 20, 30, 50, 100, 200, 500, 1024];
 const targetLabel = (kb: number) => (kb === 0 ? 'Off' : kb >= 1024 ? `${kb / 1024} MB` : `${kb} KB`);
 
 interface Props {

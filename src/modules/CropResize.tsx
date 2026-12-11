@@ -12,19 +12,27 @@ import { ASPECT_PRESETS, SOCIAL_PRESETS } from '@/lib/presets';
 import { moduleBySlug } from '@/lib/modules';
 import { cn } from '@/lib/cn';
 import type { Crop, ProcessedResult } from '@/types';
+import type { ToolPreset } from '@/seo/content';
 
 const meta = moduleBySlug('crop-resize')!;
 
-export function CropResize() {
+export function CropResize({ width: outW, height: outH, format = 'png' }: ToolPreset = {}) {
   const { images, addFiles, clear } = useImageUpload();
   const source = images[0];
-  const [ratio, setRatio] = useState<number | null>(null);
+  // A landing page can fix the output size (e.g. 1280×720); the crop is locked to its ratio.
+  const out = outW && outH ? { width: outW, height: outH } : undefined;
+  const [ratio, setRatio] = useState<number | null>(out ? out.width / out.height : null);
   const [crop, setCrop] = useState<Crop>({ x: 0, y: 0, width: 0, height: 0 });
   const [result, setResult] = useState<ProcessedResult | null>(null);
   const [busy, setBusy] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
   const [display, setDisplay] = useState({ w: 0, h: 0 });
-  const drag = useRef<{ mode: string; sx: number; sy: number; start: Crop } | null>(null);
+  const drag = useRef<{
+    mode: string;
+    sx: number;
+    sy: number;
+    start: Crop;
+  } | null>(null);
 
   // Initialize crop to centered 80% when image loads or ratio changes.
   useEffect(() => {
@@ -36,7 +44,12 @@ export function CropResize() {
       if (cw / ch > ratio) cw = ch * ratio;
       else ch = cw / ratio;
     }
-    setCrop({ x: (width - cw) / 2, y: (height - ch) / 2, width: cw, height: ch });
+    setCrop({
+      x: (width - cw) / 2,
+      y: (height - ch) / 2,
+      width: cw,
+      height: ch,
+    });
   }, [source, ratio]);
 
   const scale = useMemo(
@@ -46,7 +59,10 @@ export function CropResize() {
 
   const onImgLoad = () => {
     if (imgRef.current) {
-      setDisplay({ w: imgRef.current.clientWidth, h: imgRef.current.clientHeight });
+      setDisplay({
+        w: imgRef.current.clientWidth,
+        h: imgRef.current.clientHeight,
+      });
     }
   };
 
@@ -110,14 +126,20 @@ export function CropResize() {
     if (!source) return;
     setBusy(true);
     try {
-      const res = await cropImage(source.url, {
-        x: Math.round(crop.x),
-        y: Math.round(crop.y),
-        width: Math.round(crop.width),
-        height: Math.round(crop.height),
-      });
+      const res = await cropImage(
+        source.url,
+        {
+          x: Math.round(crop.x),
+          y: Math.round(crop.y),
+          width: Math.round(crop.width),
+          height: Math.round(crop.height),
+        },
+        format,
+        0.92,
+        out,
+      );
       setResult(res);
-      toast.success('Cropped!');
+      toast.success(out ? `Resized to ${out.width} × ${out.height}` : 'Cropped!');
     } catch {
       toast.error('Crop failed.');
     } finally {
@@ -145,40 +167,45 @@ export function CropResize() {
       ) : (
         <ToolGrid>
           <div className="flex flex-col gap-4">
-            <GlassCard>
-              <h3 className="label">Aspect ratio</h3>
-              <div className="grid grid-cols-2 gap-2">
-                {ASPECT_PRESETS.map((p) => (
-                  <button
-                    key={p.label}
-                    onClick={() => setRatio(p.ratio)}
-                    className={cn(
-                      'rounded-xl border px-3 py-2 text-sm font-semibold transition',
-                      ratio === p.ratio
-                        ? 'border-brand-500 bg-brand-500/10 text-brand-600 dark:text-brand-300'
-                        : 'border-slate-200 hover:bg-slate-500/5 dark:border-white/10',
-                    )}
-                  >
-                    {p.label}
-                  </button>
-                ))}
-              </div>
-            </GlassCard>
+            {/* With a fixed output size the ratio is locked, so ratio pickers would only distort it. */}
+            {!out && (
+              <>
+                <GlassCard>
+                  <h3 className="label">Aspect ratio</h3>
+                  <div className="grid grid-cols-2 gap-2">
+                    {ASPECT_PRESETS.map((p) => (
+                      <button
+                        key={p.label}
+                        onClick={() => setRatio(p.ratio)}
+                        className={cn(
+                          'rounded-xl border px-3 py-2 text-sm font-semibold transition',
+                          ratio === p.ratio
+                            ? 'border-brand-500 bg-brand-500/10 text-brand-600 dark:text-brand-300'
+                            : 'border-slate-200 hover:bg-slate-500/5 dark:border-white/10',
+                        )}
+                      >
+                        {p.label}
+                      </button>
+                    ))}
+                  </div>
+                </GlassCard>
 
-            <GlassCard>
-              <h3 className="label">Social presets</h3>
-              <div className="flex flex-wrap gap-2">
-                {SOCIAL_PRESETS.slice(0, 6).map((s) => (
-                  <button
-                    key={s.label}
-                    onClick={() => setRatio(s.width / s.height)}
-                    className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold transition hover:bg-slate-500/5 dark:border-white/10"
-                  >
-                    {s.label}
-                  </button>
-                ))}
-              </div>
-            </GlassCard>
+                <GlassCard>
+                  <h3 className="label">Social presets</h3>
+                  <div className="flex flex-wrap gap-2">
+                    {SOCIAL_PRESETS.slice(0, 6).map((s) => (
+                      <button
+                        key={s.label}
+                        onClick={() => setRatio(s.width / s.height)}
+                        className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold transition hover:bg-slate-500/5 dark:border-white/10"
+                      >
+                        {s.label}
+                      </button>
+                    ))}
+                  </div>
+                </GlassCard>
+              </>
+            )}
 
             <GlassCard>
               <h3 className="label">Crop dimensions (px)</h3>
@@ -190,7 +217,14 @@ export function CropResize() {
                     className="input"
                     value={Math.round(crop.width)}
                     onChange={(e) =>
-                      setCrop((c) => ({ ...c, width: Number(e.target.value) }))
+                      setCrop((c) => {
+                        const w = Number(e.target.value);
+                        return {
+                          ...c,
+                          width: w,
+                          height: ratio ? w / ratio : c.height,
+                        };
+                      })
                     }
                   />
                 </div>
@@ -201,13 +235,30 @@ export function CropResize() {
                     className="input"
                     value={Math.round(crop.height)}
                     onChange={(e) =>
-                      setCrop((c) => ({ ...c, height: Number(e.target.value) }))
+                      setCrop((c) => {
+                        const h = Number(e.target.value);
+                        return {
+                          ...c,
+                          height: h,
+                          width: ratio ? h * ratio : c.width,
+                        };
+                      })
                     }
                   />
                 </div>
               </div>
+              {out && (
+                <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                  Output is scaled to exactly{' '}
+                  <strong className="text-slate-700 dark:text-slate-200">
+                    {out.width} × {out.height} px
+                  </strong>
+                  . Move the box to choose what stays in frame.
+                </p>
+              )}
               <Button onClick={apply} loading={busy} className="mt-4 w-full">
-                <Check className="h-4 w-4" /> Apply crop
+                <Check className="h-4 w-4" />{' '}
+                {out ? `Crop & resize to ${out.width} × ${out.height}` : 'Apply crop'}
               </Button>
             </GlassCard>
           </div>

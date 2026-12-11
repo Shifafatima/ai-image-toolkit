@@ -159,9 +159,11 @@ export async function cropImage(
   crop: Crop,
   format: ImageFormat = 'png',
   quality = 0.92,
+  /** Scale the cropped area to exactly this size (e.g. 1280×720 for a thumbnail). */
+  out?: { width: number; height: number },
 ): Promise<ProcessedResult> {
   const img = await loadImageElement(src);
-  const canvas = makeCanvas(crop.width, crop.height);
+  const canvas = makeCanvas(out?.width ?? crop.width, out?.height ?? crop.height);
   const ctx = get2d(canvas);
   if (format !== 'png') {
     ctx.fillStyle = '#ffffff';
@@ -175,8 +177,8 @@ export async function cropImage(
     crop.height,
     0,
     0,
-    crop.width,
-    crop.height,
+    canvas.width,
+    canvas.height,
   );
   const blob = await canvasToBlob(canvas, format, quality);
   return blobToResult(blob, canvas.width, canvas.height, format, 'cropped.png');
