@@ -3,7 +3,8 @@
 The "See it in action" section on the home page picks the first of these that
 works, so it is never empty:
 
-1. **`background-removal.mp4`** — a real screen recording, if you drop one here.
+1. **`background-removal.mp4`** — a real screen recording, if you drop one here
+   and set `VIDEO_SRC` in `src/components/home/DemoVideo.tsx` to its path.
 2. **`hero-before.jpg` + `hero-after.png`** — the animated walkthrough played
    over a real photo. This is what ships today.
 3. The built-in vector illustration, if either photo above is missing.

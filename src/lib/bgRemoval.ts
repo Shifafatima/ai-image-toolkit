@@ -118,8 +118,15 @@ function decodeViaImageElement(input: Blob): Promise<ImageBitmap> {
   });
 }
 
-/** Probe whether the self-hosted model manifest is actually present. */
+/**
+ * Probe whether the self-hosted model manifest is actually present.
+ *
+ * Production never has it: `public/imgly/` is gitignored, and its model files
+ * are over Cloudflare's 25 MiB per-asset limit anyway. Skip the probe there, so
+ * every run doesn't cost a round trip and log a 404 before using the CDN.
+ */
 async function localAssetsAvailable(): Promise<boolean> {
+  if (import.meta.env.PROD) return false;
   try {
     const res = await fetch(`${LOCAL_PUBLIC_PATH}resources.json`, {
       method: 'GET',
