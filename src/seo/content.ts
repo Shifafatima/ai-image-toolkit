@@ -19,7 +19,7 @@ export { LANDINGS, GUIDES, GUIDE_AUTHOR };
 
 export const SITE = {
   name: 'Lumacut',
-  tagline: 'Free AI Image Toolkit — runs 100% in your browser',
+  tagline: 'Free AI Image Toolkit: runs 100% in your browser',
   /** Production domain; VITE_SITE_URL overrides it (e.g. for a staging deploy). */
   defaultUrl: 'https://lumacuttools.com',
   ogImage: '/og-image.png',
@@ -53,6 +53,8 @@ export interface PageSeo {
   /** Intent landing pages: which tool to embed and its preset. */
   tool?: string;
   preset?: ToolPreset;
+  /** Size pages: the day the sizes were last checked against the platform's help pages (YYYY-MM-DD). */
+  checked?: string;
 }
 
 /** Initial settings a landing page passes to a tool. */
@@ -69,13 +71,13 @@ export interface ToolPreset {
 }
 
 const PRIVACY_LINE =
-  'Everything runs locally in your browser — images are never uploaded to a server, there is no sign-up and no watermark.';
+  'Everything runs locally in your browser. Images are never uploaded to a server, there is no sign-up and no watermark.';
 
 export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'changefreq' | 'kind'>> = {
   'background-remover': {
-    title: 'Remove Background from Image Free — AI Background Remover',
+    title: 'Remove Background from Image Free: AI Background Remover',
     description:
-      'Remove the background from any photo in seconds with on-device AI. Free, no sign-up, no watermark, no upload — download a transparent PNG or WEBP.',
+      'Remove the background from any photo with AI that runs on your own device. Free, no sign-up, no watermark, no upload. Download a transparent PNG or WEBP.',
     h1: 'AI Background Remover',
     intro: `Lumacut's background remover is a free online tool that automatically erases the background from a photo and exports a transparent PNG or WEBP. A segmentation model runs on your own CPU or GPU (WebGPU when available). ${PRIVACY_LINE}`,
     steps: [
@@ -99,7 +101,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     ],
   },
   'crop-resize': {
-    title: 'Crop & Resize Image Online Free — Custom Size & Aspect Ratio',
+    title: 'Crop & Resize Image Online Free: Custom Size & Aspect Ratio',
     description:
       'Crop and resize images online for free. Free-form crop, preset aspect ratios (1:1, 16:9, 4:5), social media sizes and exact pixel dimensions. No upload.',
     h1: 'Crop & Resize Image',
@@ -121,7 +123,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     ],
   },
   compressor: {
-    title: 'Compress Image Online Free — Reduce JPG, PNG & WEBP Size',
+    title: 'Compress Image Online Free: Reduce JPG, PNG & WEBP Size',
     description:
       'Compress JPG, PNG and WEBP images in your browser. Adjust quality with a slider and see file-size savings live. Free, private, no upload, no limits.',
     h1: 'Image Compressor',
@@ -143,7 +145,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     ],
   },
   converter: {
-    title: 'Image Converter — PNG to JPG, JPG to WEBP, WEBP to PNG Free',
+    title: 'Image Converter: PNG to JPG, JPG to WEBP, WEBP to PNG Free',
     description:
       'Convert images between PNG, JPG and WEBP online for free. Single files or batches, converted instantly in your browser with no upload and no watermark.',
     h1: 'Image Converter (PNG, JPG, WEBP)',
@@ -165,9 +167,9 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     ],
   },
   upscaler: {
-    title: 'Image Upscaler Online Free — Enlarge Photos 2x & 4x',
+    title: 'Image Upscaler Online Free: Enlarge Photos 2x & 4x',
     description:
-      'Upscale images 2x or 4x online with adjustable sharpening. Enlarge small photos for print or web for free — processed in your browser, no upload.',
+      'Upscale images 2x or 4x online with adjustable sharpening. Enlarge small photos for print or web for free, processed in your browser, no upload.',
     h1: 'Image Upscaler (2x / 4x)',
     intro: `The Lumacut Upscaler enlarges images to 2× or 4× their original resolution with high-quality resampling and an adjustable sharpness control. ${PRIVACY_LINE}`,
     steps: [
@@ -183,7 +185,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     ],
   },
   'background-editor': {
-    title: 'Change Photo Background Online — Color, Gradient, Blur or Image',
+    title: 'Change Photo Background Online: Color, Gradient, Blur or Image',
     description:
       'Replace a photo background with a solid colour, gradient, blur or your own image. Free online background changer that runs privately in your browser.',
     h1: 'Background Editor',
@@ -196,12 +198,12 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     faqs: [
       {
         q: 'Can I add a white background for product photos?',
-        a: 'Yes. Pick a solid white colour — useful for marketplace listings such as Amazon, Etsy or Shopify.',
+        a: 'Yes. Pick a solid white colour, useful for marketplace listings such as Amazon, Etsy or Shopify.',
       },
     ],
   },
   watermark: {
-    title: 'Add Watermark to Photo Online Free — Text or Logo',
+    title: 'Add Watermark to Photo Online Free: Text or Logo',
     description:
       'Add a text or logo watermark to photos online. Control position, size and opacity, then download. Free, private and no upload required.',
     h1: 'Watermark Tool',
@@ -219,11 +221,11 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     ],
   },
   batch: {
-    title: 'Batch Image Processing — Bulk Resize, Compress & Convert to ZIP',
+    title: 'Batch Image Processing: Bulk Resize, Compress & Convert to ZIP',
     description:
       'Bulk resize, compress and convert many images at once, then download a single ZIP. Free batch image processor that runs entirely in your browser.',
     h1: 'Batch Image Processing',
-    intro: `Lumacut Batch Processing applies the same operation — resize, compress or convert — to many images at once and returns a single ZIP file. ${PRIVACY_LINE}`,
+    intro: `Lumacut Batch Processing applies the same operation (resize, compress or convert) to many images at once and returns a single ZIP file. ${PRIVACY_LINE}`,
     steps: [
       'Drop a set of images.',
       'Choose the operation and output format (JPG, WEBP or PNG).',
@@ -237,11 +239,11 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     ],
   },
   social: {
-    title: 'Social Media Image Resizer — Instagram, Facebook, YouTube Sizes',
+    title: 'Social Media Image Resizer: Instagram, Facebook, YouTube Sizes',
     description:
       'Resize one image to every social media size in one click: Instagram post & story, Facebook, X/Twitter, LinkedIn, YouTube thumbnail and more. Free.',
     h1: 'Social Media Image Toolkit',
-    intro: `The Lumacut Social Media Toolkit exports one image at the correct dimensions for each major platform — including Instagram posts and stories, Facebook, X (Twitter), LinkedIn and YouTube thumbnails. ${PRIVACY_LINE}`,
+    intro: `The Lumacut Social Media Toolkit exports one image at the correct dimensions for each major platform, including Instagram posts and stories, Facebook, X (Twitter), LinkedIn and YouTube thumbnails. ${PRIVACY_LINE}`,
     steps: [
       'Upload one image.',
       'Select the platforms and formats you need.',
@@ -285,7 +287,7 @@ export const PAGES: PageSeo[] = [
     kind: 'home',
     priority: 1.0,
     changefreq: 'weekly',
-    title: 'Remove Background from Image Free — AI Image Toolkit',
+    title: 'Remove Background from Image Free: AI Image Toolkit',
     description:
       'Free AI image tools that run in your browser: background remover, compressor, converter, upscaler, crop & resize, watermark and batch. No upload, no sign-up.',
     h1: 'Remove image backgrounds 100% automatically',
@@ -299,7 +301,7 @@ export const PAGES: PageSeo[] = [
     changefreq: 'weekly',
     title: 'All Free Online Image Tools',
     description:
-      'Every Lumacut tool in one place: remove backgrounds, compress, convert, upscale, crop, resize, watermark and batch-process images — free and private.',
+      'Every Lumacut tool in one place: remove backgrounds, compress, convert, upscale, crop, resize, watermark and batch-process images, free and private.',
     h1: 'All image tools',
     intro: `A directory of every free Lumacut image tool. ${PRIVACY_LINE}`,
   },
@@ -318,12 +320,12 @@ export const PAGES: PageSeo[] = [
     kind: 'page',
     priority: 0.8,
     changefreq: 'weekly',
-    title: 'Image Guides — Compression, Formats, Backgrounds & More',
+    title: 'Image Guides: Compression, Formats, Backgrounds & More',
     description:
       'Practical, in-depth guides to working with images: hitting file size limits, choosing JPG/PNG/WEBP, product photos, resizing, upscaling, watermarks and web speed.',
     h1: 'Image guides',
     intro:
-      'Practical, in-depth guides written by the Lumacut team on getting images right — file sizes, formats, product photos, resizing, upscaling, watermarks and website speed.',
+      'Practical, in-depth guides written by the Lumacut team on getting images right: file sizes, formats, product photos, resizing, upscaling, watermarks and website speed.',
   },
   ...GUIDES.map(
     (g): PageSeo => ({
@@ -344,9 +346,9 @@ export const PAGES: PageSeo[] = [
     kind: 'page',
     priority: 0.6,
     changefreq: 'monthly',
-    title: 'How It Works — In-Browser AI Image Processing',
+    title: 'How It Works: In-Browser AI Image Processing',
     description:
-      'How Lumacut removes backgrounds and edits images entirely in your browser with WebGPU and WebAssembly — no servers, no uploads.',
+      'How Lumacut removes backgrounds and edits images entirely in your browser with WebGPU and WebAssembly, no servers, no uploads.',
     h1: 'How it works',
     intro: `Lumacut runs AI models and image processing directly in the browser using WebGPU and WebAssembly. ${PRIVACY_LINE}`,
   },
@@ -355,7 +357,7 @@ export const PAGES: PageSeo[] = [
     kind: 'page',
     priority: 0.6,
     changefreq: 'monthly',
-    title: 'FAQ — Free Online Image Tools',
+    title: 'FAQ: Free Online Image Tools',
     description:
       'Answers about Lumacut: privacy, file formats, limits, offline use, batch processing and why the first AI run is slower.',
     h1: 'Frequently asked questions',
@@ -366,7 +368,7 @@ export const PAGES: PageSeo[] = [
       { q: 'Is there a file size limit?', a: 'Only whatever your device can hold in memory. Very large images may be slower on phones.' },
       { q: 'Why is the first AI run slow?', a: 'The model file downloads once on first use, then stays cached. Later runs start instantly.' },
       { q: 'Which formats can I export?', a: 'PNG, JPG and WEBP. Background removal exports transparent PNG by default.' },
-      { q: 'Can I process many images at once?', a: 'Yes — the Batch tool applies an operation across a whole set and gives you one ZIP back.' },
+      { q: 'Can I process many images at once?', a: 'Yes. The Batch tool applies an operation across a whole set and gives you one ZIP back.' },
       { q: 'Does it work offline?', a: 'Once the page and any model you need are cached, the tools keep working without a connection.' },
     ],
   },
@@ -376,9 +378,19 @@ export const PAGES: PageSeo[] = [
     priority: 0.5,
     changefreq: 'yearly',
     title: 'About',
-    description: 'About Lumacut — free, private image tools that run entirely in your browser.',
+    description: 'About Lumacut: free, private image tools that run entirely in your browser.',
     h1: 'About Lumacut',
     intro: `Lumacut builds free image tools that respect privacy. ${PRIVACY_LINE}`,
+  },
+  {
+    path: '/whats-new',
+    kind: 'page',
+    priority: 0.3,
+    changefreq: 'monthly',
+    title: "What's New",
+    description: 'A dated list of changes to Lumacut: new tools, new guides, new size pages and fixes.',
+    h1: "What's new",
+    intro: 'Changes to Lumacut, newest first. Small fixes are left out.',
   },
   {
     path: '/contact',
@@ -467,7 +479,7 @@ export function jsonLd(p: PageSeo, siteUrl: string): Record<string, unknown> {
   if (p.kind === 'home' || p.kind === 'tool') {
     graph.push({
       '@type': 'WebApplication',
-      name: p.kind === 'home' ? SITE.name : `${p.h1} — ${SITE.name}`,
+      name: p.kind === 'home' ? SITE.name : `${p.h1}: ${SITE.name}`,
       url,
       description: p.description,
       applicationCategory: 'MultimediaApplication',

@@ -50,7 +50,7 @@ function FeedbackForm() {
     setSending(true);
     try {
       await submitToWeb3Forms({
-        subject: `Lumacut feedback${rating ? ` — ${rating}/5` : ''}`,
+        subject: `Lumacut feedback${rating ? `, ${rating}/5` : ''}`,
         from_name: 'Lumacut feedback form',
         name: name.trim() || 'Anonymous',
         email: email.trim() || undefined,
@@ -59,7 +59,7 @@ function FeedbackForm() {
         botcheck,
       });
       setSent(true);
-      toast.success('Thanks — feedback received.');
+      toast.success('Thanks, feedback received.');
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'That did not go through.');
     } finally {
@@ -70,7 +70,7 @@ function FeedbackForm() {
   if (sent) {
     return (
       <div className="glass flex flex-col items-center justify-center gap-3 p-10 text-center">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-glow">
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-glow">
           <Heart className="h-6 w-6" />
         </span>
         <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
@@ -203,7 +203,7 @@ function TipCard() {
 
   return (
     <div className="glass flex h-full flex-col items-start gap-3 p-6 sm:p-7">
-      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-glow">
+      <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 text-white shadow-glow">
         <Heart className="h-5 w-5" />
       </span>
       <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">

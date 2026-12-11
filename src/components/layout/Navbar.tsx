@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronDown, Menu, Moon, Sparkles, Sun, X } from 'lucide-react';
+import { ChevronDown, Menu, Moon, Scissors, Sun, X } from 'lucide-react';
 import { MODULES } from '@/lib/modules';
 import { useTheme } from '@/hooks/useTheme';
 import { cn } from '@/lib/cn';
@@ -17,8 +17,8 @@ const LINKS = [
 function Brand({ onClick }: { onClick?: () => void }) {
   return (
     <Link to="/" onClick={onClick} className="flex items-center gap-2.5">
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-glow">
-        <Sparkles className="h-5 w-5" />
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-600 text-white shadow-glow">
+        <Scissors className="h-5 w-5" />
       </div>
       <div>
         <p className="font-display text-lg font-extrabold leading-none text-slate-900 dark:text-white">
@@ -95,7 +95,7 @@ function ToolsMenu() {
                 >
                   <span
                     className={cn(
-                      'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br text-white shadow-sm transition group-hover:scale-105',
+                      'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white shadow-sm transition group-hover:scale-105',
                       m.gradient,
                     )}
                   >
@@ -194,7 +194,7 @@ export function Navbar() {
                   >
                     <span
                       className={cn(
-                        'flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br text-white shadow-sm',
+                        'flex h-8 w-8 items-center justify-center rounded-lg text-white shadow-sm',
                         m.gradient,
                       )}
                     >

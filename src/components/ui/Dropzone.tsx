@@ -43,7 +43,7 @@ export function Dropzone({
       <motion.div
         animate={{ y: isDragActive ? -6 : 0, scale: isDragActive ? 1.05 : 1 }}
         className={cn(
-          'mb-3 flex items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-glow',
+          'mb-3 flex items-center justify-center rounded-2xl bg-brand-600 text-white shadow-glow',
           compact ? 'h-12 w-12' : 'h-16 w-16',
         )}
       >
@@ -57,7 +57,7 @@ export function Dropzone({
         {label ?? (isDragActive ? 'Drop to upload' : 'Drag & drop or click to upload')}
       </p>
       <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-        {hint ?? (multiple ? 'PNG, JPG, WEBP — multiple files supported' : 'PNG, JPG, WEBP up to 30MB')}
+        {hint ?? (multiple ? 'PNG, JPG or WEBP. You can drop several at once.' : 'PNG, JPG, WEBP up to 30MB')}
       </p>
     </div>
   );

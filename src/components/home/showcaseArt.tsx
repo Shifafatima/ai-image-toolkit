@@ -38,8 +38,8 @@ export const SCENES: Record<SceneId, Scene> = {
       <>
         <defs>
           <linearGradient id="sc-people-shirt" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6366f1" />
-            <stop offset="100%" stopColor="#06b6d4" />
+            <stop offset="0%" stopColor="#1d735c" />
+            <stop offset="100%" stopColor="#4aac8d" />
           </linearGradient>
         </defs>
         <path
@@ -191,8 +191,8 @@ export const SCENES: Record<SceneId, Scene> = {
       <>
         <defs>
           <linearGradient id="sc-logo-mark" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6366f1" />
-            <stop offset="100%" stopColor="#06b6d4" />
+            <stop offset="0%" stopColor="#1d735c" />
+            <stop offset="100%" stopColor="#4aac8d" />
           </linearGradient>
         </defs>
         <rect x="112" y="52" width="96" height="96" rx="28" fill="url(#sc-logo-mark)" />
@@ -275,7 +275,7 @@ export const SCENES: Record<SceneId, Scene> = {
     subject: (
       <>
         {[
-          { x: 62, fill: '#6366f1', skin: '#e8b48f', hair: '#3b2a24' },
+          { x: 62, fill: '#1d735c', skin: '#e8b48f', hair: '#3b2a24' },
           { x: 160, fill: '#f43f5e', skin: '#c98a63', hair: '#1f2937' },
           { x: 258, fill: '#10b981', skin: '#f0c9a8', hair: '#7c2d12' },
         ].map((p) => (

@@ -13,7 +13,7 @@ export function ShareBar({ title }: { title: string }) {
   // Use the live origin in the browser so links work before VITE_SITE_URL is set.
   const base = typeof window !== 'undefined' && !SITE_URL.includes('example.com') ? SITE_URL : window.location.origin;
   const url = base.replace(/\/+$/, '') + pathname;
-  const text = `${title} — free & private, runs in your browser (${SITE.name})`;
+  const text = `${title}, free & private, runs in your browser (${SITE.name})`;
   const u = encodeURIComponent(url);
   const t = encodeURIComponent(text);
 

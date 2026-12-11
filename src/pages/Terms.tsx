@@ -8,7 +8,7 @@ export function Terms() {
       <Section heading="Use of the service">
         <p>
           The toolkit is provided free of charge for personal and commercial use. You keep every
-          right to the images you process — because processing happens locally, we never receive
+          right to the images you process. Because processing happens locally, we never receive
           or claim anything.
         </p>
       </Section>
@@ -29,7 +29,7 @@ export function Terms() {
           <Link className="text-brand-600 dark:text-brand-300" to="/privacy#advertising">
             Privacy Policy
           </Link>
-          . Please do not click ads deliberately to generate revenue — this violates the ad
+          . Please do not click ads deliberately to generate revenue: this violates the ad
           networks' policies.
         </p>
       </Section>

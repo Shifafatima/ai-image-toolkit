@@ -10,6 +10,7 @@ import { Faq } from './pages/Faq';
 import { HowItWorks } from './pages/HowItWorks';
 import { Privacy } from './pages/Privacy';
 import { Terms } from './pages/Terms';
+import { WhatsNew } from './pages/WhatsNew';
 import { NotFound } from './pages/NotFound';
 import { useTheme } from './hooks/useTheme';
 import { Seo } from './seo/Seo';
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/whats-new" element={<WhatsNew />} />
           {LANDINGS.map((p) => (
             <Route key={p.path} path={p.path} element={<LandingPage page={p} />} />
           ))}

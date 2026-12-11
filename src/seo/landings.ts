@@ -7,6 +7,7 @@
  * Node-safe: no React / browser imports (imported by vite.config.ts via content.ts).
  */
 import type { PageSeo, ToolPreset } from './content';
+import { SIZES_CHECKED } from './changelog';
 
 type Landing = Omit<PageSeo, 'kind' | 'priority' | 'changefreq'> & {
   tool: string;
@@ -14,7 +15,7 @@ type Landing = Omit<PageSeo, 'kind' | 'priority' | 'changefreq'> & {
 };
 
 const LOCAL =
-  'It runs entirely in your browser, so the image is never uploaded — free, no sign-up, no watermark.';
+  'It runs entirely in your browser, so the image is never uploaded. Free, no sign-up, no watermark.';
 
 // ── "compress image to N kb" (50kb ≈ 90K/mo; 20kb, 100kb, 200kb all autocomplete-confirmed)
 const kbUse: Record<number, string> = {
@@ -34,13 +35,13 @@ function compressLanding(kb: number): Landing {
     path: `/compress-image-to-${label.toLowerCase()}`,
     tool: 'compressor',
     preset: { targetKB: kb, format: 'jpeg' },
-    title: `Compress Image to ${label} Online Free — JPG, PNG, WEBP`,
-    description: `Reduce any photo to under ${unit} in seconds. Automatic quality search keeps it as sharp as possible — free, no upload, no sign-up, no watermark.`,
+    title: `Compress Image to ${label} Online Free: JPG, PNG, WEBP`,
+    description: `Reduce any photo to under ${unit}. An automatic quality search keeps it as sharp as possible. Free, no upload, no sign-up, no watermark.`,
     h1: `Compress Image to ${label}`,
-    intro: `This free tool shrinks a JPG, PNG or WEBP photo to under ${unit} automatically. It searches for the highest quality that still fits the limit and only reduces the dimensions if quality alone is not enough — ideal for ${kbUse[kb]}. ${LOCAL}`,
+    intro: `This free tool shrinks a JPG, PNG or WEBP photo to under ${unit} automatically. It searches for the highest quality that still fits the limit and only reduces the dimensions if quality alone is not enough. Useful for ${kbUse[kb]}. ${LOCAL}`,
     steps: [
       'Drop your photo into the box above (JPG, PNG or WEBP).',
-      `The target is already set to ${unit} — the tool finds the best quality that fits.`,
+      `The target is already set to ${unit}. The tool finds the best quality that fits.`,
       'Check the preview and the new file size, then download the compressed image.',
     ],
     faqs: [
@@ -84,13 +85,13 @@ function convertLanding(from: Fmt, to: Fmt): Landing {
     path: `/${slug}`,
     tool: 'converter',
     preset: { format: to },
-    title: `${F} to ${T} Converter — Free, Batch, No Upload`,
-    description: `Convert ${F} to ${T} online for free. Batch-convert many images at once and download them as a ZIP — runs in your browser, nothing is uploaded.`,
+    title: `${F} to ${T} Converter: Free, Batch, No Upload`,
+    description: `Convert ${F} to ${T} online for free. Batch-convert many images at once and download them as a ZIP, runs in your browser, nothing is uploaded.`,
     h1: `${F} to ${T} Converter`,
     intro: `Convert ${F} images to ${T} in one click, one file or hundreds at a time. ${WHY[`${from}>${to}`]} ${LOCAL}`,
     steps: [
       `Drop one or more ${F} files into the box above.`,
-      `${T} is already selected as the output format — press Convert.`,
+      `${T} is already selected as the output format. Press Convert.`,
       'Download each image individually or everything as a single ZIP.',
     ],
     faqs: [
@@ -131,6 +132,7 @@ function sizeLanding(x: SizeSpec): Landing {
     path: `/${x.slug}`,
     tool: 'crop-resize',
     preset: { width: x.w, height: x.h, format: x.format },
+    checked: SIZES_CHECKED,
     title: x.title,
     description: x.description,
     h1: x.h1,
@@ -150,8 +152,8 @@ const SIZES: SizeSpec[] = [
     w: 1280,
     h: 720,
     format: 'jpeg',
-    title: 'YouTube Thumbnail Size (1280×720) — Free Resizer',
-    description: 'Make a YouTube thumbnail at exactly 1280 × 720 px (16:9). Crop and resize any image free in your browser — no upload, no sign-up, no watermark.',
+    title: 'YouTube Thumbnail Size (1280×720): Free Resizer',
+    description: 'Make a YouTube thumbnail at exactly 1280 × 720 px (16:9). Crop and resize any image free in your browser, no upload, no sign-up, no watermark.',
     h1: 'YouTube Thumbnail Size: 1280 × 720',
     what: 'YouTube recommends custom thumbnails at 1280 × 720 pixels (a 16:9 ratio), at least 640 pixels wide and under 2 MB.',
     why: 'It is saved as a JPG, which keeps the file small enough for YouTube’s upload limit.',
@@ -159,7 +161,7 @@ const SIZES: SizeSpec[] = [
     faqs: [
       { q: 'What size is a YouTube thumbnail?', a: '1280 × 720 pixels with a 16:9 aspect ratio. YouTube accepts JPG, PNG and GIF thumbnails under 2 MB, with a minimum width of 640 pixels.' },
       { q: 'Why does my thumbnail look cut off?', a: 'Your image was not 16:9, so YouTube cropped or added bars. Cropping to 1280 × 720 here first means YouTube shows exactly what you chose.' },
-      { q: 'My thumbnail is still over 2 MB.', a: 'Open “Compress image to 1MB” and drop the downloaded thumbnail in — it keeps the size and only reduces the file weight.' },
+      { q: 'My thumbnail is still over 2 MB.', a: 'Open “Compress image to 1MB” and drop the downloaded thumbnail in. It keeps the size and only reduces the file weight.' },
       { q: 'Can I upload a custom thumbnail on a new channel?', a: 'YouTube may ask you to verify your account before custom thumbnails are allowed. Check the Features section of YouTube Studio settings.' },
     ],
   },
@@ -168,10 +170,10 @@ const SIZES: SizeSpec[] = [
     w: 1080,
     h: 1350,
     format: 'jpeg',
-    title: 'Resize Image for Instagram (1080×1350) — Free, No Crop Surprise',
+    title: 'Resize Image for Instagram (1080×1350): Free, No Crop Surprise',
     description: 'Resize any photo for an Instagram post at 1080 × 1350 px (4:5 portrait), the size that fills the most of the feed. Free, private, no watermark.',
     h1: 'Resize Image for Instagram Post',
-    what: 'Instagram shows feed photos 1080 pixels wide, and the tallest shape it allows in the feed is 4:5 portrait — 1080 × 1350 pixels.',
+    what: 'Instagram shows feed photos 1080 pixels wide, and the tallest shape it allows in the feed is 4:5 portrait, 1080 × 1350 pixels.',
     why: 'A portrait post takes up more of the screen than a square one, which helps it get noticed while people scroll.',
     tip: 'Want a square post instead? Open the full Crop & Resize tool and pick 1:1.',
     faqs: [
@@ -186,12 +188,12 @@ const SIZES: SizeSpec[] = [
     w: 1080,
     h: 1920,
     format: 'jpeg',
-    title: 'Instagram Story Size (1080×1920) — Free Story Resizer',
-    description: 'Resize photos to the Instagram Story and Reels cover size, 1080 × 1920 px (9:16). Crop and download free in your browser — nothing is uploaded.',
+    title: 'Instagram Story Size (1080×1920): Free Story Resizer',
+    description: 'Resize photos to the Instagram Story and Reels cover size, 1080 × 1920 px (9:16). Crop and download free in your browser, nothing is uploaded.',
     h1: 'Instagram Story Size: 1080 × 1920',
     what: 'Instagram Stories and Reels are full-screen vertical images at 1080 × 1920 pixels, a 9:16 ratio.',
     why: 'Uploading a picture in this exact shape stops Instagram from zooming in or adding blurred bars around it.',
-    tip: 'Leave roughly the top and bottom 250 pixels free of text — the profile name and reply bar cover them.',
+    tip: 'Leave roughly the top and bottom 250 pixels free of text: the profile name and reply bar cover them.',
     faqs: [
       { q: 'What size is an Instagram Story?', a: '1080 × 1920 pixels, a 9:16 vertical ratio. The same size works for Reels covers and Facebook Stories.' },
       { q: 'Why does my Story look zoomed in?', a: 'The photo was a different shape, so Instagram scaled it to fill the screen. Crop it to 9:16 here first so you decide what is shown.' },
@@ -203,8 +205,8 @@ const SIZES: SizeSpec[] = [
     w: 1584,
     h: 396,
     format: 'jpeg',
-    title: 'LinkedIn Banner Size (1584×396) — Free Banner Resizer',
-    description: 'Resize any image to the LinkedIn profile background size, 1584 × 396 px (4:1). Free crop and resize in your browser — no upload, no watermark.',
+    title: 'LinkedIn Banner Size (1584×396): Free Banner Resizer',
+    description: 'Resize any image to the LinkedIn profile background size, 1584 × 396 px (4:1). Free crop and resize in your browser, no upload, no watermark.',
     h1: 'LinkedIn Banner Size: 1584 × 396',
     what: 'LinkedIn recommends a profile background photo of 1584 × 396 pixels, a wide 4:1 banner.',
     why: 'Most photos are far taller than 4:1, so choosing the crop yourself avoids LinkedIn cutting off the part you care about.',
@@ -220,8 +222,8 @@ const SIZES: SizeSpec[] = [
     w: 1500,
     h: 500,
     format: 'jpeg',
-    title: 'X (Twitter) Header Size (1500×500) — Free Resizer',
-    description: 'Resize an image to the X / Twitter header size, 1500 × 500 px (3:1). Crop it exactly, free and private — your photo never leaves your device.',
+    title: 'X (Twitter) Header Size (1500×500): Free Resizer',
+    description: 'Resize an image to the X / Twitter header size, 1500 × 500 px (3:1). Crop it exactly, free and private: your photo never leaves your device.',
     h1: 'X (Twitter) Header Size: 1500 × 500',
     what: 'X (formerly Twitter) recommends a profile header image of 1500 × 500 pixels, a 3:1 ratio.',
     why: 'Cropping to 3:1 yourself means the part of the photo you want is the part that shows.',
@@ -237,7 +239,7 @@ const SIZES: SizeSpec[] = [
     w: 3000,
     h: 2250,
     format: 'jpeg',
-    title: 'Resize Image for Etsy Listings (3000×2250, 4:3) — Free',
+    title: 'Resize Image for Etsy Listings (3000×2250, 4:3): Free',
     description: 'Resize product photos for Etsy at 3000 × 2250 px (4:3): sharp when zoomed and cropped well in thumbnails. Free, in your browser, no upload.',
     h1: 'Resize Image for Etsy Listing Photos',
     what: 'Etsy recommends listing photos at least 2000 pixels on the shortest side, and a 4:3 landscape shape shows well both in search results and in the listing.',
@@ -245,7 +247,7 @@ const SIZES: SizeSpec[] = [
     tip: 'Read our Etsy listing photo size guide for thumbnail tips.',
     faqs: [
       { q: 'What is the best Etsy listing photo size?', a: 'Etsy recommends at least 2000 pixels on the shortest side. A 4:3 photo such as 3000 × 2250 crops well into Etsy’s thumbnails.' },
-      { q: 'Will this make a small photo sharper?', a: 'No — resizing up does not add detail. If your photo is under 2000 pixels on its short side, run it through the Upscaler first.' },
+      { q: 'Will this make a small photo sharper?', a: 'No. Resizing up does not add detail. If your photo is under 2000 pixels on its short side, run it through the Upscaler first.' },
       { q: 'Should I use a white background?', a: 'Etsy does not require one, but a clean background makes thumbnails easier to read. The Product Photo White Background tool does it in one click.' },
     ],
   },
@@ -254,8 +256,8 @@ const SIZES: SizeSpec[] = [
     w: 600,
     h: 600,
     format: 'jpeg',
-    title: '2x2 Passport Photo Resizer (600×600 px) — US Digital Size',
-    description: 'Crop a photo to the US 2x2 inch passport and visa shape and save it at 600 × 600 px for online forms. Free and private — no upload.',
+    title: '2x2 Passport Photo Resizer (600×600 px): US Digital Size',
+    description: 'Crop a photo to the US 2x2 inch passport and visa shape and save it at 600 × 600 px for online forms. Free and private, no upload.',
     h1: '2x2 Passport Photo (600 × 600 px)',
     what: 'US passport photos are 2 × 2 inches, and digital passport and visa photos must be square, at least 600 × 600 pixels.',
     why: 'Because the photo is processed on your device, your ID picture is never sent to a server.',
@@ -263,7 +265,7 @@ const SIZES: SizeSpec[] = [
     faqs: [
       { q: 'What size is a 2x2 passport photo in pixels?', a: 'A digital US passport or visa photo must be square and at least 600 × 600 pixels. This tool saves it at exactly 600 × 600.' },
       { q: 'How big should my head be?', a: 'The US State Department asks for the head (chin to top of hair) to be 1 to 1⅜ inches of the 2-inch photo, which is about 50–69% of the height.' },
-      { q: 'Does this check the background and lighting?', a: 'No. It sets the size and crop only. The rules also require a plain white or off-white background, no glasses and a neutral expression — see the official State Department page.' },
+      { q: 'Does this check the background and lighting?', a: 'No. It sets the size and crop only. The rules also require a plain white or off-white background, no glasses and a neutral expression. See the official State Department page.' },
       { q: 'Is my photo uploaded?', a: 'No. Cropping happens in your browser, so the photo never leaves your device.' },
     ],
   },
@@ -283,18 +285,18 @@ const LANDINGS_RAW: Landing[] = [
     path: '/remove-background-from-logo',
     tool: 'background-remover',
     preset: {},
-    title: 'Remove Background from Logo — Transparent PNG Free',
-    description: 'Make a logo background transparent in seconds with AI. Get a clean transparent PNG for websites, slides and merch — free, no upload, no watermark.',
+    title: 'Remove Background from Logo: Transparent PNG Free',
+    description: 'Make a logo background transparent with AI. Get a clean transparent PNG for websites, slides and merch, free, no upload, no watermark.',
     h1: 'Remove Background from Logo',
     intro: `Turn a logo on a white or coloured background into a transparent PNG you can place on any website, slide deck, video or T-shirt mock-up. The AI detects the logo shape, including text and thin lines. ${LOCAL}`,
     steps: [
-      'Drop your logo (JPG, PNG or WEBP) into the box above — use the largest version you have.',
+      'Drop your logo (JPG, PNG or WEBP) into the box above. Use the largest version you have.',
       'The AI removes the background automatically in a few seconds.',
       'Touch up any edges with the brush if needed, then download a transparent PNG.',
     ],
     faqs: [
       { q: 'How do I make my logo background transparent?', a: 'Upload the logo above. The background is removed automatically and you can download a transparent PNG immediately.' },
-      { q: 'What resolution should the logo be?', a: 'Use the largest file you have — at least 1000 px wide. Small, blurry logos give soft edges; run them through the Upscaler first.' },
+      { q: 'What resolution should the logo be?', a: 'Use the largest file you have, at least 1000 px wide. Small, blurry logos give soft edges; run them through the Upscaler first.' },
       { q: 'Which format keeps transparency?', a: 'PNG or WEBP. JPG does not support transparency and will fill the background with white.' },
     ],
   },
@@ -302,13 +304,13 @@ const LANDINGS_RAW: Landing[] = [
     path: '/remove-background-from-signature',
     tool: 'background-remover',
     preset: {},
-    title: 'Remove Background from Signature — Transparent PNG',
-    description: 'Photograph your handwritten signature and get a transparent PNG to paste into PDFs, Word and contracts. Free and private — the image never leaves your device.',
+    title: 'Remove Background from Signature: Transparent PNG',
+    description: 'Photograph your handwritten signature and get a transparent PNG to paste into PDFs, Word and contracts. Free and private: the image never leaves your device.',
     h1: 'Remove Background from Signature',
     intro: `Sign a sheet of white paper, take a photo, and this tool turns it into a transparent PNG signature you can insert into PDFs, Word documents, emails and contracts. Because a signature is sensitive, processing happens only on your device. ${LOCAL}`,
     steps: [
       'Sign on plain white paper with a dark pen and photograph it in good light.',
-      'Drop the photo above — the paper background is removed automatically.',
+      'Drop the photo above: the paper background is removed automatically.',
       'Download the transparent PNG and insert it into your document.',
     ],
     faqs: [
@@ -321,12 +323,12 @@ const LANDINGS_RAW: Landing[] = [
     path: '/product-photo-white-background',
     tool: 'background-editor',
     preset: { color: '#ffffff' },
-    title: 'Product Photo White Background — Amazon & Shopify Ready',
-    description: 'Put any product photo on a pure white background (#FFFFFF) for Amazon, eBay, Etsy and Shopify listings. AI cut-out in seconds — free, no upload.',
+    title: 'Product Photo White Background: Amazon & Shopify Ready',
+    description: 'Put any product photo on a pure white background (#FFFFFF) for Amazon, eBay, Etsy and Shopify listings. Cut out with AI, free, no upload.',
     h1: 'Product Photo White Background',
-    intro: `Marketplaces such as Amazon require the main product image on a pure white background (RGB 255,255,255). This tool cuts the product out with AI and places it on clean white automatically — no studio or Photoshop needed. ${LOCAL}`,
+    intro: `Marketplaces such as Amazon require the main product image on a pure white background (RGB 255,255,255). This tool cuts the product out with AI and places it on clean white automatically, no studio or Photoshop needed. ${LOCAL}`,
     steps: [
-      'Drop your product photo above — any background works.',
+      'Drop your product photo above. Any background works.',
       'The AI cuts out the product and places it on pure white (#FFFFFF).',
       'Download as JPG for marketplace listings, or pick another colour or gradient.',
     ],

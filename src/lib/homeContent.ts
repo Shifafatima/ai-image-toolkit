@@ -24,7 +24,7 @@ export const STEPS: Item[] = [
   {
     icon: UploadCloud,
     title: '1. Upload your image',
-    body: 'Drag a JPG, PNG or WEBP into the box above, or click to browse. Nothing is sent anywhere — the file is read straight into this tab.',
+    body: 'Drag a JPG, PNG or WEBP into the box above, or click to browse. Nothing is sent anywhere: the file is read straight into this tab.',
   },
   {
     icon: Sparkles,
@@ -121,7 +121,7 @@ export const FEATURES: Item[] = [
   {
     icon: Layers,
     title: 'Part of a full toolkit',
-    body: 'Crop, compress, convert, upscale, watermark and export social sizes — the cutout flows straight into the next tool.',
+    body: 'Crop, compress, convert, upscale, watermark and export social sizes. The cutout goes straight into the next tool.',
   },
 ];
 
@@ -155,7 +155,7 @@ export const FAQS = [
   },
   {
     q: 'Can I replace the background instead of deleting it?',
-    a: 'Yes — the Background Editor puts a solid colour, gradient, blur or your own image behind the cutout, and exports the composite.',
+    a: 'Yes. The Background Editor puts a solid colour, gradient, blur or your own image behind the cutout, and exports the composite.',
   },
   {
     q: 'Can I process a whole folder at once?',

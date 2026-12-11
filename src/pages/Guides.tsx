@@ -55,7 +55,7 @@ export function Guides() {
           Image guides
         </h1>
         <p className={`mt-3 font-serif text-lg leading-relaxed ${MUTED}`}>
-          Practical, in-depth guides on getting images right — file sizes, formats, product
+          Practical, in-depth guides on getting images right: file sizes, formats, product
           photos, printing, ID photos and website speed. Written and checked by {GUIDE_AUTHOR}.
         </p>
       </header>

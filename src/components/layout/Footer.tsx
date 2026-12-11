@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { openConsentSettings } from '@/ads/AdSlot';
-import { Sparkles } from 'lucide-react';
+import { Scissors } from 'lucide-react';
 
 const FEATURED = [
   [
@@ -20,6 +20,7 @@ const LEGAL = [
   { to: '/about', label: 'About' },
   { to: '/faq', label: 'FAQ' },
   { to: '/contact', label: 'Contact' },
+  { to: '/whats-new', label: "What's new" },
   { to: '/how-it-works', label: 'How processing works' },
   { to: '/privacy', label: 'Privacy' },
   { to: '/terms', label: 'Terms' },
@@ -36,22 +37,21 @@ export function Footer() {
     if (!openConsentSettings()) navigate('/privacy#cookies');
   };
   return (
-    <footer className="mt-16 border-t border-slate-200/70 bg-white/50 backdrop-blur-sm dark:border-white/10 dark:bg-white/[0.02]">
+    <footer className="mt-16 border-t border-slate-200/70 bg-white dark:border-white/10 dark:bg-white/[0.02]">
       <div className="mx-auto grid w-full max-w-7xl gap-10 px-4 py-14 md:grid-cols-[1.4fr_1fr_1fr] lg:px-6">
         {/* Brand */}
         <div>
           <Link to="/" className="flex items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-glow">
-              <Sparkles className="h-5 w-5" />
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-white shadow-glow">
+              <Scissors className="h-5 w-5" />
             </span>
             <span className="font-display text-lg font-extrabold text-slate-900 dark:text-white">
               Luma<span className="text-brand-500">cut</span>
             </span>
           </Link>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-            A professional image toolkit to optimize, convert, and prepare assets in seconds
-            right from your browser. No uploads, no waiting, and full privacy control on every
-            export.
+            Free image tools that run on your own computer. Cut out, compress, resize and
+            convert photos without sending them anywhere.
           </p>
         </div>
 

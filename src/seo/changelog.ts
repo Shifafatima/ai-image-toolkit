@@ -1,0 +1,51 @@
+/**
+ * What's new: a plain record of real changes to the site, newest first.
+ * Taken from the project's commit history. Add an entry when something
+ * visitors would notice ships. Node-safe (read by vite-plugin-seo.ts).
+ */
+export interface ChangeEntry {
+  date: string; // YYYY-MM-DD
+  items: string[];
+}
+
+export const CHANGELOG: ChangeEntry[] = [
+  {
+    date: '2026-12-12',
+    items: [
+      'A calmer look: one green colour instead of purple-to-blue gradients, a scissors logo, and plainer wording across the site.',
+      'Size pages (YouTube, Instagram, LinkedIn, X, Etsy, passport) now say when we last checked the sizes against the platform’s own help pages.',
+      'New size pages: YouTube thumbnail, Instagram post and story, LinkedIn banner, X header, Etsy listing photo and the US 2x2 passport photo.',
+      'New file-size targets for the compressor, and a PNG to WEBP converter page.',
+      'Guides: 12 long articles, from file sizes and formats to Etsy photos, Cricut print then cut, sublimation, photo Christmas cards and US passport photos. Each has its own diagram and a list of the sources we used.',
+      'A fuller About page.',
+      'Fixed three files the site asked for but could not find, including the browser tab icon.',
+    ],
+  },
+  {
+    date: '2026-12-08',
+    items: [
+      'The site got its name, Lumacut, and moved to lumacuttools.com.',
+      'Pages for common jobs, such as compressing a photo to 50 KB or turning a product photo white, each with the right tool already set up.',
+      'A contact address: support@lumacuttools.com.',
+    ],
+  },
+  {
+    date: '2026-08-31',
+    items: ['A feedback form on the home page, so you can tell us what is broken or missing.'],
+  },
+  {
+    date: '2026-08-06',
+    items: [
+      'First version: background remover, crop and resize, compressor, converter, upscaler, background editor, watermark, batch processing and social media sizes. All of them run in your browser.',
+    ],
+  },
+];
+
+/** The day the platform size pages were last checked against each platform's help pages. */
+export const SIZES_CHECKED = '2026-12-12';
+
+export function fmtLongDate(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number);
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  return `${d} ${months[m - 1]} ${y}`;
+}

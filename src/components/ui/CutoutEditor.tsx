@@ -260,7 +260,7 @@ export function CutoutEditor({ originalUrl, cutoutUrl, onApply, onCancel }: Prop
       </div>
 
       <p className="text-xs text-slate-400">
-        Paint over anything the AI wrongly removed to bring it back from the original —
+        Paint over anything the AI wrongly removed to bring it back from the original,
         or switch to Erase to cut away what it wrongly kept.
       </p>
 

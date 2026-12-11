@@ -112,7 +112,7 @@ export function SocialMedia() {
                     <span
                       className={cn(
                         'rounded-md px-2 py-0.5 text-[10px] font-bold uppercase text-white',
-                        'bg-gradient-to-r from-brand-500 to-accent-500',
+                        'bg-brand-600',
                       )}
                     >
                       {p.platform}

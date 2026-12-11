@@ -1,3 +1,4 @@
+import { fmtLongDate } from './changelog';
 import { Link } from 'react-router-dom';
 import { LANDINGS, TOOL_SEO, type PageSeo } from './content';
 import { MODULES } from '@/lib/modules';
@@ -13,7 +14,7 @@ const chip =
  * use it, FAQs and internal links. Gives every page unique text (needed both
  * for ranking and for AdSense approval — thin pages get rejected).
  */
-export function SeoContent({ page, toolSlug }: { page: Pick<PageSeo, 'h1' | 'intro' | 'steps' | 'faqs' | 'path'>; toolSlug: string }) {
+export function SeoContent({ page, toolSlug }: { page: Pick<PageSeo, 'h1' | 'intro' | 'steps' | 'faqs' | 'path' | 'checked'>; toolSlug: string }) {
   const related = MODULES.filter((m) => m.slug !== toolSlug).slice(0, 5);
   // Same-tool landings first (most relevant), then a few others.
   const tasks = [
@@ -32,6 +33,13 @@ export function SeoContent({ page, toolSlug }: { page: Pick<PageSeo, 'h1' | 'int
       <div>
         <h2 className={h2}>{isLanding ? `About this tool` : `About the ${page.h1}`}</h2>
         <p className="mt-3">{page.intro}</p>
+        {page.checked && (
+          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+            Sizes last checked against the platform’s own help pages on{' '}
+            <time dateTime={page.checked}>{fmtLongDate(page.checked)}</time>. Platforms change
+            these now and then, so if something looks off, <Link className="underline" to="/contact">tell us</Link>.
+          </p>
+        )}
         {isLanding && mainTool && (
           <p className="mt-3">
             Need more control? Open the full{' '}

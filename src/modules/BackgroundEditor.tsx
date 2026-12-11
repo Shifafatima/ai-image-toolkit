@@ -18,7 +18,7 @@ import type { BackgroundMode, ProcessedResult } from '@/types';
 
 const meta = moduleBySlug('background-editor')!;
 
-export function BackgroundEditor({ color: initialColor = '#6366f1' }: { color?: string } = {}) {
+export function BackgroundEditor({ color: initialColor = '#1d735c' }: { color?: string } = {}) {
   const { images, addFiles, clear } = useImageUpload();
   const source = images[0];
   const [mode, setMode] = useState<BackgroundMode>('color');

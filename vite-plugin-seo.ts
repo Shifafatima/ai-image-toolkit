@@ -13,6 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
 import type { Block } from './src/seo/guides';
+import { CHANGELOG } from './src/seo/changelog';
 import {
   GUIDES,
   GUIDE_AUTHOR,
@@ -93,9 +94,10 @@ function snapshot(p: PageSeo): string {
         ${
           p.guide
             ? `<article><h1>${esc(p.h1)}</h1><p><small>By ${esc(GUIDE_AUTHOR)} · Published <time datetime="${p.guide.published}">${p.guide.published}</time> · Updated <time datetime="${p.guide.updated}">${p.guide.updated}</time></small></p>${p.guide.cover ? `<figure><img src="${esc(p.guide.cover.src)}" alt="${esc(p.guide.cover.alt)}" width="${p.guide.cover.width}" height="${p.guide.cover.height}" />${p.guide.cover.credit ? `<figcaption>Photo: ${esc(p.guide.cover.credit)}</figcaption>` : ''}</figure>` : ''}<p>${esc(p.intro)}</p>${p.guide.body.map(blockHtml).join('')}${p.guide.sources?.length ? `<h2>Sources</h2><ol>${p.guide.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ol>` : ''}<p><a href="/tool/${p.guide.tool}">${esc(p.guide.toolLabel)}</a></p></article>`
-            : `<h1>${esc(p.h1)}</h1><p>${esc(p.intro)}</p>`
+            : `<h1>${esc(p.h1)}</h1><p>${esc(p.intro)}</p>${p.checked ? `<p><small>Sizes last checked <time datetime="${p.checked}">${p.checked}</time></small></p>` : ''}`
         }
-        ${p.path === '/guides' ? `<ul>${GUIDES.map((g) => `<li><a href="/guides/${g.slug}">${esc(g.h1)}</a> — ${esc(g.description)}</li>`).join('')}</ul>` : ''}
+        ${p.path === '/guides' ? `<ul>${GUIDES.map((g) => `<li><a href="/guides/${g.slug}">${esc(g.h1)}</a>: ${esc(g.description)}</li>`).join('')}</ul>` : ''}
+        ${p.path === '/whats-new' ? CHANGELOG.map((e) => `<h2><time datetime="${e.date}">${e.date}</time></h2><ul>${e.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`).join('') : ''}
         ${steps}
         ${faqs}
         <nav aria-label="Image tools"><h2>Free image tools</h2><ul>${toolLinks}</ul></nav>

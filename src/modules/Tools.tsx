@@ -13,7 +13,7 @@ export function Tools() {
           All tools
         </h1>
         <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
-          {MODULES.length} modules — every one runs entirely on your device.
+          {MODULES.length} tools, and every one runs entirely on your device.
         </p>
       </div>
 
@@ -33,7 +33,7 @@ export function Tools() {
                 <Link to={`/tool/${m.slug}`}>
                   <div className="glass group h-full p-5 transition hover:-translate-y-1 hover:shadow-glow">
                     <div
-                      className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br ${m.gradient} text-white shadow-glow transition group-hover:scale-110`}
+                      className={`mb-4 flex h-12 w-12 items-center justify-center rounded-2xl ${m.gradient} text-white shadow-glow transition group-hover:scale-110`}
                     >
                       <m.icon className="h-6 w-6" />
                     </div>
