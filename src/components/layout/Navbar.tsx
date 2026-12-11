@@ -8,6 +8,8 @@ import { cn } from '@/lib/cn';
 
 const LINKS = [
   { to: '/', label: 'Home', end: true },
+  { to: '/guides', label: 'Guides' },
+  { to: '/about', label: 'About' },
   { to: '/contact', label: 'Contact us' },
   { to: '/privacy', label: 'Privacy' },
 ];

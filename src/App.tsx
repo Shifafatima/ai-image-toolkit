@@ -15,6 +15,7 @@ import { useTheme } from './hooks/useTheme';
 import { Seo } from './seo/Seo';
 import { LANDINGS } from './seo/content';
 import { LandingPage } from './pages/LandingPage';
+import { GuidePage, Guides } from './pages/Guides';
 
 export default function App() {
   const { theme } = useTheme();
@@ -25,6 +26,8 @@ export default function App() {
           <Route index element={<Dashboard />} />
           <Route path="/tools" element={<Tools />} />
           <Route path="/tool/:slug" element={<ToolRouter />} />
+          <Route path="/guides" element={<Guides />} />
+          <Route path="/guides/:slug" element={<GuidePage />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/faq" element={<Faq />} />

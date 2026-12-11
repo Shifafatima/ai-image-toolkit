@@ -13,8 +13,9 @@
  */
 
 import { LANDINGS } from './landings';
+import { GUIDES, GUIDE_AUTHOR, type Guide } from './guides';
 
-export { LANDINGS };
+export { LANDINGS, GUIDES, GUIDE_AUTHOR };
 
 export const SITE = {
   name: 'Lumacut',
@@ -44,8 +45,10 @@ export interface PageSeo {
   faqs?: Faq[];
   priority: number;
   changefreq: 'daily' | 'weekly' | 'monthly' | 'yearly';
-  /** 'tool' pages get SoftwareApplication + HowTo schema. */
-  kind: 'home' | 'tool' | 'page';
+  /** 'tool' pages get SoftwareApplication + HowTo schema; 'article' pages get Article schema. */
+  kind: 'home' | 'tool' | 'page' | 'article';
+  /** Articles: the guide this page renders. */
+  guide?: Guide;
   noindex?: boolean;
   /** Intent landing pages: which tool to embed and its preset. */
   tool?: string;
@@ -308,6 +311,31 @@ export const PAGES: PageSeo[] = [
   ),
   ...LANDINGS,
   {
+    path: '/guides',
+    kind: 'page',
+    priority: 0.8,
+    changefreq: 'weekly',
+    title: 'Image Guides — Compression, Formats, Backgrounds & More',
+    description:
+      'Practical, in-depth guides to working with images: hitting file size limits, choosing JPG/PNG/WEBP, product photos, resizing, upscaling, watermarks and web speed.',
+    h1: 'Image guides',
+    intro:
+      'Practical, in-depth guides written by the Lumacut team on getting images right — file sizes, formats, product photos, resizing, upscaling, watermarks and website speed.',
+  },
+  ...GUIDES.map(
+    (g): PageSeo => ({
+      path: `/guides/${g.slug}`,
+      kind: 'article',
+      priority: 0.7,
+      changefreq: 'monthly',
+      title: g.title,
+      description: g.description,
+      h1: g.h1,
+      intro: g.intro,
+      guide: g,
+    }),
+  ),
+  {
     path: '/how-it-works',
     kind: 'page',
     priority: 0.6,
@@ -447,6 +475,23 @@ export function jsonLd(p: PageSeo, siteUrl: string): Record<string, unknown> {
     });
   }
 
+  if (p.guide) {
+    graph.push({
+      '@type': 'Article',
+      '@id': url + '#article',
+      headline: p.h1,
+      description: p.description,
+      datePublished: p.guide.published,
+      dateModified: p.guide.updated,
+      author: { '@type': 'Organization', name: GUIDE_AUTHOR, url: absUrl(siteUrl, '/about') },
+      publisher: { '@id': org['@id'] },
+      image: absUrl(siteUrl, SITE.ogImage),
+      mainEntityOfPage: { '@id': url + '#webpage' },
+      articleSection: p.guide.category,
+      inLanguage: 'en',
+    });
+  }
+
   if (p.steps?.length) {
     graph.push({
       '@type': 'HowTo',
@@ -470,6 +515,7 @@ export function jsonLd(p: PageSeo, siteUrl: string): Record<string, unknown> {
   if (p.path !== '/') {
     const crumbs = [{ name: 'Home', path: '/' }];
     if (p.kind === 'tool') crumbs.push({ name: 'Tools', path: '/tools' });
+    if (p.kind === 'article') crumbs.push({ name: 'Guides', path: '/guides' });
     crumbs.push({ name: p.h1, path: p.path });
     graph.push({
       '@type': 'BreadcrumbList',

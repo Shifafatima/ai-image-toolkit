@@ -16,6 +16,7 @@ const FEATURED = [
 ];
 
 const LEGAL = [
+  { to: '/guides', label: 'Guides' },
   { to: '/about', label: 'About' },
   { to: '/faq', label: 'FAQ' },
   { to: '/contact', label: 'Contact' },

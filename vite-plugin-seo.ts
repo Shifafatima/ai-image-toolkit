@@ -12,7 +12,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
+import type { Block } from './src/seo/guides';
 import {
+  GUIDES,
+  GUIDE_AUTHOR,
   NOT_FOUND,
   PAGES,
   SITE,
@@ -49,6 +52,21 @@ function headTags(p: PageSeo, siteUrl: string): string {
     .join('\n    ');
 }
 
+function blockHtml(b: Block): string {
+  switch (b.type) {
+    case 'h2':
+      return `<h2>${esc(b.text)}</h2>`;
+    case 'p':
+      return `<p>${esc(b.text)}</p>`;
+    case 'tip':
+      return `<p><strong>Tip:</strong> ${esc(b.text)}</p>`;
+    case 'ul':
+      return `<ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
+    case 'ol':
+      return `<ol>${b.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ol>`;
+  }
+}
+
 /** Plain semantic HTML that mirrors the page's key content. */
 function snapshot(p: PageSeo): string {
   const toolLinks = Object.entries(TOOL_SEO)
@@ -65,13 +83,17 @@ function snapshot(p: PageSeo): string {
   return `<div class="mx-auto max-w-3xl px-4 py-16 text-slate-600" data-seo-snapshot>
       <header><a href="/"><strong>${esc(SITE.name)}</strong></a></header>
       <main>
-        <h1>${esc(p.h1)}</h1>
-        <p>${esc(p.intro)}</p>
+        ${
+          p.guide
+            ? `<article><h1>${esc(p.h1)}</h1><p><small>By ${esc(GUIDE_AUTHOR)} · Published <time datetime="${p.guide.published}">${p.guide.published}</time> · Updated <time datetime="${p.guide.updated}">${p.guide.updated}</time></small></p><p>${esc(p.intro)}</p>${p.guide.body.map(blockHtml).join('')}<p><a href="/tool/${p.guide.tool}">${esc(p.guide.toolLabel)}</a></p></article>`
+            : `<h1>${esc(p.h1)}</h1><p>${esc(p.intro)}</p>`
+        }
+        ${p.path === '/guides' ? `<ul>${GUIDES.map((g) => `<li><a href="/guides/${g.slug}">${esc(g.h1)}</a> — ${esc(g.description)}</li>`).join('')}</ul>` : ''}
         ${steps}
         ${faqs}
         <nav aria-label="Image tools"><h2>Free image tools</h2><ul>${toolLinks}</ul></nav>
       </main>
-      <footer><a href="/about">About</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a></footer>
+      <footer><a href="/guides">Guides</a> · <a href="/about">About</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a></footer>
     </div>`;
 }
 
@@ -87,11 +109,12 @@ function render(template: string, p: PageSeo, siteUrl: string): string {
 }
 
 function sitemap(siteUrl: string): string {
-  const today = new Date().toISOString().slice(0, 10);
+  // Only emit <lastmod> where we know the real date (guides). Stamping every
+  // page with the build date teaches Google to ignore lastmod altogether.
   const urls = PAGES.filter((p) => !p.noindex)
     .map(
       (p) =>
-        `  <url><loc>${absUrl(siteUrl, p.path)}</loc><lastmod>${today}</lastmod><changefreq>${p.changefreq}</changefreq><priority>${p.priority.toFixed(1)}</priority></url>`,
+        `  <url><loc>${absUrl(siteUrl, p.path)}</loc>${p.guide ? `<lastmod>${p.guide.updated}</lastmod>` : ''}<changefreq>${p.changefreq}</changefreq><priority>${p.priority.toFixed(1)}</priority></url>`,
     )
     .join('\n');
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
@@ -129,6 +152,9 @@ function llmsTxt(siteUrl: string): string {
   const tools = PAGES.filter((p) => p.kind === 'tool')
     .map((p) => `- [${p.h1}](${absUrl(siteUrl, p.path)}): ${p.description}`)
     .join('\n');
+  const guides = PAGES.filter((p) => p.kind === 'article')
+    .map((p) => `- [${p.h1}](${absUrl(siteUrl, p.path)}): ${p.description}`)
+    .join('\n');
   const pages = PAGES.filter((p) => p.kind === 'page')
     .map((p) => `- [${p.h1}](${absUrl(siteUrl, p.path)}): ${p.description}`)
     .join('\n');
@@ -145,6 +171,9 @@ Key facts:
 
 ## Tools
 ${tools}
+
+## Guides
+${guides}
 
 ## Pages
 ${pages}
