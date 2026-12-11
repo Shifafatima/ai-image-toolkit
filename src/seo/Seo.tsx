@@ -36,7 +36,7 @@ export function Seo() {
     const p = pageByPath(pathname);
     const url = absUrl(SITE_URL, p.path === '/404' ? pathname : p.path);
     const title = fullTitle(p);
-    const image = absUrl(SITE_URL, SITE.ogImage);
+    const image = absUrl(SITE_URL, p.guide?.cover?.src ?? SITE.ogImage);
 
     document.title = title;
     setMeta('name', 'description', p.description);

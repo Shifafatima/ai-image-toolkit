@@ -83,6 +83,34 @@ export function Guides() {
   );
 }
 
+/** Lead photo: loads eagerly (it is the largest thing above the fold), credit underneath. */
+function Cover({ c }: { c: NonNullable<Guide['cover']> }) {
+  return (
+    <figure className="mt-10">
+      <img
+        src={c.src}
+        alt={c.alt}
+        width={c.width}
+        height={c.height}
+        fetchPriority="high"
+        className="h-auto w-full rounded-md object-cover"
+      />
+      {c.credit ? (
+        <figcaption className={`mt-2 text-center font-sans text-[13px] ${MUTED}`}>
+          Photo:{' '}
+          {c.creditUrl ? (
+            <a href={c.creditUrl} rel="noopener nofollow" target="_blank" className="hover:underline">
+              {c.credit}
+            </a>
+          ) : (
+            c.credit
+          )}
+        </figcaption>
+      ) : null}
+    </figure>
+  );
+}
+
 function BlockView({ b }: { b: Block }) {
   switch (b.type) {
     case 'h2':
@@ -120,6 +148,23 @@ function BlockView({ b }: { b: Block }) {
             </li>
           ))}
         </ol>
+      );
+    case 'figure':
+      return (
+        <figure className="!my-10">
+          <img
+            src={b.src}
+            alt={b.alt}
+            width={b.width}
+            height={b.height}
+            loading="lazy"
+            decoding="async"
+            className="h-auto w-full rounded-md border border-[#e6e6e6] bg-white dark:border-neutral-700"
+          />
+          <figcaption className={`mt-3 text-center font-sans text-sm leading-snug ${MUTED}`}>
+            {b.caption}
+          </figcaption>
+        </figure>
       );
     case 'table':
       return (
@@ -232,6 +277,8 @@ export function GuidePage() {
           </Link>
         </div>
       </header>
+
+      {g.cover ? <Cover c={g.cover} /> : null}
 
       <div
         className={`mt-10 space-y-7 font-serif text-[18px] leading-[1.65] sm:text-[20px] sm:leading-[1.6] ${INK} [&_p]:text-pretty`}

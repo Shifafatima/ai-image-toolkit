@@ -489,7 +489,15 @@ export function jsonLd(p: PageSeo, siteUrl: string): Record<string, unknown> {
       dateModified: p.guide.updated,
       author: { '@type': 'Organization', name: GUIDE_AUTHOR, url: absUrl(siteUrl, '/about') },
       publisher: { '@id': org['@id'] },
-      image: absUrl(siteUrl, SITE.ogImage),
+      // Lead photo first, then the guide's own raster figures. Google ignores SVG
+      // here, so diagrams drawn as SVG are left out and the share image stands in.
+      image: [
+        ...(p.guide.cover ? [p.guide.cover.src] : []),
+        ...p.guide.body.flatMap((b) =>
+          b.type === 'figure' && !b.src.endsWith('.svg') ? [b.src] : [],
+        ),
+        ...(p.guide.cover ? [] : [SITE.ogImage]),
+      ].map((src) => absUrl(siteUrl, src)),
       mainEntityOfPage: { '@id': url + '#webpage' },
       articleSection: p.guide.category,
       ...(p.guide.sources?.length

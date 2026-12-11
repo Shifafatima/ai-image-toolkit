@@ -33,7 +33,9 @@ function headTags(p: PageSeo, siteUrl: string): string {
   const url = absUrl(siteUrl, p.path);
   const title = esc(fullTitle(p));
   const desc = esc(p.description);
-  const img = absUrl(siteUrl, SITE.ogImage);
+  // A guide with a cover photo shares that photo; everything else shares the site card.
+  const cover = p.guide?.cover;
+  const img = absUrl(siteUrl, cover?.src ?? SITE.ogImage);
   return [
     p.path !== '/404' ? `<link rel="canonical" href="${url}" />` : '',
     `<meta name="robots" content="${p.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'}" />`,
@@ -41,8 +43,9 @@ function headTags(p: PageSeo, siteUrl: string): string {
     `<meta property="og:description" content="${desc}" />`,
     `<meta property="og:url" content="${url}" />`,
     `<meta property="og:image" content="${img}" />`,
-    `<meta property="og:image:width" content="1200" />`,
-    `<meta property="og:image:height" content="630" />`,
+    `<meta property="og:image:width" content="${cover?.width ?? 1200}" />`,
+    `<meta property="og:image:height" content="${cover?.height ?? 630}" />`,
+    cover ? `<meta property="og:image:alt" content="${esc(cover.alt)}" />` : '',
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${desc}" />`,
     `<meta name="twitter:image" content="${img}" />`,
@@ -64,6 +67,8 @@ function blockHtml(b: Block): string {
       return `<ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
     case 'ol':
       return `<ol>${b.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ol>`;
+    case 'figure':
+      return `<figure><img src="${esc(b.src)}" alt="${esc(b.alt)}" width="${b.width}" height="${b.height}" loading="lazy" /><figcaption>${esc(b.caption)}</figcaption></figure>`;
     case 'table':
       return `<table><caption>${esc(b.caption)}</caption><thead><tr>${b.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table>`;
   }
@@ -87,7 +92,7 @@ function snapshot(p: PageSeo): string {
       <main>
         ${
           p.guide
-            ? `<article><h1>${esc(p.h1)}</h1><p><small>By ${esc(GUIDE_AUTHOR)} · Published <time datetime="${p.guide.published}">${p.guide.published}</time> · Updated <time datetime="${p.guide.updated}">${p.guide.updated}</time></small></p><p>${esc(p.intro)}</p>${p.guide.body.map(blockHtml).join('')}${p.guide.sources?.length ? `<h2>Sources</h2><ol>${p.guide.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ol>` : ''}<p><a href="/tool/${p.guide.tool}">${esc(p.guide.toolLabel)}</a></p></article>`
+            ? `<article><h1>${esc(p.h1)}</h1><p><small>By ${esc(GUIDE_AUTHOR)} · Published <time datetime="${p.guide.published}">${p.guide.published}</time> · Updated <time datetime="${p.guide.updated}">${p.guide.updated}</time></small></p>${p.guide.cover ? `<figure><img src="${esc(p.guide.cover.src)}" alt="${esc(p.guide.cover.alt)}" width="${p.guide.cover.width}" height="${p.guide.cover.height}" />${p.guide.cover.credit ? `<figcaption>Photo: ${esc(p.guide.cover.credit)}</figcaption>` : ''}</figure>` : ''}<p>${esc(p.intro)}</p>${p.guide.body.map(blockHtml).join('')}${p.guide.sources?.length ? `<h2>Sources</h2><ol>${p.guide.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ol>` : ''}<p><a href="/tool/${p.guide.tool}">${esc(p.guide.toolLabel)}</a></p></article>`
             : `<h1>${esc(p.h1)}</h1><p>${esc(p.intro)}</p>`
         }
         ${p.path === '/guides' ? `<ul>${GUIDES.map((g) => `<li><a href="/guides/${g.slug}">${esc(g.h1)}</a> — ${esc(g.description)}</li>`).join('')}</ul>` : ''}

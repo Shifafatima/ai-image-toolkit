@@ -16,7 +16,23 @@ export type Block =
   | { type: 'ol'; items: string[] }
   | { type: 'tip'; text: string }
   /** Data table — answer engines lift specs straight from these. */
-  | { type: 'table'; caption: string; head: string[]; rows: string[][] };
+  | { type: 'table'; caption: string; head: string[]; rows: string[][] }
+  /**
+   * Image with a caption. Original diagrams live in public/guides/ (drawn as SVG);
+   * width/height are the intrinsic size, so the page reserves space and never jumps.
+   */
+  | { type: 'figure'; src: string; alt: string; caption: string; width: number; height: number };
+
+/** Lead photo shown under the headline and used as the share image. */
+export interface GuideCover {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  /** Photographer credit, shown under the photo (stock photos). */
+  credit?: string;
+  creditUrl?: string;
+}
 
 /** Question/answer pair, emitted as FAQPage schema and shown at the end of the guide. */
 export interface GuideFaq {
@@ -51,6 +67,7 @@ export interface Guide {
   body: Block[];
   /** Short, self-contained answers to the questions people actually search. */
   faqs?: GuideFaq[];
+  cover?: GuideCover;
   /** Official or primary references the guide's facts were checked against. Only real, verified URLs. */
   sources?: GuideSource[];
 }
@@ -113,6 +130,14 @@ export const GUIDES: Guide[] = [
           'Lower quality last, and only as far as needed. A good compressor searches for the highest quality that still fits under the limit rather than using a fixed value.',
           'Check the result at 100% zoom. Look at edges of hair, text and eyes. If you see blocks, go back and make the image smaller in pixels instead of lowering quality further.',
         ],
+      },
+      {
+        type: 'figure',
+        src: '/guides/compress-workflow.svg',
+        alt: 'Steps to compress an image to a file-size limit: crop, resize, lower quality, then check the size',
+        caption: 'Work in this order. Each step leaves less for the next one to squeeze, so you lose far less detail than by lowering quality alone.',
+        width: 1200,
+        height: 675,
       },
       {
         type: 'tip',
@@ -206,6 +231,14 @@ export const GUIDES: Guide[] = [
           'Re-saving — JPG and lossy WEBP lose a little detail each time; PNG and lossless WEBP do not.',
         ],
       },
+      {
+        type: 'figure',
+        src: '/guides/jpg-png-webp.svg',
+        alt: 'Table comparing JPG, PNG and WEBP: JPG is lossy with no transparency, PNG is lossless with transparency, WEBP is lossy or lossless with transparency',
+        caption: 'The three formats side by side: how they compress, whether they keep transparency, and what each is best for.',
+        width: 1200,
+        height: 675,
+      },
       { type: 'h2', text: 'Converting between formats: what to expect' },
       {
         type: 'ul',
@@ -266,6 +299,14 @@ export const GUIDES: Guide[] = [
           'Optionally add a soft shadow beneath the product so it does not look like it is floating.',
           'Export square (1:1) at 1000–2000 pixels per side as a high-quality JPG. Larger images let shoppers zoom.',
         ],
+      },
+      {
+        type: 'figure',
+        src: '/guides/product-framing.svg',
+        alt: 'A bottle centred on a white square background, filling about 85 percent of the frame with even margins',
+        caption: 'A clean marketplace frame: pure white, square, and the product filling most of the space with even margins.',
+        width: 1200,
+        height: 675,
       },
       {
         type: 'tip',
@@ -339,6 +380,14 @@ export const GUIDES: Guide[] = [
           'Pad (letterbox): keep the whole image and fill the gap with a colour or a blurred copy of the picture. Best when nothing may be cut off, such as a document or a group photo.',
           'Stretch: change width and height independently. Almost never the right answer for photos.',
         ],
+      },
+      {
+        type: 'figure',
+        src: '/guides/aspect-ratio-three-ways.svg',
+        alt: 'The same 4:3 landscape photo made square three ways: stretched and distorted, cropped at the sides, and padded with bars',
+        caption: 'Stretching distorts the picture. Cropping and padding both keep it in proportion; choose by whether you can lose the edges.',
+        width: 1200,
+        height: 675,
       },
       { type: 'h2', text: 'Scaling down versus scaling up' },
       {
@@ -424,6 +473,14 @@ export const GUIDES: Guide[] = [
         type: 'p',
         text: 'Pick the smallest factor that reaches the size you need. A 1000-pixel-wide image upscaled 2× gives 2000 pixels, enough for most web layouts and a 6-inch print at about 300 pixels per inch. Use 4× only when you genuinely need the extra size, because processing takes longer and the invented detail becomes more noticeable.',
       },
+      {
+        type: 'figure',
+        src: '/guides/upscale-2x-4x.svg',
+        alt: '2x upscaling turns 1000 px into 2000 px and each pixel into 4; 4x turns it into 4000 px and each pixel into 16',
+        caption: '2× doubles the width and height, so there are four times as many pixels. 4× means sixteen times as many, all of them predicted by the model.',
+        width: 1200,
+        height: 675,
+      },
       { type: 'h2', text: 'Privacy' },
       {
         type: 'p',
@@ -466,6 +523,14 @@ export const GUIDES: Guide[] = [
       {
         type: 'p',
         text: 'Corners are the most common spot and the easiest to crop out. If deterrence matters — for client proofs or stock previews — place the mark partly over the subject, or use a faint repeating (tiled) pattern across the whole image. For portfolio and social posts, a small mark in a corner with enough margin from the edge is usually the right balance.',
+      },
+      {
+        type: 'figure',
+        src: '/guides/watermark-placement.svg',
+        alt: 'The same photo watermarked three ways: small in the corner, across the subject, and as a faint tiled pattern',
+        caption: 'The harder a watermark is to crop or paint out, the more it covers the picture. Pick the spot by how much protection you need.',
+        width: 1200,
+        height: 675,
       },
       { type: 'h2', text: 'Size and opacity' },
       {
@@ -548,6 +613,14 @@ export const GUIDES: Guide[] = [
           'Give each file a descriptive name (blue-ceramic-mug.webp rather than IMG_4821.webp) and write real alt text describing the image for screen readers and search engines.',
         ],
       },
+      {
+        type: 'figure',
+        src: '/guides/web-image-sizes.svg',
+        alt: 'A web page mock-up with a hero image at 1600 px wide, an article image at 1200 px and thumbnails at 400 px',
+        caption: 'Example display widths for one site. The hero loads straight away; images further down are lazy-loaded.',
+        width: 1200,
+        height: 675,
+      },
       { type: 'h2', text: 'Common mistakes' },
       {
         type: 'ul',
@@ -585,6 +658,14 @@ export const GUIDES: Guide[] = [
       {
         type: 'p',
         text: 'Aim for at least 2000 px on the shortest side. Etsy shows photos large on desktop and lets shoppers zoom, and a photo that is too small looks soft the moment someone zooms in — which is exactly when they are deciding whether to buy. There is no benefit to going far beyond about 3000 px on the long side: the file just gets heavier and slower to load on phones, where most Etsy shopping happens.',
+      },
+      {
+        type: 'figure',
+        src: '/guides/etsy-photo-frame.svg',
+        alt: 'A 3000 by 2250 pixel Etsy listing photo with a potted plant centred inside a dashed square thumbnail area',
+        caption: 'A 4:3 listing photo with the product centred, so it survives whichever thumbnail crop a screen uses.',
+        width: 1200,
+        height: 675,
       },
       {
         type: 'table',
@@ -701,6 +782,14 @@ export const GUIDES: Guide[] = [
       {
         type: 'p',
         text: 'With Letter or A4 paper, Design Space limits Print Then Cut designs to 6.75 × 9.25 inches. The rest of the page is reserved for the black registration border that the machine scans to line up its cut with your print. If a design is larger than that, Design Space will flag it and ask you to resize it before you can continue. Some machines and newer versions of Design Space support larger paper sizes, so always check the limit Design Space shows after you pick your paper size.',
+      },
+      {
+        type: 'figure',
+        src: '/guides/cricut-print-area.svg',
+        alt: 'A Letter page with the 6.75 by 9.25 inch Print Then Cut area inside a black registration border',
+        caption: 'On Letter or A4 paper the printable, cuttable area is 6.75 × 9.25 in — the rest of the page holds the registration border.',
+        width: 1200,
+        height: 675,
       },
       {
         type: 'table',
@@ -829,6 +918,14 @@ export const GUIDES: Guide[] = [
         type: 'p',
         text: 'Yes. The design is printed onto transfer paper and then pressed face-down onto the blank, so it must be printed as a mirror image to come out the right way round. This matters most for text. Check your printer software before you mirror manually: some sublimation print drivers and design apps have a “mirror” setting already switched on, and mirroring twice prints the design backwards.',
       },
+      {
+        type: 'figure',
+        src: '/guides/sublimation-mug-wrap.svg',
+        alt: 'A mug wrap design reading Best Mum Ever, and the same design mirrored for printing on sublimation paper',
+        caption: 'The transfer is pressed face-down, so you print the mirror image and it comes out the right way round on the mug.',
+        width: 1200,
+        height: 675,
+      },
       { type: 'h2', text: 'PNG or JPG for sublimation?' },
       {
         type: 'p',
@@ -920,6 +1017,14 @@ export const GUIDES: Guide[] = [
       {
         type: 'p',
         text: 'Bleed is extra image beyond the edge of the card. Cards are printed on larger sheets and then trimmed, and the blade can move a fraction of an inch. Bleed makes sure that if it does, you get a slightly tighter crop instead of a thin white line. Most online card printers build the bleed into their templates for you — your job is to keep faces and text inside the “safe area” they show, usually about 1/4 inch in from the trim line.',
+      },
+      {
+        type: 'figure',
+        src: '/guides/card-bleed-safe-area.svg',
+        alt: 'A 5 by 7 inch Christmas card showing the bleed past the edge, the trim line, and a dashed safe area',
+        caption: 'Fill the bleed with photo, expect the printer to cut on the trim line, and keep faces and text inside the safe area.',
+        width: 1200,
+        height: 675,
       },
       { type: 'h2', text: 'How to crop a phone photo for a 5x7 or 4x6 card' },
       {
@@ -1022,6 +1127,14 @@ export const GUIDES: Guide[] = [
         ],
       },
       {
+        type: 'figure',
+        src: '/guides/passport-head-size.svg',
+        alt: 'A 2 by 2 inch passport photo with the head measuring 1 to 1 3/8 inches from chin to top of hair',
+        caption: 'The photo is 2 × 2 in, and the head from chin to top of hair must measure 1 to 1 3/8 in — about 300 to 413 pixels at 300 DPI.',
+        width: 1200,
+        height: 675,
+      },
+      {
         type: 'p',
         text: 'These rules come from the US Department of State, which publishes the full requirements and example photos on travel.state.gov. Rules can change, so check there before you apply — a rejected photo can delay your passport by weeks.',
       },
@@ -1115,7 +1228,9 @@ export const guideText = (g: Guide) =>
     .map((b) =>
       b.type === 'table'
         ? [b.caption, ...b.head, ...b.rows.flat()].join(' ')
-        : 'text' in b
+        : b.type === 'figure'
+          ? b.caption
+          : 'text' in b
           ? b.text
           : b.items.join(' '),
     )
