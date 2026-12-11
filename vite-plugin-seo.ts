@@ -64,6 +64,8 @@ function blockHtml(b: Block): string {
       return `<ul>${b.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`;
     case 'ol':
       return `<ol>${b.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ol>`;
+    case 'table':
+      return `<table><caption>${esc(b.caption)}</caption><thead><tr>${b.head.map((h) => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c, i) => (i === 0 ? `<th scope="row">${esc(c)}</th>` : `<td>${esc(c)}</td>`)).join('')}</tr>`).join('')}</tbody></table>`;
   }
 }
 

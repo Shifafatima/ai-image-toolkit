@@ -13,7 +13,7 @@
  */
 
 import { LANDINGS } from './landings';
-import { GUIDES, GUIDE_AUTHOR, type Guide } from './guides';
+import { GUIDES, GUIDE_AUTHOR, guideText, type Guide } from './guides';
 
 export { LANDINGS, GUIDES, GUIDE_AUTHOR };
 
@@ -332,6 +332,7 @@ export const PAGES: PageSeo[] = [
       description: g.description,
       h1: g.h1,
       intro: g.intro,
+      faqs: g.faqs,
       guide: g,
     }),
   ),
@@ -488,7 +489,8 @@ export function jsonLd(p: PageSeo, siteUrl: string): Record<string, unknown> {
       image: absUrl(siteUrl, SITE.ogImage),
       mainEntityOfPage: { '@id': url + '#webpage' },
       articleSection: p.guide.category,
-      inLanguage: 'en',
+      wordCount: guideText(p.guide).split(/\s+/).length + p.intro.split(/\s+/).length,
+      inLanguage: 'en-US',
     });
   }
 

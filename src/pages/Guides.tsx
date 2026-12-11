@@ -87,6 +87,42 @@ function BlockView({ b }: { b: Block }) {
           ))}
         </ol>
       );
+    case 'table':
+      return (
+        <div className="overflow-x-auto rounded-xl border border-slate-200 dark:border-white/10">
+          <table className="w-full text-left text-sm">
+            <caption className="px-4 pt-3 text-left text-xs font-semibold uppercase tracking-wider text-slate-400">
+              {b.caption}
+            </caption>
+            <thead>
+              <tr className="border-b border-slate-200 dark:border-white/10">
+                {b.head.map((h) => (
+                  <th key={h} scope="col" className="px-4 py-2 font-semibold text-slate-900 dark:text-white">
+                    {h}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {b.rows.map((r, ri) => (
+                <tr key={ri} className="border-b border-slate-100 last:border-0 dark:border-white/5">
+                  {r.map((c, ci) =>
+                    ci === 0 ? (
+                      <th key={ci} scope="row" className="px-4 py-2 font-medium text-slate-800 dark:text-slate-100">
+                        {c}
+                      </th>
+                    ) : (
+                      <td key={ci} className="px-4 py-2">
+                        {c}
+                      </td>
+                    ),
+                  )}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
   }
 }
 
@@ -95,7 +131,12 @@ export function GuidePage() {
   const { slug = '' } = useParams();
   const g = guideBySlug(slug);
   if (!g) return <NotFound />;
-  const related = GUIDES.filter((x) => x.slug !== g.slug).slice(0, 3);
+  // Same-topic guides first, then the rest — keeps readers moving through the site.
+  const others = GUIDES.filter((x) => x.slug !== g.slug);
+  const related = [
+    ...others.filter((x) => x.category === g.category),
+    ...others.filter((x) => x.category !== g.category),
+  ].slice(0, 3);
   const half = Math.ceil(g.body.length / 2);
   // Put the in-content ad at a section boundary near the middle, never mid-list.
   const adAt = g.body.findIndex((b, i) => i >= half && b.type === 'h2');
@@ -130,6 +171,21 @@ export function GuidePage() {
             <BlockView b={b} />
           </div>
         ))}
+        {g.faqs?.length ? (
+          <section className="pt-4">
+            <h2 className="font-display text-xl font-bold text-slate-900 dark:text-white">
+              Frequently asked questions
+            </h2>
+            <dl className="mt-3 space-y-4">
+              {g.faqs.map((f) => (
+                <div key={f.q}>
+                  <dt className="font-semibold text-slate-900 dark:text-white">{f.q}</dt>
+                  <dd className="mt-1">{f.a}</dd>
+                </div>
+              ))}
+            </dl>
+          </section>
+        ) : null}
         <div className="pt-4">
           <Link to={`/tool/${g.tool}`} className="btn-primary inline-flex items-center gap-2">
             <BookOpen className="h-4 w-4" /> {g.toolLabel}

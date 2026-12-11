@@ -14,7 +14,15 @@ export type Block =
   | { type: 'p'; text: string }
   | { type: 'ul'; items: string[] }
   | { type: 'ol'; items: string[] }
-  | { type: 'tip'; text: string };
+  | { type: 'tip'; text: string }
+  /** Data table — answer engines lift specs straight from these. */
+  | { type: 'table'; caption: string; head: string[]; rows: string[][] };
+
+/** Question/answer pair, emitted as FAQPage schema and shown at the end of the guide. */
+export interface GuideFaq {
+  q: string;
+  a: string;
+}
 
 export interface Guide {
   slug: string;
@@ -24,13 +32,25 @@ export interface Guide {
   h1: string;
   /** Standfirst: a self-contained summary of the answer. */
   intro: string;
-  category: 'Compression' | 'Formats' | 'Background removal' | 'Resizing' | 'Upscaling' | 'Watermarks' | 'Web performance';
+  category:
+    | 'Compression'
+    | 'Formats'
+    | 'Background removal'
+    | 'Resizing'
+    | 'Upscaling'
+    | 'Watermarks'
+    | 'Web performance'
+    | 'Selling online'
+    | 'Printing & crafts'
+    | 'ID photos';
   published: string;
   updated: string;
   /** Tool the guide puts into practice (slug under /tool/). */
   tool: string;
   toolLabel: string;
   body: Block[];
+  /** Short, self-contained answers to the questions people actually search. */
+  faqs?: GuideFaq[];
 }
 
 export const GUIDE_AUTHOR = 'The Lumacut team';
@@ -508,6 +528,538 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'etsy-listing-photo-size',
+    title: 'Etsy Listing Photo Size (2026): Best Dimensions & Tips',
+    description:
+      'The best Etsy listing photo size in pixels, the right aspect ratio, how many photos to use and which shots sell — plus how to resize a whole shop of photos at once.',
+    h1: 'Etsy listing photo size: the best dimensions, ratio and settings for 2026',
+    intro:
+      'Etsy recommends listing photos that are at least 2000 pixels on the shortest side. A good working size is 3000 × 2250 px (a 4:3 ratio) saved as a high-quality JPG of about 1 MB or less, with the product centered and some empty space around it so Etsy’s thumbnail crops never cut it off. Use as many of your photo slots as you can: a clear hero shot, a scale shot, close-up details and an in-use photo.',
+    category: 'Selling online',
+    published: '2026-12-12',
+    updated: '2026-12-12',
+    tool: 'crop-resize',
+    toolLabel: 'Resize photos for Etsy',
+    body: [
+      { type: 'h2', text: 'What size should Etsy listing photos be?' },
+      {
+        type: 'p',
+        text: 'Aim for at least 2000 px on the shortest side. Etsy shows photos large on desktop and lets shoppers zoom, and a photo that is too small looks soft the moment someone zooms in — which is exactly when they are deciding whether to buy. There is no benefit to going far beyond about 3000 px on the long side: the file just gets heavier and slower to load on phones, where most Etsy shopping happens.',
+      },
+      {
+        type: 'table',
+        caption: 'Recommended Etsy image sizes',
+        head: ['Image', 'Recommended size', 'Notes'],
+        rows: [
+          ['Listing photo', '3000 × 2250 px (4:3)', 'At least 2000 px on the shortest side'],
+          ['Square listing photo', '2500 × 2500 px', 'Works well if your thumbnails are cropped square'],
+          ['Shop icon', '500 × 500 px', 'Shown as a small circle or square — keep the logo simple'],
+          ['Shop banner (big)', '3360 × 840 px', 'Keep text in the center; edges are cropped on phones'],
+        ],
+      },
+      { type: 'h2', text: 'Which aspect ratio works best?' },
+      {
+        type: 'p',
+        text: 'Etsy crops your first photo into a thumbnail, and the shape of that thumbnail is not the same everywhere — search results, your shop page and the mobile app can all frame it slightly differently. The safe approach is a 4:3 landscape or a square photo with the product in the middle and a margin of empty background on every side. After uploading, use Etsy’s thumbnail adjustment step to check exactly what shoppers will see in search.',
+      },
+      {
+        type: 'tip',
+        text: 'Shoot a little wider than you think you need. You can always crop in later, but you cannot add background that was never in the frame.',
+      },
+      { type: 'h2', text: 'Does resolution (PPI or DPI) matter on Etsy?' },
+      {
+        type: 'p',
+        text: 'Not for how the photo looks online. Screens only care about pixel dimensions, so a 3000 × 2250 px photo looks identical whether its file says 72 PPI or 300 PPI. The PPI number only matters when something is printed. If you sell printable art or digital downloads, that is different: there you should state the print sizes and make the files 300 DPI at those sizes.',
+      },
+      { type: 'h2', text: 'How many photos should an Etsy listing have?' },
+      {
+        type: 'p',
+        text: 'Use every slot you can fill with a genuinely useful photo — Etsy now allows up to 20 photos plus a short video per listing. Shoppers cannot touch the product, so each photo should answer a question they would otherwise message you about.',
+      },
+      {
+        type: 'ol',
+        items: [
+          'Hero shot: the product alone on a clean, bright background. This is your thumbnail, so it has to read clearly at a small size.',
+          'Scale shot: the product held in a hand, worn, or next to an everyday object so its real size is obvious.',
+          'Detail shots: texture, stitching, materials, engraving, clasps — whatever shows quality.',
+          'In-use or lifestyle shot: the product in a real setting, styled for your buyer.',
+          'Options: every color, size or variation you offer.',
+          'Size chart or dimensions graphic, packaging, and gift-wrapping if you offer it.',
+        ],
+      },
+      { type: 'h2', text: 'Do Etsy photos need a white background?' },
+      {
+        type: 'p',
+        text: 'No — unlike Amazon, Etsy does not require a white background. A clean, light, uncluttered background usually makes the best thumbnail because the product stands out in a busy search grid, while lifestyle photos work better further down the listing. Whatever you choose, keep it consistent across your shop so your listings look like they belong together.',
+      },
+      { type: 'h2', text: 'File format and file size' },
+      {
+        type: 'ul',
+        items: [
+          'Upload JPG for photos. PNG is fine for graphics such as size charts, but photo files saved as PNG are much larger for no visible gain.',
+          'Keep each photo around 1 MB or less. Large files slow your listing down on mobile data without making it look any better.',
+          'Use the sRGB color profile. Photos in other profiles can look dull or oddly colored in browsers.',
+          'Name files descriptively before uploading (sterling-silver-leaf-ring.jpg rather than IMG_2041.jpg) — it keeps your own library organized.',
+        ],
+      },
+      { type: 'h2', text: 'How to resize all your Etsy photos at once' },
+      {
+        type: 'ol',
+        items: [
+          'Pick one target size for the whole shop, for example 3000 × 2250 px.',
+          'Open Lumacut’s batch tool and add your photos — they are processed in your browser and never uploaded anywhere.',
+          'Choose the target size, keep the aspect ratio locked and choose JPG output at high quality.',
+          'Download the ZIP and upload the resized photos to your listings.',
+        ],
+      },
+      { type: 'h2', text: 'Common Etsy photo mistakes' },
+      {
+        type: 'ul',
+        items: [
+          'Product touching the edges of the frame, so the thumbnail cuts it off.',
+          'Dark, yellow-tinted indoor lighting. Shoot near a window in daylight instead.',
+          'Only one photo, or several near-identical angles.',
+          'Heavy filters that change the real color of the product — the most common reason for “not as described” complaints.',
+          'Mixed sizes and backgrounds across the shop, which looks less professional in your shop grid.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the best image size for Etsy listings?',
+        a: 'At least 2000 pixels on the shortest side. 3000 × 2250 px (4:3) or 2500 × 2500 px (square) are good working sizes, saved as JPG at around 1 MB or less.',
+      },
+      {
+        q: 'Why are my Etsy photos blurry?',
+        a: 'Usually because the original is too small or was heavily compressed before upload. Start from the original camera photo, resize it to about 3000 px on the long side, and save it as a high-quality JPG.',
+      },
+      {
+        q: 'How many photos can I add to an Etsy listing?',
+        a: 'Etsy allows up to 20 photos and one video per listing. Use as many useful photos as you can: hero, scale, details, lifestyle and variations.',
+      },
+      {
+        q: 'Does Etsy require a white background?',
+        a: 'No. A clean, light background makes thumbnails stand out, but Etsy allows any background. Consistency across your shop matters more than the exact color.',
+      },
+    ],
+  },
+  {
+    slug: 'cricut-print-then-cut-max-size',
+    title: 'Cricut Print Then Cut Max Size & Best Image Settings',
+    description:
+      'The maximum Cricut Print Then Cut size, the pixel dimensions you need at 300 DPI, and how to prepare sharp, cleanly cut images in Design Space.',
+    h1: 'Cricut Print Then Cut maximum size, and how to prepare images that cut cleanly',
+    intro:
+      'On Letter (8.5 × 11 in) or A4 paper, the maximum Print Then Cut size in Cricut Design Space is 6.75 × 9.25 inches. For a sharp print at that size your image should be about 2025 × 2775 pixels (300 DPI). Upload a PNG with a transparent background, keep “Add bleed” switched on, and print on matte white paper so the machine’s sensor can read the registration marks.',
+    category: 'Printing & crafts',
+    published: '2026-12-12',
+    updated: '2026-12-12',
+    tool: 'background-remover',
+    toolLabel: 'Make a transparent PNG',
+    body: [
+      { type: 'h2', text: 'What is the maximum Print Then Cut size?' },
+      {
+        type: 'p',
+        text: 'With Letter or A4 paper, Design Space limits Print Then Cut designs to 6.75 × 9.25 inches. The rest of the page is reserved for the black registration border that the machine scans to line up its cut with your print. If a design is larger than that, Design Space will flag it and ask you to resize it before you can continue. Some machines and newer versions of Design Space support larger paper sizes, so always check the limit Design Space shows after you pick your paper size.',
+      },
+      {
+        type: 'table',
+        caption: 'Print Then Cut size and pixels needed',
+        head: ['Paper', 'Max print area', 'Pixels at 300 DPI', 'Pixels at 150 DPI (minimum)'],
+        rows: [
+          ['Letter (8.5 × 11 in)', '6.75 × 9.25 in', '2025 × 2775 px', '1013 × 1388 px'],
+          ['A4 (210 × 297 mm)', '6.75 × 9.25 in', '2025 × 2775 px', '1013 × 1388 px'],
+          ['Sticker sheet, 2 × 2 in stickers', '2 × 2 in each', '600 × 600 px each', '300 × 300 px each'],
+          ['3 in round sticker', '3 × 3 in', '900 × 900 px', '450 × 450 px'],
+        ],
+      },
+      { type: 'h2', text: 'What resolution should Print Then Cut images be?' },
+      {
+        type: 'p',
+        text: 'Aim for 300 DPI at the size you will print: multiply the printed width and height in inches by 300. A 3-inch sticker needs a 900-pixel image. Around 150 DPI is the lowest that still looks acceptable on paper; below that, edges look jagged and text blurs. If your only copy of an image is small, an AI upscaler can enlarge it 2× or 4× with far cleaner edges than simply stretching it in Design Space.',
+      },
+      {
+        type: 'tip',
+        text: 'Design Space shows an uploaded image at a default size that often has nothing to do with its pixel count. Always set the real width and height yourself with the aspect-ratio lock closed.',
+      },
+      { type: 'h2', text: 'PNG or JPG for Print Then Cut?' },
+      {
+        type: 'p',
+        text: 'Use PNG with a transparent background whenever you can. Design Space then cuts around the actual shape of the design instead of a rectangle, and you skip its manual background cleanup, which struggles with hair, soft edges and fine detail. Removing the background before you upload — with a dedicated background remover — gives a much cleaner outline.',
+      },
+      { type: 'h2', text: 'How to prepare an image for Print Then Cut' },
+      {
+        type: 'ol',
+        items: [
+          'Start from the largest, sharpest version of the image you have. Upscale it if it is under 150 DPI at your print size.',
+          'Remove the background so you have a transparent PNG.',
+          'Crop away any empty transparent space around the design so its size in Design Space is accurate.',
+          'Upload to Design Space, choose the Print Then Cut image option, and set the exact width and height.',
+          'Group multiple stickers onto one canvas, staying inside 6.75 × 9.25 in.',
+          'Click Make It, leave “Add bleed” on, and print from the Design Space print dialog.',
+        ],
+      },
+      { type: 'h2', text: 'Why is my Cricut not reading the registration marks?' },
+      {
+        type: 'ul',
+        items: [
+          'Glossy or holographic paper reflects light into the sensor. Matte white paper reads most reliably; for glossy sticker paper, try covering the shiny area around the border with matte tape or printing on a matte version.',
+          'Strong overhead light or direct sun shining on the machine can confuse the sensor.',
+          'The printer scaled the page. In your printer settings, print at 100% (“Actual size”) — never “Fit to page”.',
+          'The paper is not lined up with the top-left corner of the mat.',
+        ],
+      },
+      { type: 'h2', text: 'Why are my cuts off-center?' },
+      {
+        type: 'p',
+        text: 'Run Print Then Cut calibration from the Design Space menu. It prints a test sheet, cuts it, and asks you to adjust until the cut lines sit inside the printed boxes. Calibrate again whenever you change machines, update Design Space, or notice the cut drifting. Keeping bleed on hides any small drift that remains by extending the print slightly beyond the cut line.',
+      },
+      { type: 'h2', text: 'Best printer and paper setup' },
+      {
+        type: 'ul',
+        items: [
+          'An inkjet printer is the usual choice; laser prints can be shiny and harder for the sensor to read.',
+          'Print at the highest quality setting with the correct paper type selected in the printer dialog.',
+          'Let ink dry for a few minutes before cutting so it does not smudge on the mat.',
+          'Printable vinyl and sticker paper need a lighter cut setting than cardstock — do a small test cut first.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the maximum size for Cricut Print Then Cut?',
+        a: 'On Letter or A4 paper, 6.75 × 9.25 inches. Check the limit Design Space shows for your paper size, as some setups support larger sheets.',
+      },
+      {
+        q: 'What DPI should Print Then Cut images be?',
+        a: '300 DPI at the printed size is ideal; 150 DPI is the practical minimum. A full 6.75 × 9.25 in design needs about 2025 × 2775 pixels.',
+      },
+      {
+        q: 'Should I upload a PNG or JPG to Cricut Design Space?',
+        a: 'A PNG with a transparent background. Design Space then cuts around the design’s real outline instead of a rectangle, with no manual background cleanup.',
+      },
+      {
+        q: 'Why won’t my Cricut read the Print Then Cut marks?',
+        a: 'The most common causes are glossy paper, bright light on the machine, and the printer scaling the page. Use matte paper and print at 100% actual size.',
+      },
+    ],
+  },
+  {
+    slug: 'sublimation-image-size-and-dpi',
+    title: 'Sublimation Image Size & DPI: Mugs, Tumblers & Shirts',
+    description:
+      'The right sublimation design size and DPI for 11 oz and 15 oz mugs, 20 oz skinny tumblers, T-shirts and more — in inches and pixels — plus why designs must be mirrored.',
+    h1: 'Sublimation image size and DPI: a size chart for mugs, tumblers and shirts',
+    intro:
+      'Sublimation designs should be 300 DPI at the exact size of the printed area. That means roughly 2550 × 1050 px for an 11 oz mug wrap (8.5 × 3.5 in), 2790 × 2460 px for a 20 oz skinny tumbler (about 9.3 × 8.2 in) and around 3300 px wide for an adult T-shirt front (11 in). Save the design as a PNG with a transparent background, mirror it before printing, and remember that sublimation cannot print white.',
+    category: 'Printing & crafts',
+    published: '2026-12-12',
+    updated: '2026-12-12',
+    tool: 'upscaler',
+    toolLabel: 'Upscale a low-resolution design',
+    body: [
+      { type: 'h2', text: 'What DPI is best for sublimation?' },
+      {
+        type: 'p',
+        text: '300 DPI at the final printed size. Sublimation ink soaks into the polyester coating rather than sitting on top, so small flaws such as soft edges and pixelated text become very visible on a glossy mug or tumbler. To find the pixels you need, multiply each side in inches by 300. If you only have a smaller image, upscale it before printing rather than letting the printer stretch it.',
+      },
+      {
+        type: 'table',
+        caption: 'Common sublimation design sizes at 300 DPI (templates vary slightly by blank brand)',
+        head: ['Blank', 'Design size (inches)', 'Pixels at 300 DPI'],
+        rows: [
+          ['11 oz mug (full wrap)', '8.5 × 3.5 in', '2550 × 1050 px'],
+          ['15 oz mug (full wrap)', '8.5 × 4 in', '2550 × 1200 px'],
+          ['20 oz skinny tumbler (straight)', '9.3 × 8.2 in', '2790 × 2460 px'],
+          ['Adult T-shirt (front)', '10–12 in wide', '3000–3600 px wide'],
+          ['Youth T-shirt (front)', '8–9 in wide', '2400–2700 px wide'],
+          ['Mouse pad (rectangle)', '9.25 × 7.75 in', '2775 × 2325 px'],
+          ['Square coaster', '4 × 4 in', '1200 × 1200 px'],
+        ],
+      },
+      {
+        type: 'tip',
+        text: 'Blanks from different suppliers vary by a few millimeters. Measure your actual mug or tumbler — the printable height and the circumference minus the handle gap — before you finalize a template.',
+      },
+      { type: 'h2', text: 'Do you mirror sublimation prints?' },
+      {
+        type: 'p',
+        text: 'Yes. The design is printed onto transfer paper and then pressed face-down onto the blank, so it must be printed as a mirror image to come out the right way round. This matters most for text. Check your printer software before you mirror manually: some sublimation print drivers and design apps have a “mirror” setting already switched on, and mirroring twice prints the design backwards.',
+      },
+      { type: 'h2', text: 'PNG or JPG for sublimation?' },
+      {
+        type: 'p',
+        text: 'Use PNG. It is lossless, so edges stay crisp, and it supports transparency, which matters for shirts and any design that does not cover the whole blank. A JPG always has a solid background, and its compression adds faint blotches around text and sharp lines that show up after pressing.',
+      },
+      { type: 'h2', text: 'Why can’t sublimation print white?' },
+      {
+        type: 'p',
+        text: 'Sublimation dyes the material rather than covering it with ink, and there is no white sublimation ink. Anything white in your design simply shows the color of the blank. That is why sublimation works best on white or very light blanks with a polyester coating or a high polyester content, and why a transparent PNG background and a white background look the same once pressed on a white mug.',
+      },
+      { type: 'h2', text: 'Why do my sublimation prints look dull on paper?' },
+      {
+        type: 'p',
+        text: 'That is normal. Sublimation ink looks faded on the transfer paper and only becomes bright after heat turns it into gas and bonds it with the polyester. Judge colors after pressing, not before. If colors are still off after pressing, use the ICC color profile recommended for your ink and paper, and check your time, temperature and pressure.',
+      },
+      { type: 'h2', text: 'How to prepare a sublimation design step by step' },
+      {
+        type: 'ol',
+        items: [
+          'Check the template size for your exact blank and set your canvas to that size at 300 DPI.',
+          'If the artwork is too small, upscale it 2× or 4× so it reaches 300 DPI at the printed size.',
+          'For full-wrap mugs and tumblers, extend the background about 0.1–0.25 in past every edge so no blank strip shows after pressing.',
+          'Remove any background you do not want printed and save as PNG.',
+          'Print mirrored, on sublimation paper, at the highest quality setting.',
+          'Press according to your blank supplier’s time and temperature guide.',
+        ],
+      },
+      { type: 'h2', text: 'Common sublimation image problems' },
+      {
+        type: 'ul',
+        items: [
+          'Blurry or pixelated result: the design was under 150 DPI at the printed size.',
+          'Backwards text: the design was not mirrored, or was mirrored twice.',
+          'White strip at the seam of a tumbler: the design did not include bleed past the edges.',
+          'Washed-out colors on a cotton shirt: sublimation needs polyester; it barely bonds to cotton.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What size should a sublimation design be for an 11 oz mug?',
+        a: 'About 8.5 × 3.5 inches for a full wrap, which is 2550 × 1050 pixels at 300 DPI. Check your blank’s template, as sizes vary slightly between brands.',
+      },
+      {
+        q: 'What size is a 20 oz skinny tumbler sublimation template?',
+        a: 'A straight 20 oz skinny tumbler is usually about 9.3 × 8.2 inches, or 2790 × 2460 pixels at 300 DPI. Measure your tumbler to confirm.',
+      },
+      {
+        q: 'Is 150 DPI OK for sublimation?',
+        a: '150 DPI is the lowest that usually looks acceptable. 300 DPI gives noticeably sharper text and edges, especially on glossy mugs and tumblers.',
+      },
+      {
+        q: 'Do I need to mirror sublimation images?',
+        a: 'Yes, because the transfer is pressed face-down. Check whether your printer software already mirrors automatically so you do not mirror twice.',
+      },
+    ],
+  },
+  {
+    slug: 'christmas-card-photo-size',
+    title: 'Christmas Card Photo Size: 5x7, 4x6 & Square in Pixels',
+    description:
+      'The right photo size for 5x7, 4x6 and square Christmas cards in pixels, how much bleed to leave, how to crop a phone photo without cutting heads off, and postage tips.',
+    h1: 'Christmas card photo size: pixels for 5x7, 4x6 and square cards',
+    intro:
+      'For a sharp printed Christmas card, use a photo of at least 1500 × 2100 pixels for a 5x7 card, 1200 × 1800 pixels for a 4x6 card, or 1500 × 1500 pixels for a 5x5 square card — that is 300 DPI. Leave about 1/8 inch of extra image on every side for bleed, and keep faces at least 1/4 inch away from the edges so nobody gets trimmed off.',
+    category: 'Printing & crafts',
+    published: '2026-12-12',
+    updated: '2026-12-12',
+    tool: 'crop-resize',
+    toolLabel: 'Crop your photo to card size',
+    body: [
+      { type: 'h2', text: 'What size photo do you need for a Christmas card?' },
+      {
+        type: 'p',
+        text: 'Printers aim for 300 pixels per inch, so multiply the card size in inches by 300. Most modern phone photos (about 4000 × 3000 pixels) are more than big enough for any standard card. Problems start when the photo was saved from a messaging app or social media, which shrink and compress images heavily — always use the original from your camera roll.',
+      },
+      {
+        type: 'table',
+        caption: 'Christmas card photo sizes at 300 DPI',
+        head: ['Card size', 'Pixels (no bleed)', 'Pixels with 1/8 in bleed', 'Common envelope'],
+        rows: [
+          ['5 × 7 in', '1500 × 2100 px', '1575 × 2175 px', 'A7 (5.25 × 7.25 in)'],
+          ['4 × 6 in', '1200 × 1800 px', '1275 × 1875 px', 'A6 (4.75 × 6.5 in)'],
+          ['5 × 5 in (square)', '1500 × 1500 px', '1575 × 1575 px', '5.5 × 5.5 in square'],
+          ['4.25 × 5.5 in (folded A2)', '1275 × 1650 px', '1350 × 1725 px', 'A2 (4.375 × 5.75 in)'],
+        ],
+      },
+      { type: 'h2', text: 'What is bleed, and do I need it?' },
+      {
+        type: 'p',
+        text: 'Bleed is extra image beyond the edge of the card. Cards are printed on larger sheets and then trimmed, and the blade can move a fraction of an inch. Bleed makes sure that if it does, you get a slightly tighter crop instead of a thin white line. Most online card printers build the bleed into their templates for you — your job is to keep faces and text inside the “safe area” they show, usually about 1/4 inch in from the trim line.',
+      },
+      { type: 'h2', text: 'How to crop a phone photo for a 5x7 or 4x6 card' },
+      {
+        type: 'p',
+        text: 'Phone photos are 4:3, which is a slightly different shape from both common card sizes. A 5x7 card (5:7) trims about 5% off the photo, while a 4x6 card (2:3) trims about 11%. That is why the edges of a group shot sometimes disappear on a 4x6 card. Crop it yourself before uploading so you choose what is lost.',
+      },
+      {
+        type: 'ol',
+        items: [
+          'Open the original photo (not a screenshot or a copy from a chat app).',
+          'Choose the card’s ratio — 5:7 for a 5x7 card or 2:3 for a 4x6 card — in a crop tool.',
+          'Position the crop so faces sit comfortably inside the frame, with space above heads.',
+          'Export as a high-quality JPG and upload that file to your card printer.',
+          'Check the printer’s preview carefully: zoom in on faces and edges before ordering.',
+        ],
+      },
+      {
+        type: 'tip',
+        text: 'Leave empty space at the top or bottom of the photo when you take it. Many card designs put the greeting over the photo, and you want it over sky or wall — not over someone’s face.',
+      },
+      { type: 'h2', text: 'Why does the printer say my photo is low resolution?' },
+      {
+        type: 'p',
+        text: 'Card printers warn you when a photo would print below roughly 150 pixels per inch at the card size, which looks soft. The usual causes are a photo saved from social media, a heavy zoom crop, or a screenshot. Find the original file. If the original really is small, an AI upscaler can double or quadruple it with cleaner detail than the printer’s own enlargement.',
+      },
+      { type: 'h2', text: 'Tips for a better Christmas card photo' },
+      {
+        type: 'ul',
+        items: [
+          'Shoot in soft daylight near a window or outdoors in shade; avoid harsh midday sun and flash.',
+          'Take a burst of photos — with kids or pets, one frame where everyone looks good is enough.',
+          'Pick portrait or landscape to match the card design you plan to use before the shoot.',
+          'Go easy on filters: strong filters often print darker and more orange than they look on a phone.',
+          'Keep the original colors in sRGB; most consumer printers expect it.',
+        ],
+      },
+      { type: 'h2', text: 'Postage: what to know before you mail' },
+      {
+        type: 'ul',
+        items: [
+          'Standard 5x7 cards in A7 envelopes mail at the regular first-class letter rate in the US.',
+          'Square envelopes cost more to mail with USPS because they cannot go through sorting machines (a non-machinable surcharge applies).',
+          'Flat photo postcards qualify for the cheaper USPS postcard rate only if they are no larger than 4.25 × 6 inches and on card stock.',
+          'Order early: popular card printers set last order dates for Christmas delivery in mid-December.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What size photo do I need for a 5x7 Christmas card?',
+        a: 'At least 1500 × 2100 pixels for a sharp print at 300 DPI, or 1575 × 2175 pixels if you include 1/8 inch of bleed.',
+      },
+      {
+        q: 'What resolution is needed for a 4x6 photo card?',
+        a: '1200 × 1800 pixels at 300 DPI. Any recent phone photo is larger than this, as long as you use the original file.',
+      },
+      {
+        q: 'Why do heads get cut off on my photo card?',
+        a: 'Phone photos are 4:3, so a 5x7 or 4x6 card trims some of the image. Crop the photo to the card’s ratio yourself and keep faces 1/4 inch from the edges.',
+      },
+      {
+        q: 'Do square Christmas cards cost more to mail?',
+        a: 'Yes, in the US. Square envelopes cannot go through USPS sorting machines, so a non-machinable surcharge is added to the postage.',
+      },
+    ],
+  },
+  {
+    slug: 'us-passport-photo-requirements',
+    title: 'US Passport Photo Requirements & Size (2x2 in)',
+    description:
+      'The official US passport photo size (2x2 in), head size, background and glasses rules, how to take a compliant photo at home, and how to print it for under a dollar.',
+    h1: 'US passport photo requirements: size, rules and how to take one at home',
+    intro:
+      'A US passport photo must be 2 × 2 inches (51 × 51 mm), in color, taken in the last 6 months, against a plain white or off-white background. Your head — from the bottom of the chin to the top of the head — must measure 1 to 1 3/8 inches (25–35 mm). Glasses are not allowed, the photo must not be edited or filtered, and selfies are not accepted. At 300 DPI, a 2 × 2 inch photo is 600 × 600 pixels.',
+    category: 'ID photos',
+    published: '2026-12-12',
+    updated: '2026-12-12',
+    tool: 'crop-resize',
+    toolLabel: 'Crop a photo to 2 × 2 inches',
+    body: [
+      { type: 'h2', text: 'What are the US passport photo requirements?' },
+      {
+        type: 'table',
+        caption: 'US passport photo requirements at a glance',
+        head: ['Requirement', 'Rule'],
+        rows: [
+          ['Size', '2 × 2 inches (51 × 51 mm) — 600 × 600 px at 300 DPI'],
+          ['Head size', '1 to 1 3/8 inches (25–35 mm), chin to top of head'],
+          ['Background', 'Plain white or off-white, no patterns or shadows'],
+          ['Age of photo', 'Taken within the last 6 months'],
+          ['Color', 'Color only — no black-and-white'],
+          ['Expression', 'Neutral or a natural smile, both eyes open, facing the camera'],
+          ['Glasses', 'Not allowed (except with a signed medical statement)'],
+          ['Head coverings', 'Not allowed unless for religious or medical reasons, with a signed statement; the full face must be visible'],
+          ['Editing', 'No filters, retouching or digital alteration'],
+          ['Who takes it', 'Someone else, or a camera on a timer — selfies are not accepted'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'These rules come from the US Department of State, which publishes the full requirements and example photos on travel.state.gov. Rules can change, so check there before you apply — a rejected photo can delay your passport by weeks.',
+      },
+      { type: 'h2', text: 'Can I take my own passport photo at home?' },
+      {
+        type: 'p',
+        text: 'Yes. The State Department accepts photos taken anywhere, as long as they meet every requirement. What it does not accept are selfies, because holding the camera at arm’s length distorts your face and tilts your head. Ask someone to take the photo, or put your phone on a tripod or a stack of books and use the timer.',
+      },
+      {
+        type: 'ol',
+        items: [
+          'Stand about 2 feet in front of a plain white or off-white wall. Stepping away from the wall reduces shadows behind you.',
+          'Face a window so daylight falls evenly on your face. Avoid overhead lights that cast shadows under your eyes and nose.',
+          'Remove glasses, hats and headphones. Push hair away from your face so your eyebrows and face outline are visible.',
+          'Have the camera at eye level, about 4 feet away, and fill the frame with your head and the top of your shoulders.',
+          'Take several photos with a neutral expression or a natural smile, eyes open, looking straight into the lens.',
+          'Pick the sharpest one and crop it to a square with your head 1 to 1 3/8 inches tall at the 2-inch print size.',
+        ],
+      },
+      {
+        type: 'tip',
+        text: 'Get the background right in the photo itself. The State Department does not allow altered photos, so shooting against a genuinely white wall is safer than replacing the background in an app.',
+      },
+      { type: 'h2', text: 'What size is a US passport photo in pixels?' },
+      {
+        type: 'p',
+        text: 'For printing, 600 × 600 pixels gives a 2 × 2 inch photo at 300 DPI, which is the quality photo labs print at. Your head should then be 300 to 413 pixels tall from chin to crown. If you renew your passport online, the application shows its own requirements for the digital photo upload and checks the photo for you — follow what it asks for.',
+      },
+      { type: 'h2', text: 'How to print passport photos cheaply' },
+      {
+        type: 'p',
+        text: 'Instead of paying for passport photo service, you can print the photo yourself as a standard 4 × 6 inch print, which pharmacies and photo labs such as Walgreens and CVS print for well under a dollar.',
+      },
+      {
+        type: 'ol',
+        items: [
+          'Make a 1200 × 1800 pixel canvas — a 4 × 6 inch print at 300 DPI.',
+          'Place two copies of your 600 × 600 pixel passport photo on it, with a little white space around each.',
+          'Save as a high-quality JPG and order it as a regular 4 × 6 print on photo paper (matte or glossy).',
+          'Cut out the photos carefully along the 2 × 2 inch edges with a ruler and a craft knife or guillotine.',
+        ],
+      },
+      { type: 'h2', text: 'Common reasons passport photos are rejected' },
+      {
+        type: 'ul',
+        items: [
+          'Shadows on the face or on the background behind the head.',
+          'Head too small or too large — usually from standing too far from or too close to the camera.',
+          'Glasses worn in the photo, or glare from glasses.',
+          'A blurry, grainy or pixelated print, often from a low-quality phone screenshot.',
+          'Filters, beauty modes or edits applied by the phone’s camera app — turn these off before you shoot.',
+          'An old photo: it must have been taken within the last 6 months and look like you now.',
+        ],
+      },
+      { type: 'h2', text: 'Passport photos for babies and children' },
+      {
+        type: 'p',
+        text: 'Every applicant needs their own photo, including newborns. No one else, including a parent’s hands, can appear in the photo. An easy method for babies is to lay them on their back on a plain white sheet and take the photo from directly above, or to cover a car seat with a white sheet. Take many shots and choose one where the baby faces the camera.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What size is a US passport photo?',
+        a: '2 × 2 inches (51 × 51 mm), with the head measuring 1 to 1 3/8 inches from chin to top of head. In pixels, that is 600 × 600 at 300 DPI.',
+      },
+      {
+        q: 'Can I wear glasses in a US passport photo?',
+        a: 'No. Glasses have not been allowed since 2016, unless you cannot remove them for medical reasons and include a signed statement from your doctor.',
+      },
+      {
+        q: 'Can I smile in my passport photo?',
+        a: 'Yes, a natural smile is allowed. Your eyes must be open and you should face the camera directly. A neutral expression is also fine.',
+      },
+      {
+        q: 'Can I take a US passport photo with my phone?',
+        a: 'Yes, as long as someone else takes it or you use a tripod and timer. Selfies are not accepted, and the photo must not be filtered or edited.',
+      },
+      {
+        q: 'What background is required for a US passport photo?',
+        a: 'A plain white or off-white background with no patterns, objects or shadows.',
+      },
+    ],
+  },
 ];
 
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);
@@ -515,7 +1067,14 @@ export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug)
 /** Plain text of a guide's body, for word counts. */
 export const guideText = (g: Guide) =>
   g.body
-    .map((b) => ('text' in b ? b.text : b.items.join(' ')))
+    .map((b) =>
+      b.type === 'table'
+        ? [b.caption, ...b.head, ...b.rows.flat()].join(' ')
+        : 'text' in b
+          ? b.text
+          : b.items.join(' '),
+    )
+    .concat((g.faqs ?? []).map((f) => `${f.q} ${f.a}`))
     .join(' ');
 
 export const readMinutes = (g: Guide) =>
