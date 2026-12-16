@@ -1,0 +1,82 @@
+{
+  "model": "isnet-general-use",
+  "source": "https://github.com/xuebinqin/DIS (isnet-general-use), ONNX export from https://github.com/danielgatis/rembg releases, converted to fp16 weights with float32 input/output",
+  "license": "Apache-2.0",
+  "input": {
+    "name": "input_image",
+    "size": 1024,
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      1,
+      1,
+      1
+    ]
+  },
+  "output": {
+    "name": "output_image",
+    "normalize": "minmax"
+  },
+  "size": 90661254,
+  "sha256": "1e00f2f0b23dea1b687ff90652263144fdb98af942aaa0cae8630c49159b18f0",
+  "parts": [
+    {
+      "file": "part-00.bin",
+      "size": 8388608,
+      "sha256": "2fec6bb4a1be34bf23da136f39e5f8e94a7f0dae663bab50868d0a9bf11667de"
+    },
+    {
+      "file": "part-01.bin",
+      "size": 8388608,
+      "sha256": "34f3d66a09506b8699937bf8f87bae55c0964cc0a6620e39187a2645c82040e4"
+    },
+    {
+      "file": "part-02.bin",
+      "size": 8388608,
+      "sha256": "41af9a3d3b00af349f87800ba0138306f55e3e2a1beeab1832cb6326e9be214d"
+    },
+    {
+      "file": "part-03.bin",
+      "size": 8388608,
+      "sha256": "fd6fea2290f96d3e4b5ef152444b12ffd17cda4ec29daef3ad60130eea3490b7"
+    },
+    {
+      "file": "part-04.bin",
+      "size": 8388608,
+      "sha256": "12b057311ae177f7415e813f97cb4a6ec09d0be2f0c0e1adf3d3dd9fdcfbf649"
+    },
+    {
+      "file": "part-05.bin",
+      "size": 8388608,
+      "sha256": "04a03fc94f7f0173f8ef68766302985af5b69fd389a64bad71477e50590cb9b0"
+    },
+    {
+      "file": "part-06.bin",
+      "size": 8388608,
+      "sha256": "8968919646eb0e5a2cdf5c1fd6793ac2f8c72e2f5532cd3458d74d28c9316e02"
+    },
+    {
+      "file": "part-07.bin",
+      "size": 8388608,
+      "sha256": "90da77182c855fba83cd3670ca79f1eed019e296d6069ed4088fd580a8759f0e"
+    },
+    {
+      "file": "part-08.bin",
+      "size": 8388608,
+      "sha256": "4a5bbde5f8d26521b6fcdaa37aa82c08228b26beb3b0775485c798eb3319d368"
+    },
+    {
+      "file": "part-09.bin",
+      "size": 8388608,
+      "sha256": "f6fe8ee73559e8d8ae429c84a8a4221e54268ff9bdcb636a96967556fbf434ca"
+    },
+    {
+      "file": "part-10.bin",
+      "size": 6775174,
+      "sha256": "bb91e1a8b4183171275f29235574d013e1090785fe51edd1f7b32a26019dafda"
+    }
+  ]
+}

@@ -21,6 +21,14 @@ export const EXT_BY_FORMAT: Record<ImageFormat, string> = {
   webp: 'webp',
 };
 
+/**
+ * The name shown to visitors for a format. We always say "JPG" (never "JPEG")
+ * so the label matches the .jpg file they download.
+ */
+export function formatLabel(format: string): string {
+  return format === 'jpeg' ? 'JPG' : format.toUpperCase();
+}
+
 /** Human readable byte sizes. */
 export function formatBytes(bytes: number, decimals = 1): string {
   if (!bytes) return '0 B';

@@ -1,20 +1,20 @@
 import { useEffect, useState } from 'react';
 import toast from 'react-hot-toast';
-import { Scissors, SlidersHorizontal, Wand2 } from 'lucide-react';
+import { Scissors, Wand2 } from 'lucide-react';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { ProgressBar } from '@/components/ui/Progress';
 import { BeforeAfterSlider } from '@/components/ui/BeforeAfterSlider';
-import { ResultPanel } from '@/components/ui/ResultPanel';
+import { ResultInfo, ResultPanel } from '@/components/ui/ResultPanel';
 import { CutoutEditor } from '@/components/ui/CutoutEditor';
+import { ProcessingOverlay } from '@/components/ui/ProcessingOverlay';
 import { useImageUpload } from '@/hooks/useImageUpload';
 import { applyBackground, blobToResult, loadImageElement } from '@/lib/image';
 import {
-  detectDevice,
+  preloadBackgroundModel,
   removeImageBackground,
   UnsupportedImageError,
-  type BgQuality,
 } from '@/lib/bgRemoval';
 import { BackgroundPicker, type BgFill } from '@/components/bg/BackgroundPicker';
 import type { RefineOptions } from '@/lib/matting';
@@ -40,24 +40,14 @@ const EDGE_PRESETS: {
   {
     id: 'clean',
     label: 'Clean',
-    note: 'Snaps the soft edge and removes background colour bleed. Best for most photos.',
-    value: { hardness: 0.55, shrink: 1, despill: true },
+    note: 'Removes background colour bleed but keeps soft edges, so fine hair survives. Best for most photos.',
+    value: { hardness: 0.5, shrink: 0, despill: true },
   },
   {
     id: 'sharp',
     label: 'Sharp',
     note: 'Cuts tighter still. Use on solid backdrops; can nibble fine hair.',
     value: { hardness: 0.8, shrink: 2, despill: true },
-  },
-];
-
-const QUALITIES: { id: BgQuality; label: string; note: string }[] = [
-  { id: 'fast', label: 'Fast', note: 'Quantized model, ~44 MB. Quickest, weakest masks.' },
-  { id: 'balanced', label: 'Balanced', note: 'fp16 model, ~88 MB. Best speed-to-quality trade.' },
-  {
-    id: 'best',
-    label: 'Best',
-    note: 'Full-precision model, ~176 MB downloaded on first use. Handles dark, low-contrast subjects better.',
   },
 ];
 
@@ -86,7 +76,6 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
   const [cutout, setCutout] = useState<ProcessedResult | null>(null);
   const [bg, setBg] = useState<BgFill>(null);
   const [composited, setComposited] = useState<ProcessedResult | null>(null);
-  const [quality, setQuality] = useState<BgQuality>('balanced');
   const [edge, setEdge] = useState('clean');
   const [refining, setRefining] = useState(false);
 
@@ -94,10 +83,24 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
   /** What the preview and the export panel show: the cutout, or it on a background. */
   const result = composited ?? cutout;
 
-  // Default to the model that suits this browser's inference backend.
+  // Get the model downloading before the visitor clicks "Remove background".
+  // On the tool page, start once the page is idle, unless the visitor is on a
+  // slow or data-saving connection. The home-page hero waits for a pointer
+  // over the card or a picked photo, so casual visitors don't pay ~90 MB.
   useEffect(() => {
-    detectDevice().then((device) => setQuality(device === 'gpu' ? 'balanced' : 'fast'));
-  }, []);
+    if (source) preloadBackgroundModel();
+  }, [source]);
+  useEffect(() => {
+    if (variant !== 'page') return;
+    const conn = (
+      navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }
+    ).connection;
+    if (conn?.saveData || (conn?.effectiveType && conn.effectiveType !== '4g')) return;
+    const idle =
+      (window as Window & { requestIdleCallback?: (cb: () => void) => number })
+        .requestIdleCallback ?? ((cb: () => void) => window.setTimeout(cb, 1500));
+    idle(() => preloadBackgroundModel());
+  }, [variant]);
 
   useEffect(() => {
     onActiveChange?.(Boolean(source));
@@ -115,7 +118,7 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
           setStage(stageLabel);
           setProgress(Math.max(5, Math.min(99, pct)));
         },
-        quality,
+        'isnet',
         EDGE_PRESETS.find((p) => p.id === edge)!.value,
       );
       const img = await loadImageElement(blob);
@@ -204,14 +207,21 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
       >
         {/* In the hero the card stretches to match the demo beside it, so the
             drop target grows with it instead of leaving dead space below. */}
-        <Dropzone onFiles={addFiles} className={variant === 'hero' ? 'flex-1' : undefined} />
+        <div
+          className={variant === 'hero' ? 'flex flex-1 flex-col' : undefined}
+          onPointerEnter={() => preloadBackgroundModel()}
+        >
+          <Dropzone onFiles={addFiles} className={variant === 'hero' ? 'flex-1' : undefined} />
+        </div>
       </GlassCard>
     );
   }
 
   return (
     <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]">
-      <GlassCard>
+      {/* Both cards stretch to the taller one; the info chips (left) and the
+          download buttons (right) sit on the bottom edge so they line up. */}
+      <GlassCard className={result && !refining ? 'flex flex-col' : undefined}>
         {refining && result ? (
           <CutoutEditor
             originalUrl={source.url}
@@ -220,20 +230,25 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
             onCancel={() => setRefining(false)}
           />
         ) : result ? (
-          <BeforeAfterSlider before={source.url} after={result.url} afterTransparent={!bg} />
+          <>
+            <BeforeAfterSlider before={source.url} after={result.url} afterTransparent={!bg} />
+            <ResultInfo result={result} className="mt-auto pt-4" />
+          </>
         ) : (
-          <div className="checkerboard overflow-hidden rounded-2xl border border-white/20">
-            <img
-              src={source.url}
-              alt={source.name}
-              className="mx-auto max-h-[460px] w-full object-contain"
-            />
-          </div>
+          <ProcessingOverlay active={busy} label={stage || 'Removing background…'}>
+            <div className="checkerboard overflow-hidden rounded-2xl border border-white/20">
+              <img
+                src={source.url}
+                alt={source.name}
+                className="mx-auto max-h-[460px] w-full object-contain"
+              />
+            </div>
+          </ProcessingOverlay>
         )}
       </GlassCard>
 
       <div className="flex flex-col gap-4">
-        <GlassCard>
+        <GlassCard className={result ? 'flex flex-1 flex-col' : undefined}>
           <h3 className="mb-3 font-display font-bold text-slate-800 dark:text-slate-100">
             {result ? 'Export' : 'Ready to process'}
           </h3>
@@ -241,30 +256,6 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
           {!result && (
             <div className="mb-4">
               <p className="label flex items-center gap-1.5">
-                <SlidersHorizontal className="h-3.5 w-3.5" /> Mask quality
-              </p>
-              <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 p-1 dark:border-white/10">
-                {QUALITIES.map((q) => (
-                  <button
-                    key={q.id}
-                    onClick={() => setQuality(q.id)}
-                    disabled={busy}
-                    className={cn(
-                      'rounded-lg px-2 py-1.5 text-sm font-semibold transition disabled:opacity-50',
-                      quality === q.id
-                        ? 'bg-brand-500 text-white'
-                        : 'text-slate-600 hover:bg-slate-500/10 dark:text-slate-300',
-                    )}
-                  >
-                    {q.label}
-                  </button>
-                ))}
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-slate-400">
-                {QUALITIES.find((q) => q.id === quality)!.note}
-              </p>
-
-              <p className="label mt-4 flex items-center gap-1.5">
                 <Scissors className="h-3.5 w-3.5" /> Edge cleanup
               </p>
               <div className="grid grid-cols-3 gap-1 rounded-xl border border-slate-200 p-1 dark:border-white/10">
@@ -301,7 +292,7 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
           )}
 
           {!result ? (
-            <Button onClick={run} loading={busy} className="w-full">
+            <Button onClick={() => run()} loading={busy} className="w-full">
               <Scissors className="h-4 w-4" /> Remove background
             </Button>
           ) : (
@@ -320,12 +311,15 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
                   <BackgroundPicker value={bg} onChange={setBg} />
                 </div>
               )}
-              <ResultPanel
-                result={result}
-                transparent={!bg}
-                formats={bg ? ['png', 'jpeg', 'webp'] : ['png', 'webp']}
-                onReset={reset}
-              />
+              <div className="mt-auto">
+                <ResultPanel
+                  result={result}
+                  transparent={!bg}
+                  compact
+                  formats={bg ? ['png', 'jpeg', 'webp'] : ['png', 'webp']}
+                  onReset={reset}
+                />
+              </div>
             </>
           )}
         </GlassCard>

@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import toast from 'react-hot-toast';
-import { Layers, Package, Trash2, Image as ImageIcon } from 'lucide-react';
+import { ImagePlus, Layers, Package, Trash2, Image as ImageIcon } from 'lucide-react';
 import { ToolShell, ToolGrid } from '@/components/layout/ToolShell';
 import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
@@ -148,9 +148,20 @@ export function BatchProcessing() {
                 <ImageIcon className="mr-1 inline h-4 w-4" />
                 {images.length} images · {formatBytes(totalSize)}
               </p>
-              <div className="flex gap-2">
-                <Dropzone onFiles={addFiles} multiple compact label="+" hint="" />
-              </div>
+              <label className="btn-ghost cursor-pointer px-3 py-2 text-sm focus-within:ring-2 focus-within:ring-brand-500">
+                <ImagePlus className="h-4 w-4" /> Add more photos
+                <input
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="sr-only"
+                  onChange={(e) => {
+                    const files = Array.from(e.target.files ?? []);
+                    if (files.length) addFiles(files);
+                    e.target.value = '';
+                  }}
+                />
+              </label>
             </div>
             <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
               {images.map((img) => (

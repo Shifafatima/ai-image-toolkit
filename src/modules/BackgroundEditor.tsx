@@ -6,7 +6,7 @@ import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { Slider } from '@/components/ui/Slider';
-import { Spinner } from '@/components/ui/Progress';
+import { ProcessingOverlay } from '@/components/ui/ProcessingOverlay';
 import { ResultPanel } from '@/components/ui/ResultPanel';
 import { useImageUpload } from '@/hooks/useImageUpload';
 import { applyBackground, loadImageElement } from '@/lib/image';
@@ -42,7 +42,7 @@ export function BackgroundEditor({ color: initialColor = '#6366f1' }: { color?: 
       setBusy(true);
       setStage('Isolating subject with AI…');
       try {
-        // Go through the shared pipeline, not @imgly directly: it self-hosts
+        // Go through the shared pipeline, not the model directly: it self-hosts
         // the model and — critically here — refines the cutout's edges. A soft
         // halo is far more obvious once you composite onto a new background.
         const blob = await removeImageBackground(source.file, (label) => setStage(label));
@@ -207,16 +207,20 @@ export function BackgroundEditor({ color: initialColor = '#6366f1' }: { color?: 
           </div>
 
           <GlassCard>
-            {busy && !result ? (
-              <Spinner label={stage} />
-            ) : result ? (
-              <ResultPanel result={result} onReset={reset} />
-            ) : cutout ? (
-              <div className="checkerboard overflow-hidden rounded-2xl border border-white/20">
-                <img src={cutout} alt="cutout" className="mx-auto max-h-[460px] w-full object-contain" />
-              </div>
+            {result ? (
+              <ProcessingOverlay active={busy} label={stage}>
+                <ResultPanel result={result} onReset={reset} />
+              </ProcessingOverlay>
             ) : (
-              <Spinner label={stage || 'Preparing…'} />
+              <ProcessingOverlay active={busy || !cutout} label={stage || 'Preparing…'}>
+                <div className="checkerboard overflow-hidden rounded-2xl border border-white/20">
+                  <img
+                    src={cutout ?? source.url}
+                    alt={cutout ? 'cutout' : source.name}
+                    className="mx-auto max-h-[460px] w-full object-contain"
+                  />
+                </div>
+              </ProcessingOverlay>
             )}
           </GlassCard>
         </ToolGrid>

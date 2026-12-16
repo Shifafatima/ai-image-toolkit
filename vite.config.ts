@@ -7,9 +7,8 @@ import { SITE } from './src/seo/content';
 
 // https://vitejs.dev/config/
 //
-// Cross-origin isolation (needed for multi-threaded background-removal WASM) is
-// enabled client-side via `public/coi-serviceworker.js`, which works on any
-// static host without server header configuration. See index.html.
+// Background removal runs single-threaded WASM in a Web Worker, so no
+// cross-origin isolation is needed.
 // Note: do NOT add COOP/COEP headers on the host — COEP blocks ad iframes.
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
@@ -23,8 +22,19 @@ export default defineConfig(({ mode }) => {
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),
+        // ORT's WebGPU build without its 28.7 MB .wasm baked in; the worker
+        // loads that file from chunks instead (Cloudflare's 25 MiB cap).
+        'ort-webgpu-extern': path.resolve(
+          __dirname,
+          './node_modules/onnxruntime-web/dist/ort.webgpu.min.mjs',
+        ),
       },
     },
+    // The background-removal worker imports onnxruntime-web, which needs ES
+    // module workers (code-splitting + import.meta.url for its .wasm file).
+    worker: { format: 'es' },
+    // Don't pre-bundle ORT in dev: it locates its .wasm relative to its own file.
+    optimizeDeps: { exclude: ['onnxruntime-web', 'ort-webgpu-extern'] },
     server: {
       port: 5173,
       open: true,

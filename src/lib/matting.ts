@@ -1,11 +1,11 @@
 /**
- * Cutout edge refinement — the matting stage @imgly/background-removal omits.
+ * Cutout edge refinement — the matting stage the segmentation model omits.
  *
- * `removeBackground()` only ever writes the ISNet saliency map into the alpha
+ * The model (ISNet, see ./bgRemoval.ts) only ever writes its saliency map into the alpha
  * channel; it never touches RGB and never post-processes the mask. Two
  * artefacts follow, and both show up as a soft halo around hair and shoulders:
  *
- * 1. SOFT ALPHA. ISNet emits a float confidence map at 1024x1024 which is
+ * 1. SOFT ALPHA. The model emits a float confidence map at 1024x1024 which is
  *    bilinearly resampled to the source size. Wherever the model is unsure
  *    (hair, shoulder seams, anything low-contrast) you get a 3-6 px band of
  *    partial alpha instead of an edge.
@@ -39,8 +39,9 @@ export interface RefineOptions {
 }
 
 export const DEFAULT_REFINE: Required<RefineOptions> = {
-  hardness: 0.55,
-  shrink: 1,
+  // Gentle by default: harder snapping or any shrink deletes fine hair strands.
+  hardness: 0.5,
+  shrink: 0,
   despill: true,
 };
 
