@@ -1,42 +1,51 @@
 /**
- * Background removal wrapper around @imgly/background-removal.
+ * Background removal, fully on-device.
  *
- * The heavy AI model + WASM runtime (~95 MB) are SELF-HOSTED in `public/imgly/`
- * so the feature works on any network — including offline / firewalled
- * environments where the default `staticimgly.com` CDN is unreachable.
+ * Model: ISNet "isnet-general-use" (Apache-2.0, https://github.com/xuebinqin/DIS),
+ * the same network @imgly/background-removal used, converted to fp16 and run by
+ * onnxruntime-web (MIT) inside a Web Worker — see ./bgModel.worker.ts. Nothing
+ * is uploaded: the image never leaves the browser.
  *
- * If the self-hosted assets are missing (e.g. someone deleted them), we
- * transparently fall back to the public CDN so the app still works.
+ * This replaced @imgly/background-removal, whose AGPL-3.0 licence would have
+ * required publishing the whole site's source or buying a commercial licence.
+ * BiRefNet-lite (MIT) was tried as an optional second model and removed: it
+ * dropped whole objects on product and multi-object photos.
  *
- * On WebGPU-capable browsers inference runs on the GPU inside a Web Worker
- * (fast AND it never blocks the main thread). See pickDevice().
+ * The model files (~87 MiB) are self-hosted in `public/models/isnet-fp16/` as
+ * 8 MiB chunks, so they fit Cloudflare's 25 MiB-per-asset limit, and are cached
+ * in the browser after the first run.
  */
-import type { Config } from '@imgly/background-removal';
 import { refineCutout, type RefineOptions } from './matting';
+import { canvasToBlob, formatLabel, get2d, loadImageElement, makeCanvas } from './image';
+import type { WorkerRequest, WorkerResponse } from './bgModel.worker';
 
 export type BgProgress = (stage: string, pct: number) => void;
 
 /**
- * Mask quality. ISNet is a *salient object detection* model — it decides what
- * the subject is, and heavier variants judge dark / low-contrast regions much
- * better. There is no way to tell it "keep this object"; that's what the
- * refine brush on the result is for.
- *
- * - `fast`     — quint8, ~44 MB. Quantized, weakest masks. Default on CPU.
- * - `balanced` — fp16, ~88 MB. Near-`best` quality. Default on GPU.
- * - `best`     — full fp32, ~176 MB. NOT mirrored in `public/imgly/`, so it
- *                always streams from the CDN and needs a connection.
+ * Which on-device model to run.
+ * - `isnet`    — ISNet isnet-general-use (Apache-2.0), 1024px, ~87 MiB. Default:
+ *                the most reliable on busy, multi-object scenes.
  */
-export type BgQuality = 'fast' | 'balanced' | 'best';
+export type BgModel = 'isnet';
+/** @deprecated old name, kept so callers keep compiling. */
+export type BgQuality = BgModel;
 
-const MODEL_BY_QUALITY: Record<BgQuality, 'isnet' | 'isnet_fp16' | 'isnet_quint8'> = {
-  fast: 'isnet_quint8',
-  balanced: 'isnet_fp16',
-  best: 'isnet',
+const MODELS: Record<BgModel, { dir: string; size: number }> = {
+  isnet: { dir: 'isnet-fp16', size: 1024 },
 };
 
-/** Only these variants are mirrored locally — see public/imgly/resources.json. */
-const SELF_HOSTED_QUALITIES = new Set<BgQuality>(['fast', 'balanced']);
+/** Chunked WebGPU build of onnxruntime-web (see scripts/ort-chunks.mjs). */
+const GPU_RUNTIME_URL = new URL(
+  `${import.meta.env.BASE_URL}ort/webgpu/`,
+  window.location.origin,
+).toString();
+
+function modelBaseUrl(model: BgModel): string {
+  return new URL(
+    `${import.meta.env.BASE_URL}models/${MODELS[model].dir}/`,
+    window.location.origin,
+  ).toString();
+}
 
 /** Thrown when the uploaded file can't be decoded by the browser. */
 export class UnsupportedImageError extends Error {
@@ -46,22 +55,14 @@ export class UnsupportedImageError extends Error {
   }
 }
 
-/** Where we serve the mirrored model from (Vite serves `public/` under BASE_URL). */
-const LOCAL_PUBLIC_PATH = new URL(
-  `${import.meta.env.BASE_URL}imgly/`,
-  window.location.origin,
-).toString();
-const CDN_PUBLIC_PATH =
-  'https://staticimgly.com/@imgly/background-removal-data/1.7.0/dist/';
 
-/** Formats the @imgly pipeline accepts natively without re-encoding. */
+/** Formats every browser decodes natively. */
 const NATIVE_INPUT_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
 
 /**
  * Decode any browser-supported image (AVIF, GIF, BMP, TIFF, HEIC where the OS
- * supports it, …) into a clean PNG blob so the model never sees a format it
- * can't parse. Throws {@link UnsupportedImageError} if the browser can't decode
- * the file at all.
+ * supports it, …) into a clean PNG blob. Throws {@link UnsupportedImageError}
+ * if the browser can't decode the file at all.
  */
 async function normalizeToPng(input: File | Blob): Promise<Blob> {
   const type = (input as File).type || '';
@@ -71,30 +72,24 @@ async function normalizeToPng(input: File | Blob): Promise<Blob> {
   try {
     bitmap = await createImageBitmap(input);
   } catch {
-    // Fall back to an <img> decode (covers some formats createImageBitmap skips).
     try {
       bitmap = await decodeViaImageElement(input);
     } catch {
-      const label = type ? type.replace('image/', '').toUpperCase() : 'this';
+      const label = type ? formatLabel(type.replace('image/', '')) : 'this';
       throw new UnsupportedImageError(
         `${label} images aren't supported. Please upload a PNG, JPG or WEBP file.`,
       );
     }
   }
 
-  const canvas = document.createElement('canvas');
-  canvas.width = bitmap.width;
-  canvas.height = bitmap.height;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new UnsupportedImageError('Could not process this image.');
-  ctx.drawImage(bitmap, 0, 0);
+  const canvas = makeCanvas(bitmap.width, bitmap.height);
+  get2d(canvas).drawImage(bitmap, 0, 0);
   bitmap.close?.();
-
-  const blob = await new Promise<Blob | null>((resolve) =>
-    canvas.toBlob(resolve, 'image/png'),
-  );
-  if (!blob) throw new UnsupportedImageError('Could not process this image.');
-  return blob;
+  try {
+    return await canvasToBlob(canvas, 'png');
+  } catch {
+    throw new UnsupportedImageError('Could not process this image.');
+  }
 }
 
 function decodeViaImageElement(input: Blob): Promise<ImageBitmap> {
@@ -118,125 +113,167 @@ function decodeViaImageElement(input: Blob): Promise<ImageBitmap> {
   });
 }
 
-/**
- * Probe whether the self-hosted model manifest is actually present.
- *
- * Production never has it: `public/imgly/` is gitignored, and its model files
- * are over Cloudflare's 25 MiB per-asset limit anyway. Skip the probe there, so
- * every run doesn't cost a round trip and log a 404 before using the CDN.
- */
-async function localAssetsAvailable(): Promise<boolean> {
-  if (import.meta.env.PROD) return false;
-  try {
-    const res = await fetch(`${LOCAL_PUBLIC_PATH}resources.json`, {
-      method: 'GET',
-      cache: 'force-cache',
-    });
-    return res.ok;
-  } catch {
-    return false;
-  }
-}
+// ---------------------------------------------------------------------------
+// Worker plumbing
+// ---------------------------------------------------------------------------
 
-/**
- * Pick the fastest available backend.
- *
- * WebGPU (when present) runs inference on the GPU *inside a Web Worker* — fast
- * AND it never blocks the main thread, so the page can't go "unresponsive".
- * Note: in @imgly, `proxyToWorker` only takes effect on the GPU path, so CPU
- * inference necessarily runs on the main thread — we use the lighter quint8
- * model there to keep it quick, sped up further by multi-threaded WASM when the
- * page is cross-origin isolated.
- */
-async function pickDevice(): Promise<'gpu' | 'cpu'> {
-  try {
-    const gpu = (navigator as Navigator & { gpu?: { requestAdapter(): Promise<unknown> } })
-      .gpu;
-    if (gpu && typeof gpu.requestAdapter === 'function') {
-      const adapter = await gpu.requestAdapter();
-      if (adapter) return 'gpu';
-    }
-  } catch {
-    /* fall through to cpu */
+let worker: Worker | null = null;
+let nextId = 1;
+const pending = new Map<
+  number,
+  {
+    resolve: (r: { mask: Uint8Array; size: number }) => void;
+    reject: (e: Error) => void;
+    onProgress?: BgProgress;
   }
-  return 'cpu';
-}
+>();
 
-function baseConfig(
-  publicPath: string,
-  device: 'gpu' | 'cpu',
-  quality: BgQuality,
-  onProgress?: BgProgress,
-): Config {
-  return {
-    publicPath,
-    device,
-    // Worker offload only kicks in on the GPU path (see pickDevice docs).
-    proxyToWorker: device === 'gpu',
-    model: MODEL_BY_QUALITY[quality],
-    output: { format: 'image/png', quality: 0.9 },
-    progress: (key, current, total) => {
-      if (!onProgress) return;
-      const pct = total ? Math.round((current / total) * 100) : 0;
-      if (key.startsWith('fetch')) {
-        onProgress('Loading AI model…', Math.min(70, 10 + pct * 0.6));
+function getWorker(): Worker {
+  if (worker) return worker;
+  worker = new Worker(new URL('./bgModel.worker.ts', import.meta.url), { type: 'module' });
+  worker.onmessage = (ev: MessageEvent<WorkerResponse>) => {
+    const msg = ev.data;
+    const job = pending.get(msg.id);
+    if (!job) return;
+    if (msg.type === 'progress') {
+      if (msg.stage === 'download') {
+        job.onProgress?.('Loading AI model…', 10 + msg.pct * 60);
+      } else if (msg.stage === 'init') {
+        job.onProgress?.('Starting AI model…', 72);
       } else {
-        // Stop short of 100 — edge refinement still has to run after this.
-        onProgress('Removing background…', 70 + pct * 0.25);
+        job.onProgress?.('Removing background…', 78);
       }
-    },
+      return;
+    }
+    pending.delete(msg.id);
+    if (msg.type === 'result') {
+      if (msg.size) console.info(`[bg-removal] ${msg.backend} inference: ${msg.ms} ms`);
+      job.resolve({ mask: msg.mask, size: msg.size });
+    }
+    else job.reject(new Error(msg.message));
   };
+  worker.onerror = (ev) => {
+    const err = new Error(ev.message || 'Background removal worker crashed.');
+    for (const job of pending.values()) job.reject(err);
+    pending.clear();
+    worker?.terminate();
+    worker = null;
+  };
+  return worker;
+}
+
+type WorkerCall = { type: 'run'; rgba: Uint8ClampedArray; size: number } | { type: 'warmup' };
+
+function callWorker(
+  req: WorkerCall,
+  model: BgModel,
+  onProgress?: BgProgress,
+): Promise<{ mask: Uint8Array; size: number }> {
+  const id = nextId++;
+  const w = getWorker();
+  return new Promise((resolve, reject) => {
+    pending.set(id, { resolve, reject, onProgress });
+    const msg: WorkerRequest = {
+      ...req,
+      id,
+      baseUrl: modelBaseUrl(model),
+      gpuRuntimeUrl: GPU_RUNTIME_URL,
+    };
+    w.postMessage(msg, req.type === 'run' ? [req.rgba.buffer] : []);
+  });
+}
+
+/** Start downloading and compiling the model ahead of time (e.g. on upload). */
+const preloaded = new Set<BgModel>();
+export function preloadBackgroundModel(model: BgModel = 'isnet'): void {
+  if (preloaded.has(model)) return;
+  preloaded.add(model);
+  callWorker({ type: 'warmup' }, model).catch((err) => {
+    preloaded.delete(model); // allow a retry later
+    console.warn('Background model preload failed:', err);
+  });
+}
+
+// ---------------------------------------------------------------------------
+// Pre/post-processing
+// ---------------------------------------------------------------------------
+
+/** Squish the image to a size² square of RGBA bytes; the worker normalises them. */
+function toModelInput(img: HTMLImageElement, S: number): Uint8ClampedArray {
+  const canvas = makeCanvas(S, S);
+  const ctx = get2d(canvas);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, S, S);
+  return ctx.getImageData(0, 0, S, S).data;
+}
+
+/** Upscale the model's mask to the photo's size and use it as the alpha channel. */
+async function composeCutout(
+  img: HTMLImageElement,
+  mask: Uint8Array,
+  size: number,
+): Promise<Blob> {
+  const w = img.naturalWidth;
+  const h = img.naturalHeight;
+
+  const maskCanvas = makeCanvas(size, size);
+  const maskCtx = get2d(maskCanvas);
+  const maskData = maskCtx.createImageData(size, size);
+  for (let i = 0; i < mask.length; i += 1) {
+    maskData.data[4 * i] = 255;
+    maskData.data[4 * i + 1] = 255;
+    maskData.data[4 * i + 2] = 255;
+    maskData.data[4 * i + 3] = mask[i];
+  }
+  maskCtx.putImageData(maskData, 0, 0);
+
+  const scaled = makeCanvas(w, h);
+  const scaledCtx = get2d(scaled);
+  scaledCtx.imageSmoothingEnabled = true;
+  scaledCtx.imageSmoothingQuality = 'high';
+  scaledCtx.drawImage(maskCanvas, 0, 0, w, h);
+  const alpha = scaledCtx.getImageData(0, 0, w, h).data;
+
+  const out = makeCanvas(w, h);
+  const outCtx = get2d(out);
+  outCtx.drawImage(img, 0, 0);
+  const pixels = outCtx.getImageData(0, 0, w, h);
+  for (let i = 3; i < pixels.data.length; i += 4) pixels.data[i] = alpha[i];
+  outCtx.putImageData(pixels, 0, 0);
+  return canvasToBlob(out, 'png');
 }
 
 /**
  * Remove the background from an image, returning a transparent PNG blob.
- * Normalizes the input first, then tries self-hosted assets, then the CDN, and
- * finally cleans up the mask's soft edges (see {@link refineCutout}).
  *
- * @param refine Edge-refinement overrides, or `false` to return the model's raw
- *               mask untouched.
+ * @param model    Which model to run (default `isnet`).
+ * @param refine   Edge-refinement overrides, or `false` to return the model's
+ *                 raw mask untouched.
  */
 export async function removeImageBackground(
   input: File | Blob,
   onProgress?: BgProgress,
-  quality?: BgQuality,
+  model: BgModel = 'isnet',
   refine: RefineOptions | false = {},
 ): Promise<Blob> {
-  // Normalize up front — converts AVIF/etc. to PNG and throws a friendly
-  // UnsupportedImageError for anything the browser can't decode.
   const normalized = await normalizeToPng(input);
-
-  const { removeBackground } = await import('@imgly/background-removal');
-
-  const device = await pickDevice();
-  // Without an explicit choice, match the model to the backend: GPUs can afford
-  // fp16, CPUs get the lighter quantized model.
-  const chosen: BgQuality = quality ?? (device === 'gpu' ? 'balanced' : 'fast');
-
-  // `best` isn't mirrored locally, so don't waste a round trip on 404s.
-  const useLocal = SELF_HOSTED_QUALITIES.has(chosen) && (await localAssetsAvailable());
-  const primaryPath = useLocal ? LOCAL_PUBLIC_PATH : CDN_PUBLIC_PATH;
-
-  let cutout: Blob;
+  let img: HTMLImageElement;
   try {
-    cutout = await removeBackground(
-      normalized,
-      baseConfig(primaryPath, device, chosen, onProgress),
-    );
-  } catch (err) {
-    // If we were on local and it failed for any reason, try the CDN once.
-    if (!useLocal) throw err;
-    console.warn('Self-hosted model failed, retrying via CDN…', err);
-    cutout = await removeBackground(
-      normalized,
-      baseConfig(CDN_PUBLIC_PATH, device, chosen, onProgress),
-    );
+    img = await loadImageElement(normalized);
+  } catch {
+    throw new UnsupportedImageError('Could not read this image. Please try a PNG, JPG or WEBP.');
   }
 
+  onProgress?.('Loading AI model…', 10);
+  const { size: S } = MODELS[model];
+  const rgba = toModelInput(img, S);
+  const { mask, size } = await callWorker({ type: 'run', rgba, size: S }, model, onProgress);
+
+  onProgress?.('Removing background…', 90);
+  const cutout = await composeCutout(img, mask, size);
   if (refine === false) return cutout;
 
-  // The model hands back a soft, colour-contaminated edge; this is what turns
-  // it into a clean cutout. Never let it take the whole result down.
   onProgress?.('Cleaning up edges…', 96);
   try {
     return await refineCutout(normalized, cutout, refine);
@@ -244,9 +281,4 @@ export async function removeImageBackground(
     console.warn('Edge refinement failed, returning the raw cutout.', err);
     return cutout;
   }
-}
-
-/** Whether this browser will run inference on the GPU. */
-export async function detectDevice(): Promise<'gpu' | 'cpu'> {
-  return pickDevice();
 }

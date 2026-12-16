@@ -6,7 +6,7 @@ import { Dropzone } from '@/components/ui/Dropzone';
 import { Button } from '@/components/ui/Button';
 import { GlassCard } from '@/components/ui/GlassCard';
 import { useImageUpload } from '@/hooks/useImageUpload';
-import { convertImage, formatBytes } from '@/lib/image';
+import { convertImage, formatBytes, formatLabel } from '@/lib/image';
 import { downloadResult, downloadAll } from '@/lib/download';
 import { moduleBySlug } from '@/lib/modules';
 import { cn } from '@/lib/cn';
@@ -28,7 +28,7 @@ export function Converter({ format: initialFormat = 'png' }: { format?: ImageFor
         images.map((img) => convertImage(img.url, format, img.name)),
       );
       setResults(out);
-      toast.success(`Converted ${out.length} image${out.length > 1 ? 's' : ''} to ${format.toUpperCase()}`);
+      toast.success(`Converted ${out.length} image${out.length > 1 ? 's' : ''} to ${formatLabel(format)}`);
     } catch {
       toast.error('Conversion failed.');
     } finally {
@@ -142,7 +142,7 @@ export function Converter({ format: initialFormat = 'png' }: { format?: ImageFor
                           <>
                             {' → '}
                             <span className="font-semibold text-emerald-500">
-                              {formatBytes(res.size)} · {format.toUpperCase()}
+                              {formatBytes(res.size)} · {formatLabel(format)}
                             </span>
                           </>
                         )}

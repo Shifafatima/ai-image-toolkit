@@ -12,3 +12,7 @@ interface ImportMetaEnv {
   readonly VITE_BING_VERIFICATION?: string;
   readonly VITE_CONTACT_EMAIL?: string;
 }
+
+declare module 'ort-webgpu-extern' {
+  export * from 'onnxruntime-web/webgpu';
+}

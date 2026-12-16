@@ -199,3 +199,24 @@ input[type='range'] {
     animation: none;
   }
 }
+
+/* Processing overlay (components/ui/ProcessingOverlay.tsx): a glowing bar that
+   sweeps down the whole image and back up while a tool is working. Kept here
+   rather than in tailwind.config so it never depends on a config reload. */
+.processing-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22%;
+  top: -11%;
+  animation: processing-scan 1.8s ease-in-out infinite alternate;
+  will-change: top;
+}
+@keyframes processing-scan {
+  from {
+    top: -11%;
+  }
+  to {
+    top: 89%;
+  }
+}
