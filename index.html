@@ -40,6 +40,54 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
       rel="stylesheet"
     />
+    <!--
+      First-paint loader. vite-plugin-seo.ts prerenders a plain-text snapshot of
+      each page inside the root div for crawlers. Until the React bundle loads
+      that text would flash on screen unstyled, so hide it and show a spinner
+      instead. React replaces the snapshot on mount, which removes the spinner.
+      Without JavaScript the noscript rules below bring the text back.
+    -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('lumacut-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (theme === 'dark' || (!theme && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html { background: #f8fafc; }
+      html.dark { background: #0a0b14; }
+      #root > [data-seo-snapshot] { display: none; }
+      #root:has(> [data-seo-snapshot]) {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #root:has(> [data-seo-snapshot])::before {
+        content: '';
+        box-sizing: border-box;
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(99, 102, 241, 0.2);
+        border-top-color: #6366f1;
+        border-radius: 50%;
+        animation: page-spin 0.8s linear infinite;
+      }
+      @keyframes page-spin { to { transform: rotate(360deg); } }
+    </style>
+    <noscript>
+      <style>
+        #root > [data-seo-snapshot] { display: block; }
+        #root:has(> [data-seo-snapshot]) { position: static; display: block; }
+        #root:has(> [data-seo-snapshot])::before { display: none; }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>
