@@ -41,6 +41,77 @@
       rel="stylesheet"
     />
     <!--
+      Recover when a script or stylesheet fails to load. The usual cause is a
+      deploy: a tab opened before it asks for a file the new version no longer
+      has. Reload once to pick up the new version, then ask the visitor to
+      refresh. Files under /assets are cached for a year, "not found" answers
+      included, so the failed file is refetched past the cache before reloading.
+      Only opening a page or tool loads these files, so no image is lost.
+    -->
+    <script>
+      (function () {
+        var KEY = 'lumacut-load-retry';
+        var handled = false;
+
+        function showMessage() {
+          var box = document.createElement('div');
+          box.setAttribute('role', 'alert');
+          box.style.cssText =
+            'position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;' +
+            'justify-content:center;gap:16px;padding:24px;text-align:center;font:16px/1.5 Inter,system-ui,sans-serif;' +
+            (document.documentElement.classList.contains('dark')
+              ? 'background:#0a0b14;color:#f1f5f9'
+              : 'background:#f8fafc;color:#1e293b');
+          var text = document.createElement('p');
+          text.textContent = 'This page did not load fully. Please check your connection and refresh.';
+          var button = document.createElement('button');
+          button.type = 'button';
+          button.textContent = 'Refresh';
+          button.style.cssText =
+            'padding:10px 24px;border:0;border-radius:10px;background:#6366f1;color:#fff;font:inherit;font-weight:600;cursor:pointer';
+          button.onclick = function () { window.location.reload(); };
+          box.appendChild(text);
+          box.appendChild(button);
+          document.body.appendChild(box);
+        }
+
+        function recover(url) {
+          if (handled) return;
+          handled = true;
+          var retry = false;
+          try {
+            retry = Date.now() - Number(sessionStorage.getItem(KEY) || 0) > 60000;
+            if (retry) sessionStorage.setItem(KEY, String(Date.now()));
+          } catch (e) {
+            retry = false;
+          }
+          var done = false;
+          function next() {
+            if (done) return;
+            done = true;
+            if (retry) window.location.reload();
+            else if (document.body) showMessage();
+            else document.addEventListener('DOMContentLoaded', showMessage);
+          }
+          if (!url || !window.fetch) return next();
+          setTimeout(next, 4000);
+          fetch(url, { cache: 'reload' }).then(next, next);
+        }
+
+        window.addEventListener('error', function (event) {
+          var el = event.target;
+          var url = el && (el.tagName === 'SCRIPT' ? el.src : el.tagName === 'LINK' ? el.href : '');
+          if (url && url.indexOf(window.location.origin + '/assets/') === 0) recover(url);
+        }, true);
+
+        // Sent by Vite when a tool's own file cannot be loaded.
+        window.addEventListener('vite:preloadError', function (event) {
+          var match = /\/assets\/[^\s"')]+/.exec(String(event.payload && event.payload.message));
+          recover(match && match[0]);
+        });
+      })();
+    </script>
+    <!--
       First-paint loader. vite-plugin-seo.ts prerenders a plain-text snapshot of
       each page inside the root div for crawlers. Until the React bundle loads
       that text would flash on screen unstyled, so hide it and show a spinner
