@@ -72,7 +72,8 @@ export type WorkerResponse =
       backend: 'webgpu' | 'wasm';
       ms: number;
     }
-  | { type: 'error'; id: number; message: string };
+  /** `network`: a download kept failing, so the image itself is not at fault. */
+  | { type: 'error'; id: number; message: string; network: boolean };
 
 const CACHE_NAME = 'lumacut-models-v1';
 
@@ -97,6 +98,47 @@ async function openCache(): Promise<Cache | null> {
   }
 }
 
+/** A file that still could not be downloaded after every retry. */
+class DownloadError extends Error {}
+
+const MAX_ATTEMPTS = 5;
+
+/**
+ * Fetch a file and read its body, retrying dropped connections, server errors
+ * and bodies that fail `verify`. The model is ~90 MB over a dozen requests, so
+ * on an unstable connection one reset is likely and must not fail the whole run.
+ */
+async function download(
+  url: string,
+  init: RequestInit = {},
+  verify?: (buf: ArrayBuffer) => Promise<boolean>,
+): Promise<ArrayBuffer> {
+  let reason = '';
+  for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt += 1) {
+    if (attempt > 0) {
+      // About 0.5, 1, 2 and 4 s, with jitter so parallel lanes don't retry in step.
+      const wait = 500 * 2 ** (attempt - 1) * (1 + Math.random() * 0.5);
+      await new Promise((resolve) => setTimeout(resolve, wait));
+    }
+    try {
+      // After a bad body, skip the HTTP cache in case it kept that copy.
+      const res = await fetch(url, reason === 'corrupt' ? { ...init, cache: 'reload' } : init);
+      if (res.ok) {
+        const buf = await res.arrayBuffer();
+        if (!verify || (await verify(buf))) return buf;
+        reason = 'corrupt';
+      } else {
+        reason = `HTTP ${res.status}`;
+        // Other 4xx answers won't change on a retry.
+        if (res.status < 500 && res.status !== 408 && res.status !== 429) break;
+      }
+    } catch (err) {
+      reason = err instanceof Error ? err.message : String(err);
+    }
+  }
+  throw new DownloadError(`${url} failed to load (${reason}).`);
+}
+
 async function fetchPart(url: string, part: ManifestPart, cache: Cache | null) {
   if (cache) {
     const hit = await cache.match(url);
@@ -105,21 +147,19 @@ async function fetchPart(url: string, part: ManifestPart, cache: Cache | null) {
       if (buf.byteLength === part.size) return buf;
     }
   }
-  const res = await fetch(url);
-  if (!res.ok) throw new Error(`Chunk ${part.file} failed to load (HTTP ${res.status}).`);
-  const buf = await res.arrayBuffer();
-  if (buf.byteLength !== part.size || (await sha256Hex(buf)) !== part.sha256) {
-    throw new Error(`Chunk ${part.file} is corrupt.`);
-  }
+  const buf = await download(
+    url,
+    {},
+    async (b) => b.byteLength === part.size && (await sha256Hex(b)) === part.sha256,
+  );
   // Store a clean copy; a quota error just means no caching this time.
   if (cache) await cache.put(url, new Response(buf.slice(0))).catch(() => undefined);
   return buf;
 }
 
 async function fetchManifest<T>(baseUrl: string): Promise<T> {
-  const res = await fetch(`${baseUrl}manifest.json`, { cache: 'no-cache' });
-  if (!res.ok) throw new Error(`Manifest ${baseUrl} failed to load (HTTP ${res.status}).`);
-  return (await res.json()) as T;
+  const buf = await download(`${baseUrl}manifest.json`, { cache: 'no-cache' });
+  return JSON.parse(new TextDecoder().decode(buf)) as T;
 }
 
 /** Download every chunk (4 at a time) and join them into one buffer. */
@@ -155,13 +195,19 @@ async function loadChunks(
 let cpuOrt: Promise<Ort> | null = null;
 function getCpuOrt(): Promise<Ort> {
   if (!cpuOrt) {
-    cpuOrt = import('onnxruntime-web/wasm').then((ort) => {
-      ort.env.wasm.wasmPaths = { wasm: ortWasmUrl };
+    cpuOrt = (async () => {
+      const ort = await import('onnxruntime-web/wasm');
+      // Download the .wasm here: ORT's own fetch has no retry, and once it has
+      // failed ORT refuses to start again until the page is reloaded.
+      ort.env.wasm.wasmBinary = await download(ortWasmUrl);
       ort.env.wasm.numThreads = self.crossOriginIsolated
         ? Math.min(4, navigator.hardwareConcurrency || 1)
         : 1;
       ort.env.logLevel = 'error'; // exports log harmless constant-folding warnings
       return ort as unknown as Ort;
+    })().catch((err) => {
+      cpuOrt = null; // let the next attempt retry
+      throw err;
     });
   }
   return cpuOrt;
@@ -394,6 +440,7 @@ self.onmessage = async (ev: MessageEvent<WorkerRequest>) => {
       type: 'error',
       id: msg.id,
       message: err instanceof Error ? err.message : String(err),
+      network: err instanceof DownloadError,
     });
   }
 };

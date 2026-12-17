@@ -55,6 +55,13 @@ export class UnsupportedImageError extends Error {
   }
 }
 
+/** Thrown when the AI model could not be downloaded, even after retries. */
+export class ModelDownloadError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'ModelDownloadError';
+  }
+}
 
 /** Formats every browser decodes natively. */
 const NATIVE_INPUT_TYPES = new Set(['image/png', 'image/jpeg', 'image/webp']);
@@ -150,7 +157,7 @@ function getWorker(): Worker {
       if (msg.size) console.info(`[bg-removal] ${msg.backend} inference: ${msg.ms} ms`);
       job.resolve({ mask: msg.mask, size: msg.size });
     }
-    else job.reject(new Error(msg.message));
+    else job.reject(msg.network ? new ModelDownloadError(msg.message) : new Error(msg.message));
   };
   worker.onerror = (ev) => {
     const err = new Error(ev.message || 'Background removal worker crashed.');
