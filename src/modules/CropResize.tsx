@@ -273,9 +273,31 @@ export function CropResize({ width: outW, height: outH, format = 'png' }: ToolPr
                 className="max-h-[520px] w-auto max-w-full select-none rounded-xl"
                 draggable={false}
               />
-              {/* Dim overlay */}
+              {/* Dim overlay: clipped to the image so the shadow never darkens
+                  the settings panel or the rest of the page. */}
+              <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-xl">
+                {/* Four dark strips around the crop box: above, below, left, right. */}
+                <div className="absolute inset-x-0 top-0 bg-black/45" style={{ height: crop.y * scale }} />
+                <div
+                  className="absolute inset-x-0 bottom-0 bg-black/45"
+                  style={{ top: (crop.y + crop.height) * scale }}
+                />
+                <div
+                  className="absolute left-0 bg-black/45"
+                  style={{ top: crop.y * scale, height: crop.height * scale, width: crop.x * scale }}
+                />
+                <div
+                  className="absolute right-0 bg-black/45"
+                  style={{
+                    top: crop.y * scale,
+                    height: crop.height * scale,
+                    left: (crop.x + crop.width) * scale,
+                  }}
+                />
+              </div>
+              {/* Crop box */}
               <div
-                className="absolute cursor-move rounded-sm shadow-[0_0_0_9999px_rgba(0,0,0,0.45)] outline-dashed outline-2 outline-white"
+                className="absolute cursor-move rounded-sm outline-dashed outline-2 outline-white"
                 style={{
                   left: crop.x * scale,
                   top: crop.y * scale,
