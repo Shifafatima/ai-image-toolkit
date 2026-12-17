@@ -12,6 +12,7 @@ import { ProcessingOverlay } from '@/components/ui/ProcessingOverlay';
 import { useImageUpload } from '@/hooks/useImageUpload';
 import { applyBackground, blobToResult, loadImageElement } from '@/lib/image';
 import {
+  ModelDownloadError,
   preloadBackgroundModel,
   removeImageBackground,
   UnsupportedImageError,
@@ -133,6 +134,11 @@ export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }:
       } else if (!navigator.onLine) {
         toast.error(
           'You appear to be offline. The AI model needs to load once before it can run.',
+        );
+      } else if (e instanceof ModelDownloadError) {
+        // Finished parts are cached, so another try picks up where this one stopped.
+        toast.error(
+          'Your connection dropped while loading the AI model. Please click Remove background again to continue.',
         );
       } else {
         toast.error('Background removal failed. Please try again with a different image.');
