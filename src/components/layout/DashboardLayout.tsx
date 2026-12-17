@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Navbar } from './Navbar';
 import { Footer } from './Footer';
+import { ChristmasLayer } from '@/seasonal/ChristmasLayer'; // seasonal
 
 export function DashboardLayout() {
   const location = useLocation();
@@ -28,6 +29,7 @@ export function DashboardLayout() {
 
   return (
     <div className={`app-bg flex min-h-screen flex-col${location.pathname.startsWith('/guides') ? ' paper' : ''}`}>
+      <ChristmasLayer />
       <Navbar />
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 lg:px-6">
         <AnimatePresence mode="wait">
