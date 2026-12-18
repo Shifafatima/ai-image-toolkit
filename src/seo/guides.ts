@@ -21,7 +21,9 @@ export type Block =
    * Image with a caption. Original diagrams live in public/guides/ (drawn as SVG);
    * width/height are the intrinsic size, so the page reserves space and never jumps.
    */
-  | { type: 'figure'; src: string; alt: string; caption: string; width: number; height: number };
+  | { type: 'figure'; src: string; alt: string; caption: string; width: number; height: number }
+  /** Call-to-action box: a short line and a button to a tool or landing page (internal path). */
+  | { type: 'cta'; text: string; href: string; label: string };
 
 /** Lead photo shown under the headline and used as the share image. */
 export interface GuideCover {
@@ -64,6 +66,8 @@ export interface Guide {
   /** Tool the guide puts into practice (slug under /tool/). */
   tool: string;
   toolLabel: string;
+  /** Optional page the main button links to instead of /tool/<tool> (e.g. a preset landing page). */
+  toolHref?: string;
   body: Block[];
   /** Short, self-contained answers to the questions people actually search. */
   faqs?: GuideFaq[];
@@ -875,15 +879,15 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'sublimation-image-size-and-dpi',
-    title: 'Sublimation Image Size & DPI: Mugs, Tumblers & Shirts',
+    title: 'Sublimation Size Chart: 11 oz & 15 oz Mugs, Tumblers, Shirts',
     description:
-      'The right sublimation design size and DPI for 11 oz and 15 oz mugs, 20 oz skinny tumblers, T-shirts and more — in inches and pixels — plus why designs must be mirrored.',
+      'Mug sublimation size: 8.5 × 3.5 in (2550 × 1050 px) for 11 oz and 8.5 × 4 in for 15 oz mugs, at 300 DPI. Plus tumbler and T-shirt sizes and mirroring tips.',
     h1: 'Sublimation image size and DPI: a size chart for mugs, tumblers and shirts',
     intro:
       'Sublimation designs should be 300 DPI at the exact size of the printed area. That means roughly 2550 × 1050 px for an 11 oz mug wrap (8.5 × 3.5 in), 2790 × 2460 px for a 20 oz skinny tumbler (about 9.3 × 8.2 in) and around 3300 px wide for an adult T-shirt front (11 in). Save the design as a PNG with a transparent background, mirror it before printing, and remember that sublimation cannot print white.',
     category: 'Printing & crafts',
     published: '2026-12-12',
-    updated: '2026-12-12',
+    updated: '2026-12-18',
     sources: [
       { title: 'Dye-sublimation printing — Wikipedia', url: 'https://en.wikipedia.org/wiki/Dye-sublimation_printing' },
     ],
@@ -931,6 +935,12 @@ export const GUIDES: Guide[] = [
         type: 'p',
         text: 'Use PNG. It is lossless, so edges stay crisp, and it supports transparency, which matters for shirts and any design that does not cover the whole blank. A JPG always has a solid background, and its compression adds faint blotches around text and sharp lines that show up after pressing.',
       },
+      {
+        type: 'cta',
+        text: 'Design on a white or colored background? Remove it and download a transparent PNG, free and right in your browser.',
+        href: '/tool/background-remover',
+        label: 'Make a transparent PNG',
+      },
       { type: 'h2', text: 'Why can’t sublimation print white?' },
       {
         type: 'p',
@@ -968,6 +978,10 @@ export const GUIDES: Guide[] = [
       {
         q: 'What size should a sublimation design be for an 11 oz mug?',
         a: 'About 8.5 × 3.5 inches for a full wrap, which is 2550 × 1050 pixels at 300 DPI. Check your blank’s template, as sizes vary slightly between brands.',
+      },
+      {
+        q: 'What is the right size for a 15 oz mug sublimation design?',
+        a: 'About 8.5 × 4 inches for a full wrap, which is 2550 × 1200 pixels at 300 DPI. The 15 oz mug is taller than the 11 oz, while the wrap width is about the same.',
       },
       {
         q: 'What size is a 20 oz skinny tumbler sublimation template?',
@@ -1093,21 +1107,43 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'us-passport-photo-requirements',
-    title: 'US Passport Photo Requirements & Size (2x2 in)',
+    title: 'US Passport Photo Size & Requirements: 2x2 in (600x600 px)',
     description:
-      'The official US passport photo size (2x2 in), head size, background and glasses rules, how to take a compliant photo at home, and how to print it for under a dollar.',
-    h1: 'US passport photo requirements: size, rules and how to take one at home',
+      'A US passport photo is 2x2 inches (51x51 mm), or 600x600 px at 300 DPI, with a 1 to 1 3/8 inch head on a white background. Every rule, plus a free 2x2 photo maker.',
+    h1: 'US passport photo size and requirements (2x2 inches)',
     intro:
-      'A US passport photo must be 2 × 2 inches (51 × 51 mm), in color, taken in the last 6 months, against a plain white or off-white background. Your head — from the bottom of the chin to the top of the head — must measure 1 to 1 3/8 inches (25–35 mm). Glasses are not allowed, the photo must not be edited or filtered, and selfies are not accepted. At 300 DPI, a 2 × 2 inch photo is 600 × 600 pixels.',
+      'A US passport photo must be 2 × 2 inches (51 × 51 mm), in color, taken in the last 6 months, on a plain white or off-white background with no shadows. Your head, from the bottom of the chin to the top of the head, must measure 1 to 1 3/8 inches (25–35 mm). Take off your glasses, keep your eyes open and your mouth closed (a smile is fine), and do not edit or filter the photo. In pixels, a 2 × 2 inch photo printed at 300 DPI is 600 × 600 px, with the head 300 to 413 px tall.',
     category: 'ID photos',
     published: '2026-12-12',
-    updated: '2026-12-12',
+    updated: '2026-12-18',
     sources: [
       { title: 'Passport photos — U.S. Department of State, travel.state.gov', url: 'https://travel.state.gov/content/travel/en/passports/how-apply/photos.html' },
+      { title: 'Upload a digital photo (online renewal) — U.S. Department of State', url: 'https://travel.state.gov/en/passports/renew-replace/online/upload-digital-photo.html' },
     ],
     tool: 'crop-resize',
-    toolLabel: 'Crop a photo to 2 × 2 inches',
+    toolHref: '/passport-photo-2x2',
+    toolLabel: 'Make your 2x2 passport photo',
     body: [
+      {
+        type: 'cta',
+        text: 'Already have a photo against a white wall? Crop it to a 2 × 2 inch square at 600 × 600 px in your browser. It is free, and the photo is never uploaded.',
+        href: '/passport-photo-2x2',
+        label: 'Make your 2x2 passport photo',
+      },
+      { type: 'h2', text: 'US passport photo size in inches, mm and pixels' },
+      {
+        type: 'table',
+        caption: 'US passport photo dimensions (pixels at 300 DPI, the usual photo print quality)',
+        head: ['Measurement', 'Inches', 'Millimeters', 'Pixels'],
+        rows: [
+          ['Photo size', '2 × 2 in', '51 × 51 mm', '600 × 600 px'],
+          ['Head height (chin to top of head)', '1 to 1 3/8 in', '25 to 35 mm', '300 to 413 px'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'The 2 × 2 inch size is the same for adults, children and babies, and for first passports and renewals. A US visa photo uses the same 2 × 2 inch square. If you renew online, you upload a digital photo instead of mailing a print: the State Department accepts a JPG, PNG, HEIC or HEIF file between 54 KB and 10 MB, and its photo tool checks the basic requirements and lets you crop the photo.',
+      },
       { type: 'h2', text: 'What are the US passport photo requirements?' },
       {
         type: 'table',
@@ -1116,14 +1152,16 @@ export const GUIDES: Guide[] = [
         rows: [
           ['Size', '2 × 2 inches (51 × 51 mm) — 600 × 600 px at 300 DPI'],
           ['Head size', '1 to 1 3/8 inches (25–35 mm), chin to top of head'],
-          ['Background', 'Plain white or off-white, no patterns or shadows'],
+          ['Background', 'Plain white or off-white, with no shadows, texture, objects or lines'],
           ['Age of photo', 'Taken within the last 6 months'],
           ['Color', 'Color only — no black-and-white'],
-          ['Expression', 'Neutral or a natural smile, both eyes open, facing the camera'],
-          ['Glasses', 'Not allowed (except with a signed medical statement)'],
+          ['Expression', 'Neutral or a natural smile, eyes open, mouth closed, facing the camera'],
+          ['Glasses', 'Not allowed — take off eyeglasses, sunglasses and tinted glasses (medical exception needs a signed doctor’s statement)'],
           ['Head coverings', 'Not allowed unless for religious or medical reasons, with a signed statement; the full face must be visible'],
-          ['Editing', 'No filters, retouching or digital alteration'],
-          ['Who takes it', 'Someone else, or a camera on a timer — selfies are not accepted'],
+          ['Clothing', 'No uniforms, camouflage, headphones or wireless earbuds'],
+          ['Editing', 'No filters, apps or software changes; no red-eye'],
+          ['Lighting', 'Even light on the face; not overexposed or too dark'],
+          ['Printing', 'Matte or glossy photo-quality paper; no photocopies or scans'],
         ],
       },
       {
@@ -1141,16 +1179,16 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'Can I take my own passport photo at home?' },
       {
         type: 'p',
-        text: 'Yes. The State Department accepts photos taken anywhere, as long as they meet every requirement. What it does not accept are selfies, because holding the camera at arm’s length distorts your face and tilts your head. Ask someone to take the photo, or put your phone on a tripod or a stack of books and use the timer.',
+        text: 'Yes. The State Department lists a friend or family member as one way to get your photo taken, as long as the photo meets every requirement. Avoid selfies: holding the phone at arm’s length distorts your face, tilts your head and usually makes your head too big in the frame. Ask someone to take the photo, or put your phone on a tripod or a stack of books and use the timer.',
       },
       {
         type: 'ol',
         items: [
-          'Stand about 2 feet in front of a plain white or off-white wall. Stepping away from the wall reduces shadows behind you.',
+          'Stand several feet in front of a plain white or off-white wall. Stepping away from the wall reduces shadows behind you.',
           'Face a window so daylight falls evenly on your face. Avoid overhead lights that cast shadows under your eyes and nose.',
           'Remove glasses, hats and headphones. Push hair away from your face so your eyebrows and face outline are visible.',
           'Have the camera at eye level, about 4 feet away, and fill the frame with your head and the top of your shoulders.',
-          'Take several photos with a neutral expression or a natural smile, eyes open, looking straight into the lens.',
+          'Take several photos with a neutral expression or a natural smile with your mouth closed, eyes open, looking straight into the lens.',
           'Pick the sharpest one and crop it to a square with your head 1 to 1 3/8 inches tall at the 2-inch print size.',
         ],
       },
@@ -1158,15 +1196,32 @@ export const GUIDES: Guide[] = [
         type: 'tip',
         text: 'Get the background right in the photo itself. The State Department does not allow altered photos, so shooting against a genuinely white wall is safer than replacing the background in an app.',
       },
+      { type: 'h2', text: 'How to make a 2x2 passport photo online for free' },
+      {
+        type: 'ol',
+        items: [
+          'Take the photo as described above, against a white or off-white wall.',
+          'Open the free 2x2 passport photo tool. The crop box is already locked to a square.',
+          'Drag and resize the box so your head fills one half to about two thirds of the height, with a little space above the hair.',
+          'Download the 600 × 600 pixel JPG. Cropping is fine; do not change the background or retouch your face.',
+          'Print it on a 4 × 6 sheet (see below) or upload it if you are renewing online.',
+        ],
+      },
+      {
+        type: 'cta',
+        text: 'Crop your photo to an exact 2 × 2 inch square (600 × 600 px). Free, no sign-up, and nothing is uploaded.',
+        href: '/passport-photo-2x2',
+        label: 'Open the 2x2 photo tool',
+      },
       { type: 'h2', text: 'What size is a US passport photo in pixels?' },
       {
         type: 'p',
-        text: 'For printing, 600 × 600 pixels gives a 2 × 2 inch photo at 300 DPI, which is the quality photo labs print at. Your head should then be 300 to 413 pixels tall from chin to crown. If you renew your passport online, the application shows its own requirements for the digital photo upload and checks the photo for you — follow what it asks for.',
+        text: 'For printing, 600 × 600 pixels gives a 2 × 2 inch photo at 300 DPI, which is the quality photo labs print at. Your head should then be 300 to 413 pixels tall from chin to crown. If you renew your passport online, the application checks your digital photo and lets you reposition or crop it; the file must be a JPG, PNG, HEIC or HEIF between 54 KB and 10 MB. If your photo is too large, the image compressor can bring it under 10 MB without changing what it shows.',
       },
       { type: 'h2', text: 'How to print passport photos cheaply' },
       {
         type: 'p',
-        text: 'Instead of paying for passport photo service, you can print the photo yourself as a standard 4 × 6 inch print, which pharmacies and photo labs such as Walgreens and CVS print for well under a dollar.',
+        text: 'Instead of paying for passport photo service, you can print the photo yourself as a standard 4 × 6 inch print, which pharmacies and photo labs such as Walgreens and CVS print for well under a dollar. The State Department asks for matte or glossy photo-quality paper, and does not accept photocopies or scanned photos.',
       },
       {
         type: 'ol',
@@ -1183,9 +1238,10 @@ export const GUIDES: Guide[] = [
         items: [
           'Shadows on the face or on the background behind the head.',
           'Head too small or too large — usually from standing too far from or too close to the camera.',
-          'Glasses worn in the photo, or glare from glasses.',
-          'A blurry, grainy or pixelated print, often from a low-quality phone screenshot.',
+          'Glasses worn in the photo.',
+          'A blurry, grainy or pixelated print, often from a low-quality phone screenshot, or visible printer dots.',
           'Filters, beauty modes or edits applied by the phone’s camera app — turn these off before you shoot.',
+          'An exaggerated expression or an open mouth.',
           'An old photo: it must have been taken within the last 6 months and look like you now.',
         ],
       },
@@ -1198,23 +1254,35 @@ export const GUIDES: Guide[] = [
     faqs: [
       {
         q: 'What size is a US passport photo?',
-        a: '2 × 2 inches (51 × 51 mm), with the head measuring 1 to 1 3/8 inches from chin to top of head. In pixels, that is 600 × 600 at 300 DPI.',
+        a: '2 × 2 inches (51 × 51 mm), with the head measuring 1 to 1 3/8 inches (25–35 mm) from chin to top of head. In pixels, that is 600 × 600 at 300 DPI.',
+      },
+      {
+        q: 'What are the passport picture dimensions in pixels?',
+        a: '600 × 600 pixels gives a 2 × 2 inch print at 300 DPI, with the head 300 to 413 pixels tall. For online renewal, upload a JPG, PNG, HEIC or HEIF file between 54 KB and 10 MB; the application lets you crop it.',
+      },
+      {
+        q: 'Is a US passport photo 2x2?',
+        a: 'Yes. US passport photos are 2 × 2 inch squares for every age and for both new passports and renewals. US visa photos use the same 2 × 2 inch size.',
       },
       {
         q: 'Can I wear glasses in a US passport photo?',
-        a: 'No. Glasses have not been allowed since 2016, unless you cannot remove them for medical reasons and include a signed statement from your doctor.',
+        a: 'No. Take off eyeglasses, sunglasses and tinted glasses, and do not rest them on your head. If you cannot remove them for medical reasons, include a signed statement from your doctor.',
       },
       {
         q: 'Can I smile in my passport photo?',
-        a: 'Yes, a natural smile is allowed. Your eyes must be open and you should face the camera directly. A neutral expression is also fine.',
+        a: 'Yes. A natural smile is allowed as long as your eyes are open and your mouth is closed. Avoid exaggerated expressions. A neutral expression is also fine.',
       },
       {
         q: 'Can I take a US passport photo with my phone?',
-        a: 'Yes, as long as someone else takes it or you use a tripod and timer. Selfies are not accepted, and the photo must not be filtered or edited.',
+        a: 'Yes. Have someone else take it, or use a tripod and the timer, with the camera several feet away. A selfie at arm’s length usually distorts your face and makes your head the wrong size. Turn off filters and beauty modes.',
       },
       {
         q: 'What background is required for a US passport photo?',
-        a: 'A plain white or off-white background with no patterns, objects or shadows.',
+        a: 'A plain white or off-white background, free of shadows, texture, objects and lines.',
+      },
+      {
+        q: 'Can I print my passport photo at home?',
+        a: 'Yes, if you print it on matte or glossy photo-quality paper and it is sharp, with no visible printer dots. Photocopies and scanned photos are not accepted. A 4 × 6 print from a pharmacy photo lab is the cheapest reliable option.',
       },
     ],
   },
