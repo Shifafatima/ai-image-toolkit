@@ -88,6 +88,72 @@
         #root:has(> [data-seo-snapshot])::before { display: none; }
       </style>
     </noscript>
+    <!--
+      Boot guard. If the main bundle (or its CSS) fails to download, which
+      happens when a flaky connection drops mid-download, the spinner above
+      would spin forever. Reload the page automatically (at most twice), and
+      if that doesn't help, or nothing has started after 20 s, show a message
+      with a Reload button. src/main.tsx sets window.__lumacutBooted on start.
+    -->
+    <style>
+      html.boot-failed #root::before { display: none !important; }
+      #boot-fallback {
+        position: fixed; inset: 0; z-index: 2147483647;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 16px; padding: 24px; text-align: center;
+        font: 500 15px/1.5 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color: #334155; background: #f8fafc;
+      }
+      html.dark #boot-fallback { color: #cbd5e1; background: #0a0b14; }
+      #boot-fallback p { margin: 0; max-width: 360px; }
+      #boot-fallback button {
+        cursor: pointer; border: 0; border-radius: 12px; padding: 10px 20px;
+        font: 600 15px/1 Inter, system-ui, sans-serif; color: #fff; background: #6366f1;
+      }
+      #boot-fallback button:hover { background: #4f46e5; }
+    </style>
+    <script>
+      (function () {
+        var KEY = 'lumacut-boot-retry';
+        var settled = false;
+        function booted() { return !!window.__lumacutBooted; }
+        function showFallback() {
+          if (settled || booted()) return;
+          settled = true;
+          document.documentElement.classList.add('boot-failed');
+          var box = document.createElement('div');
+          box.id = 'boot-fallback';
+          box.setAttribute('role', 'alert');
+          box.innerHTML =
+            '<p>The page didn\u2019t finish loading. This is usually a brief connection hiccup.</p>' +
+            '<button type="button">Reload page</button>';
+          box.querySelector('button').onclick = function () { location.reload(); };
+          (document.body || document.documentElement).appendChild(box);
+        }
+        function retry() {
+          if (settled || booted()) return;
+          var n = 0;
+          try {
+            n = Number(sessionStorage.getItem(KEY)) || 0;
+            if (n >= 2) return showFallback();
+            sessionStorage.setItem(KEY, String(n + 1));
+          } catch (e) {
+            return showFallback(); // no storage: never risk a reload loop
+          }
+          settled = true;
+          setTimeout(function () { location.reload(); }, 700 * (n + 1));
+        }
+        // Load errors don't bubble, so listen in the capture phase.
+        window.addEventListener('error', function (e) {
+          var t = e.target;
+          if (!t || !t.tagName) return;
+          var url = t.src || t.href || '';
+          if ((t.tagName === 'SCRIPT' || t.tagName === 'LINK') &&
+              url.indexOf(location.origin + '/assets/') === 0) retry();
+        }, true);
+        setTimeout(showFallback, 20000);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

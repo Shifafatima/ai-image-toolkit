@@ -16,3 +16,8 @@ interface ImportMetaEnv {
 declare module 'ort-webgpu-extern' {
   export * from 'onnxruntime-web/webgpu';
 }
+
+interface Window {
+  /** Set by src/main.tsx once the app starts; read by the boot guard in index.html. */
+  __lumacutBooted?: boolean;
+}
