@@ -25,6 +25,7 @@ import {
   jsonLd,
   type PageSeo,
 } from './src/seo/content';
+import { guideLinkFor, popularExcept } from './src/seo/popular';
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -61,6 +62,8 @@ function blockHtml(b: Block): string {
       return `<h2>${esc(b.text)}</h2>`;
     case 'p':
       return `<p>${esc(b.text)}</p>`;
+    case 'cta':
+      return `<p>${esc(b.text)} <a href="${esc(b.href)}"><strong>${esc(b.label)}</strong></a></p>`;
     case 'tip':
       return `<p><strong>Tip:</strong> ${esc(b.text)}</p>`;
     case 'ul':
@@ -92,12 +95,14 @@ function snapshot(p: PageSeo): string {
       <main>
         ${
           p.guide
-            ? `<article><h1>${esc(p.h1)}</h1><p><small>By ${esc(GUIDE_AUTHOR)} · Published <time datetime="${p.guide.published}">${p.guide.published}</time> · Updated <time datetime="${p.guide.updated}">${p.guide.updated}</time></small></p>${p.guide.cover ? `<figure><img src="${esc(p.guide.cover.src)}" alt="${esc(p.guide.cover.alt)}" width="${p.guide.cover.width}" height="${p.guide.cover.height}" />${p.guide.cover.credit ? `<figcaption>Photo: ${esc(p.guide.cover.credit)}</figcaption>` : ''}</figure>` : ''}<p>${esc(p.intro)}</p>${p.guide.body.map(blockHtml).join('')}${p.guide.sources?.length ? `<h2>Sources</h2><ol>${p.guide.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ol>` : ''}<p><a href="/tool/${p.guide.tool}">${esc(p.guide.toolLabel)}</a></p></article>`
+            ? `<article><h1>${esc(p.h1)}</h1><p><small>By ${esc(GUIDE_AUTHOR)} · Published <time datetime="${p.guide.published}">${p.guide.published}</time> · Updated <time datetime="${p.guide.updated}">${p.guide.updated}</time></small></p>${p.guide.cover ? `<figure><img src="${esc(p.guide.cover.src)}" alt="${esc(p.guide.cover.alt)}" width="${p.guide.cover.width}" height="${p.guide.cover.height}" />${p.guide.cover.credit ? `<figcaption>Photo: ${esc(p.guide.cover.credit)}</figcaption>` : ''}</figure>` : ''}<p>${esc(p.intro)}</p>${p.guide.body.map(blockHtml).join('')}${p.guide.sources?.length ? `<h2>Sources</h2><ol>${p.guide.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ol>` : ''}<p><a href="${esc(p.guide.toolHref ?? `/tool/${p.guide.tool}`)}">${esc(p.guide.toolLabel)}</a></p></article>`
             : `<h1>${esc(p.h1)}</h1><p>${esc(p.intro)}</p>`
         }
         ${p.path === '/guides' ? `<ul>${GUIDES.map((g) => `<li><a href="/guides/${g.slug}">${esc(g.h1)}</a> — ${esc(g.description)}</li>`).join('')}</ul>` : ''}
         ${steps}
         ${faqs}
+        ${(() => { const g = guideLinkFor(p.path); return g ? `<p>Read the guide: <a href="${esc(g.href)}">${esc(g.label)}</a></p>` : ''; })()}
+        <nav aria-label="Popular guides and tools"><h2>Popular guides and tools</h2><ul>${popularExcept(p.path).map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join('')}</ul></nav>
         <nav aria-label="Image tools"><h2>Free image tools</h2><ul>${toolLinks}</ul></nav>
       </main>
       <footer><a href="/guides">Guides</a> · <a href="/about">About</a> · <a href="/faq">FAQ</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/contact">Contact</a></footer>

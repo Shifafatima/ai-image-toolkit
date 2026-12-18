@@ -12,6 +12,7 @@ import { FeedbackSection } from '@/components/home/FeedbackSection';
 import { ShowcaseCard } from '@/components/home/ShowcaseCard';
 import { cn } from '@/lib/cn';
 import { AdSlot } from '@/ads/AdSlot';
+import { POPULAR_PAGES } from '@/seo/popular';
 
 const HERO_POINTS = [
   'Transparent PNG in a few seconds',
@@ -332,6 +333,30 @@ export function Dashboard() {
             </div>
           </Reveal>
         </div>
+      </section>
+
+      {/* ── Popular guides and tasks (internal links to pages people search for) ── */}
+      <section className="mb-16">
+        <SectionHeading
+          eyebrow="Popular right now"
+          title="Guides and quick tools"
+          subtitle="The pages people look for most: passport photo size, sublimation sizes, compressing to a set file size and transparent signatures and logos."
+        />
+        <Reveal>
+          <ul className="mx-auto flex max-w-3xl flex-wrap justify-center gap-2">
+            {POPULAR_PAGES.map((l) => (
+              <li key={l.href}>
+                <Link
+                  to={l.href}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white/70 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-brand-500 hover:text-brand-600 dark:border-white/10 dark:bg-white/5 dark:text-slate-200 dark:hover:text-brand-300"
+                >
+                  {l.label}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </section>
 
       {/* ── FAQ ────────────────────────────────────────────────────────── */}

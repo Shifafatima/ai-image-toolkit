@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, ExternalLink } from 'lucide-react';
 import { GUIDES, GUIDE_AUTHOR, guideBySlug, readMinutes, type Block, type Guide } from '@/seo/guides';
 import { AdSlot } from '@/ads/AdSlot';
+import { popularExcept } from '@/seo/popular';
 import { NotFound } from './NotFound';
 
 /*
@@ -123,6 +124,18 @@ function BlockView({ b }: { b: Block }) {
       );
     case 'p':
       return <p>{b.text}</p>;
+    case 'cta':
+      return (
+        <aside className="not-italic rounded-2xl border border-neutral-200 bg-neutral-50 p-5 font-sans dark:border-white/10 dark:bg-white/5 sm:p-6">
+          <p className={`text-[16px] leading-relaxed sm:text-[17px] ${INK}`}>{b.text}</p>
+          <Link
+            to={b.href}
+            className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-600 px-5 py-2.5 text-[15px] font-semibold text-white transition hover:bg-brand-700"
+          >
+            {b.label} <ArrowRight className="h-4 w-4" />
+          </Link>
+        </aside>
+      );
     case 'tip':
       return (
         <blockquote className="border-l-[3px] border-[#242424] pl-5 italic dark:border-neutral-300">
@@ -310,7 +323,7 @@ export function GuidePage() {
 
       <div className="mt-12">
         <Link
-          to={`/tool/${g.tool}`}
+          to={g.toolHref ?? `/tool/${g.tool}`}
           className="inline-flex items-center gap-2 rounded-full bg-[#242424] px-5 py-2.5 font-sans text-[15px] font-medium text-white transition hover:bg-black dark:bg-neutral-100 dark:text-[#121212] dark:hover:bg-white"
         >
           {g.toolLabel} <ArrowRight className="h-4 w-4" />
@@ -358,6 +371,22 @@ export function GuidePage() {
           </p>
         </div>
       </section>
+
+      <nav aria-label="Popular guides and tools" className={`mt-12 border-t pt-8 ${RULE}`}>
+        <h2 className={`font-sans text-base font-bold ${INK}`}>Popular guides and tools</h2>
+        <ul className="mt-4 flex flex-wrap gap-2 font-sans text-[14px]">
+          {popularExcept(`/guides/${g.slug}`).map((l) => (
+            <li key={l.href}>
+              <Link
+                to={l.href}
+                className={`inline-block rounded-full border px-3 py-1 hover:border-neutral-500 ${RULE} ${MUTED} hover:text-[#242424] dark:hover:text-white`}
+              >
+                {l.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
       <section className={`mt-12 border-t pt-8 ${RULE}`}>
         <h2 className={`font-sans text-base font-bold ${INK}`}>More from Lumacut</h2>

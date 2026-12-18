@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { LANDINGS, TOOL_SEO, type PageSeo } from './content';
+import { guideLinkFor, popularExcept } from './popular';
 import { MODULES } from '@/lib/modules';
 import { AdSlot } from '@/ads/AdSlot';
 import { ShareBar } from '@/components/marketing/ShareBar';
@@ -24,6 +25,8 @@ export function SeoContent({ page, toolSlug }: { page: Pick<PageSeo, 'h1' | 'int
     .slice(0, 8);
   const isLanding = page.path !== `/tool/${toolSlug}`;
   const mainTool = MODULES.find((m) => m.slug === toolSlug);
+  const guide = guideLinkFor(page.path);
+  const popular = popularExcept(page.path);
 
   return (
     <section className="mx-auto mt-14 w-full max-w-4xl space-y-10 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
@@ -37,6 +40,15 @@ export function SeoContent({ page, toolSlug }: { page: Pick<PageSeo, 'h1' | 'int
             Need more control? Open the full{' '}
             <Link className="font-semibold text-brand-600 dark:text-brand-300" to={`/tool/${toolSlug}`}>
               {mainTool.title}
+            </Link>
+            .
+          </p>
+        )}
+        {guide && (
+          <p className="mt-3">
+            Want the full details? Read our guide:{' '}
+            <Link className="font-semibold text-brand-600 dark:text-brand-300" to={guide.href}>
+              {guide.label}
             </Link>
             .
           </p>
@@ -77,6 +89,19 @@ export function SeoContent({ page, toolSlug }: { page: Pick<PageSeo, 'h1' | 'int
             <li key={l.path}>
               <Link to={l.path} className={chip}>
                 {l.h1}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <nav aria-label="Popular guides and tools">
+        <h2 className={h2}>Popular guides and tools</h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {popular.map((l) => (
+            <li key={l.href}>
+              <Link to={l.href} className={chip}>
+                {l.label}
               </Link>
             </li>
           ))}
