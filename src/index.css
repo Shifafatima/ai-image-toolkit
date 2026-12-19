@@ -17,14 +17,14 @@ body {
   margin: 0;
 }
 
-/* App background — animated aurora gradient */
+/* App background: plain, no aurora or grid. */
 .app-bg {
   @apply bg-slate-50 dark:bg-[#0a0b14];
   position: relative;
   isolation: isolate;
 }
 .app-bg::before {
-  content: '';
+  content: none;
   position: fixed;
   inset: 0;
   z-index: -2;
@@ -35,7 +35,7 @@ body {
   pointer-events: none;
 }
 .app-bg::after {
-  content: '';
+  content: none;
   position: fixed;
   inset: 0;
   z-index: -1;
@@ -54,21 +54,20 @@ body {
   display: none;
 }
 
-/* Glassmorphism */
+/* Cards and buttons */
 @layer components {
   .glass {
-    @apply rounded-2xl border border-white/40 bg-white/60 shadow-xl backdrop-blur-xl
+    @apply rounded-2xl border border-slate-200 bg-white shadow-sm
       dark:border-white/10 dark:bg-white/[0.04];
   }
   .glass-soft {
-    @apply rounded-2xl border border-white/30 bg-white/40 backdrop-blur-md
-      dark:border-white/5 dark:bg-white/[0.02];
+    @apply rounded-2xl border border-slate-200 bg-slate-50
+      dark:border-white/10 dark:bg-white/[0.02];
   }
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r
-      from-brand-600 to-accent-500 px-4 py-2.5 text-sm font-semibold text-white
-      shadow-glow transition active:scale-[0.98] disabled:cursor-not-allowed
-      disabled:opacity-50 hover:brightness-110;
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600
+      px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition
+      hover:bg-brand-700 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
   }
   .btn-ghost {
     @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200
@@ -90,7 +89,7 @@ body {
 /* Range slider */
 input[type='range'] {
   @apply h-1.5 w-full cursor-pointer appearance-none rounded-full bg-slate-200 dark:bg-white/10;
-  accent-color: #6366f1;
+  accent-color: #1d735c;
 }
 
 /* Checkerboard for transparency preview */

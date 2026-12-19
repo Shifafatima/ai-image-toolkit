@@ -23,7 +23,7 @@ const QA = [
   },
   {
     q: 'Can I process many images at once?',
-    a: 'Yes — the Batch tool applies an operation across a whole set and gives you one ZIP back.',
+    a: 'Yes. The Batch tool applies an operation across a whole set and gives you one ZIP back.',
   },
   {
     q: 'Does it work offline?',

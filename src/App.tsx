@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Navigate, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { DashboardLayout } from './components/layout/DashboardLayout';
 import { Dashboard } from './modules/Dashboard';
@@ -10,10 +10,11 @@ import { Faq } from './pages/Faq';
 import { HowItWorks } from './pages/HowItWorks';
 import { Privacy } from './pages/Privacy';
 import { Terms } from './pages/Terms';
+import { WhatsNew } from './pages/WhatsNew';
 import { NotFound } from './pages/NotFound';
 import { useTheme } from './hooks/useTheme';
 import { Seo } from './seo/Seo';
-import { LANDINGS } from './seo/content';
+import { LANDINGS, REDIRECTS } from './seo/content';
 import { LandingPage } from './pages/LandingPage';
 import { GuidePage, Guides } from './pages/Guides';
 
@@ -34,8 +35,12 @@ export default function App() {
           <Route path="/how-it-works" element={<HowItWorks />} />
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
+          <Route path="/whats-new" element={<WhatsNew />} />
           {LANDINGS.map((p) => (
             <Route key={p.path} path={p.path} element={<LandingPage page={p} />} />
+          ))}
+          {Object.entries(REDIRECTS).map(([from, to]) => (
+            <Route key={from} path={from} element={<Navigate to={to} replace />} />
           ))}
           <Route path="*" element={<NotFound />} />
         </Route>

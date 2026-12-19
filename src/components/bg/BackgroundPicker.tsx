@@ -106,7 +106,7 @@ export function BackgroundPicker({ value, onChange, disabled }: Props) {
         <input
           ref={colorInput}
           type="color"
-          value={activeColor ?? '#6366f1'}
+          value={activeColor ?? '#1d735c'}
           onChange={(e) => onChange({ kind: 'color', color: e.target.value })}
           className="sr-only"
           tabIndex={-1}

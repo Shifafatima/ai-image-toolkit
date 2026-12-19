@@ -67,7 +67,7 @@ export function ShowcaseCard({
           className="absolute inset-0 h-full w-full"
           preserveAspectRatio="xMidYMid slice"
           role="img"
-          aria-label={`${title} — subject cut out from its background`}
+          aria-label={`${title}: subject cut out from its background`}
         >
           {art.subject}
         </svg>

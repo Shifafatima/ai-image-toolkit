@@ -12,7 +12,7 @@ const CHANNELS = [
     value: CONTACT_EMAIL,
     href: `mailto:${CONTACT_EMAIL}`,
   },
-  { icon: Github, label: 'GitHub issues', value: 'Report a bug', href: 'https://github.com' },
+  { icon: Github, label: 'GitHub issues', value: 'Report a bug', href: 'https://github.com/Shifafatima/ai-image-toolkit/issues' },
   { icon: MessageSquare, label: 'Feedback', value: 'Feature requests welcome', href: null },
 ];
 
@@ -28,7 +28,7 @@ export function Contact() {
     setSending(true);
     try {
       await submitToWeb3Forms({
-        subject: `Lumacut contact — ${data.name || 'no name'}`,
+        subject: `Lumacut contact: ${data.name || 'no name'}`,
         from_name: 'Lumacut contact form',
         name: String(data.name ?? ''),
         email: String(data.email ?? ''),
@@ -37,7 +37,7 @@ export function Contact() {
       });
       setSent(true);
       form.reset();
-      toast.success('Message sent — we will get back to you.');
+      toast.success("Message sent. We'll get back to you.");
     } catch (err) {
       toast.error(err instanceof Error ? err.message : 'That did not go through.');
     } finally {
@@ -48,7 +48,7 @@ export function Contact() {
   return (
     <PageShell
       title="Contact us"
-      subtitle="Questions, bug reports or feature ideas — we read every message."
+      subtitle="Questions, bug reports or feature ideas? We read every message."
     >
       <div className="grid gap-3 sm:grid-cols-3">
         {CHANNELS.map((c) => {
@@ -136,7 +136,7 @@ export function Contact() {
           {sending ? 'Sending…' : sent ? 'Message sent' : 'Send message'}
         </button>
         <p className="text-xs text-slate-400">
-          This form does not upload your images or any file — it only sends the text above.
+          This form does not upload your images or any file. It only sends the text above.
         </p>
       </form>
     </PageShell>

@@ -278,8 +278,8 @@ function IllustratedSubject({
       >
         <defs>
           <linearGradient id="demo-shirt" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#6366f1" />
-            <stop offset="100%" stopColor="#06b6d4" />
+            <stop offset="0%" stopColor="#1d735c" />
+            <stop offset="100%" stopColor="#4aac8d" />
           </linearGradient>
         </defs>
         <path

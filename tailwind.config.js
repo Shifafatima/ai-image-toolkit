@@ -11,26 +11,27 @@ export default {
       },
       colors: {
         brand: {
-          50: '#eef2ff',
-          100: '#e0e7ff',
-          200: '#c7d2fe',
-          300: '#a5b4fc',
-          400: '#818cf8',
-          500: '#6366f1',
-          600: '#4f46e5',
-          700: '#4338ca',
-          800: '#3730a3',
-          900: '#312e81',
+          50: '#effaf5',
+          100: '#d8f1e6',
+          200: '#b2e2cf',
+          300: '#7fcbb0',
+          400: '#4aac8d',
+          500: '#2a8f72',
+          600: '#1d735c',
+          700: '#195c4b',
+          800: '#174a3e',
+          900: '#143d34',
         },
         accent: {
-          400: '#22d3ee',
-          500: '#06b6d4',
-          600: '#0891b2',
+          400: '#f2b54a',
+          500: '#e0962a',
+          600: '#bd7618',
         },
       },
       boxShadow: {
-        glow: '0 0 40px -10px rgba(99, 102, 241, 0.45)',
-        'glow-cyan': '0 0 40px -10px rgba(34, 211, 238, 0.45)',
+        // Kept under the old names so existing classes still work: plain, soft shadows now.
+        glow: '0 1px 2px rgba(15, 23, 42, 0.06), 0 6px 16px -8px rgba(15, 23, 42, 0.18)',
+        'glow-cyan': '0 0 0 1px rgba(255, 255, 255, 0.6)',
       },
       backgroundImage: {
         'grid-light':
@@ -48,7 +49,7 @@ export default {
         },
       },
       animation: {
-        float: 'float 6s ease-in-out infinite',
+        float: 'none',
         shimmer: 'shimmer 1.6s infinite',
       },
     },

@@ -1,7 +1,7 @@
 import { useCallback, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Check, Sparkles, Wand2 } from 'lucide-react';
+import { ArrowRight, Check, Wand2 } from 'lucide-react';
 import { MODULES, moduleBySlug } from '@/lib/modules';
 import { FAQS, FEATURES, STATS, STEPS, USE_CASES } from '@/lib/homeContent';
 import { GlassCard } from '@/components/ui/GlassCard';
@@ -16,7 +16,7 @@ import { POPULAR_PAGES } from '@/seo/popular';
 
 const HERO_POINTS = [
   'Transparent PNG in a few seconds',
-  'Nothing is uploaded — it runs in this tab',
+  'Nothing is uploaded: it runs in this tab',
   'Free, unlimited, no account, no watermark',
 ];
 
@@ -98,18 +98,18 @@ export function Dashboard() {
         className="mx-auto mb-10 max-w-3xl text-center"
       >
         <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-semibold text-brand-700 dark:text-brand-200">
-          <Sparkles className="h-3.5 w-3.5" /> Powered by in-browser AI
+          <Check className="h-3.5 w-3.5" /> Free, no sign-up, nothing uploaded
         </span>
         <h1 className="mt-5 font-display text-4xl font-extrabold leading-[1.08] tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl">
           Remove image backgrounds{' '}
-          <span className="bg-gradient-to-r from-brand-600 to-accent-500 bg-clip-text text-transparent">
+          <span className="text-brand-700 dark:text-brand-300">
             100% automatically
           </span>
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-sm leading-relaxed text-slate-600 dark:text-slate-300 sm:text-base">
-          Drop in a photo and get a clean, transparent cutout in seconds. The AI
-          runs on your own device, so the image never leaves this browser tab —
-          no upload, no sign-up, no watermark.
+          Drop in a photo and get a clean, transparent cutout. The AI
+          runs on your own device, so the image never leaves this browser tab.
+          No upload, no sign-up, no watermark.
         </p>
         <ul className="mt-7 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
           {HERO_POINTS.map((p) => (
@@ -153,13 +153,13 @@ export function Dashboard() {
         <SectionHeading
           eyebrow="How it works"
           title="Three steps, start to finish"
-          subtitle="No settings to learn before your first cutout — the defaults are picked for your hardware."
+          subtitle="No settings to learn before your first cutout. The defaults are picked for your hardware."
         />
         <div className="relative grid grid-cols-1 gap-4 md:grid-cols-3">
           {STEPS.map((s, i) => (
             <Reveal key={s.title} delay={i * 0.08}>
               <div className="glass relative h-full overflow-hidden p-6">
-                <span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-glow">
+                <span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 text-white shadow-glow">
                   <s.icon className="h-5 w-5" />
                 </span>
                 <h3 className="relative mt-4 font-display text-base font-bold text-slate-900 dark:text-white">
@@ -207,7 +207,7 @@ export function Dashboard() {
               to="/tool/background-remover"
               className="glass group flex h-full flex-col items-center justify-center gap-3 p-6 text-center transition hover:-translate-y-1 hover:shadow-glow"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-accent-500 text-white shadow-glow transition group-hover:scale-110">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white shadow-glow transition group-hover:scale-110">
                 <Wand2 className="h-6 w-6" />
               </span>
               <p className="font-display text-base font-bold text-slate-900 dark:text-white">
@@ -233,7 +233,7 @@ export function Dashboard() {
           {FEATURES.map((f, i) => (
             <Reveal key={f.title} delay={i * 0.05}>
               <div className="flex gap-4 p-5 sm:p-6">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500/15 to-accent-500/15 text-brand-600 dark:text-brand-300">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-300">
                   <f.icon className="h-5 w-5" />
                 </span>
                 <div>
@@ -254,7 +254,7 @@ export function Dashboard() {
       <section className="mb-16 grid grid-cols-2 gap-4 lg:grid-cols-4">
         {STATS.map((s, i) => (
           <GlassCard key={s.label} delay={i * 0.05} className="flex items-center gap-3 p-4">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500/15 to-accent-500/15 text-brand-600 dark:text-brand-300">
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-300">
               <s.icon className="h-5 w-5" />
             </div>
             <div>
@@ -272,18 +272,17 @@ export function Dashboard() {
         <SectionHeading
           eyebrow="The full toolkit"
           title={`${MODULES.length} tools, one tab`}
-          subtitle="Once the background is gone, keep going — the cutout flows straight into the next tool."
+          subtitle="Once the background is gone, keep going. The cutout goes straight into the next tool."
         />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.25fr]">
           <Reveal>
             <Link
               to={`/tool/${featured.slug}`}
               className={cn(
-                'group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl bg-gradient-to-br p-7 text-white shadow-glow transition hover:-translate-y-1',
+                'group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl p-7 text-white shadow-glow transition hover:-translate-y-1',
                 featured.gradient,
               )}
             >
-              <div className="absolute -right-8 -top-8 h-40 w-40 rounded-full bg-white/15 blur-2xl" />
               <div className="relative">
                 <span className="inline-flex items-center gap-2 rounded-full bg-white/20 px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider backdrop-blur">
                   Most used
@@ -313,7 +312,7 @@ export function Dashboard() {
                 >
                   <span
                     className={cn(
-                      'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-sm transition group-hover:scale-110',
+                      'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white shadow-sm transition group-hover:scale-110',
                       m.gradient,
                     )}
                   >
@@ -387,7 +386,7 @@ export function Dashboard() {
         <SectionHeading
           eyebrow="Your turn"
           title="Tell us how it went"
-          subtitle="This is built and maintained by one person. Feedback shapes what gets fixed next — and tips are welcome, never expected."
+          subtitle="This is built and maintained by one person. Feedback shapes what gets fixed next. Tips are welcome, never expected."
         />
         <Reveal>
           <FeedbackSection />
@@ -396,9 +395,7 @@ export function Dashboard() {
 
       {/* ── Closing CTA ────────────────────────────────────────────────── */}
       <Reveal>
-        <section className="relative overflow-hidden rounded-3xl border border-white/30 bg-gradient-to-br from-brand-600/90 via-brand-500/80 to-accent-500/80 p-8 text-center text-white shadow-glow sm:p-12">
-          <div className="absolute -right-10 -top-10 h-48 w-48 animate-float rounded-full bg-white/10 blur-2xl" />
-          <div className="absolute -bottom-16 left-1/3 h-56 w-56 rounded-full bg-accent-400/20 blur-3xl" />
+        <section className="relative overflow-hidden rounded-3xl bg-brand-700 p-8 text-center text-white shadow-glow sm:p-12">
           <div className="relative">
             <h2 className="font-display text-2xl font-extrabold sm:text-3xl">
               Ready to cut out your first image?

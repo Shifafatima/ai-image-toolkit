@@ -16,7 +16,7 @@ export function Privacy() {
       <Section heading="Your images are never uploaded">
         <p>
           Every tool on Lumacut runs inside your browser using WebAssembly and WebGPU. Images
-          you open are read straight from your disk into browser memory — they are never
+          you open are read straight from your disk into browser memory. They are never
           transmitted to our servers or anyone else's, and we cannot see them.
         </p>
       </Section>
@@ -74,7 +74,7 @@ export function Privacy() {
             className={`${a} font-semibold`}
             onClick={() => {
               if (!openConsentSettings())
-                alert('Consent settings are not available right now — ad blockers or region may hide them. You can also clear this site\'s cookies in your browser.');
+                alert('Consent settings are not available right now. An ad blocker or your region may be hiding them. You can also clear this site\'s cookies in your browser.');
             }}
           >
             open privacy &amp; cookie choices
@@ -103,7 +103,7 @@ export function Privacy() {
       <Section heading="AI model downloads">
         <p>
           AI features (background removal, upscaling) fetch a model file from a public CDN the
-          first time you use them. That request carries nothing about your images — it is a plain
+          first time you use them. That request carries nothing about your images: it is a plain
           static file download.
         </p>
       </Section>
@@ -121,7 +121,7 @@ export function Privacy() {
           CPRA), you may have the right to access, correct or delete personal data, to object to
           or restrict processing, and to opt out of the "sale" or "sharing" of personal
           information for targeted advertising. Because we hold no accounts and never receive your
-          images, the main data involved is advertising and analytics cookies — which you can
+          images, the main data involved is advertising and analytics cookies, which you can
           control with the cookie choices link above and your browser settings. For anything else,
           contact us.
         </p>

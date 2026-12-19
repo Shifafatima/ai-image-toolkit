@@ -7,7 +7,7 @@ const STEPS = [
   },
   {
     title: 'It decodes in memory',
-    body: 'The image is decoded into a canvas buffer — the same mechanism a webpage uses to draw an <img>.',
+    body: 'The image is decoded into a canvas buffer, the same mechanism a webpage uses to draw an <img>.',
   },
   {
     title: 'The tool transforms it',
@@ -28,7 +28,7 @@ export function HowItWorks() {
       <ol className="space-y-4">
         {STEPS.map((s, i) => (
           <li key={s.title} className="flex gap-4">
-            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-brand-500 to-accent-500 text-sm font-bold text-white">
+            <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">
               {i + 1}
             </span>
             <div>

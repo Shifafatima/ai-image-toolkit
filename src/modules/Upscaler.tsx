@@ -98,7 +98,7 @@ export function Upscaler() {
 
           <GlassCard>
             {busy ? (
-              <Spinner label="Enhancing — applying interpolation & sharpening…" />
+              <Spinner label="Enhancing: interpolating and sharpening…" />
             ) : result ? (
               <div className="flex flex-col gap-4">
                 <BeforeAfterSlider before={source.url} after={result.url} />

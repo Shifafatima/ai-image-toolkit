@@ -9,6 +9,8 @@
  * Node-safe: no React / browser imports (imported by vite.config.ts via content.ts).
  */
 
+import type { AuthorId } from './authors';
+
 export type Block =
   | { type: 'h2'; text: string }
   | { type: 'p'; text: string }
@@ -61,6 +63,8 @@ export interface Guide {
     | 'Selling online'
     | 'Printing & crafts'
     | 'ID photos';
+  /** Who wrote it (key in authors.ts). One person per guide. */
+  author: AuthorId;
   published: string;
   updated: string;
   /** Tool the guide puts into practice (slug under /tool/). */
@@ -81,23 +85,22 @@ export interface GuideSource {
   url: string;
 }
 
-export const GUIDE_AUTHOR = 'The Lumacut team';
-
 export const GUIDES: Guide[] = [
   {
     slug: 'compress-image-to-specific-file-size',
+    author: 'ehtisham',
     title: 'How to Compress an Image to a Specific File Size (KB)',
     description:
       'Why upload forms cap photos at 20, 50 or 100 KB, what actually makes a file small, and a step-by-step method to hit a size limit while keeping the photo sharp.',
     h1: 'How to compress an image to a specific file size without ruining it',
     intro:
-      'To get a photo under a limit such as 50 KB, crop away what you do not need, resize it to the pixel dimensions the form actually displays, save it as JPG or WEBP, and only then lower the quality — in that order. Doing it the other way round (dropping quality first) is what produces blocky, smeared images.',
+      'To get a photo under a limit such as 50 KB, crop away what you do not need, resize it to the pixel dimensions the form actually displays, save it as JPG or WEBP, and only then lower the quality, in that order. Doing it the other way round (dropping quality first) is what produces blocky, smeared images.',
     category: 'Compression',
     published: '2026-12-11',
     updated: '2026-12-11',
     sources: [
-      { title: 'Learn Images — web.dev (Google)', url: 'https://web.dev/learn/images' },
-      { title: 'JPEG — Wikipedia', url: 'https://en.wikipedia.org/wiki/JPEG' },
+      { title: 'Learn Images - web.dev (Google)', url: 'https://web.dev/learn/images' },
+      { title: 'JPEG - Wikipedia', url: 'https://en.wikipedia.org/wiki/JPEG' },
     ],
     tool: 'compressor',
     toolLabel: 'Open the Image Compressor',
@@ -115,7 +118,7 @@ export const GUIDES: Guide[] = [
       {
         type: 'ul',
         items: [
-          'Pixel dimensions. A 4000 × 3000 photo has 12 million pixels; a 600 × 800 passport-style photo has under half a million. Halving the width and height cuts the pixel count — and roughly the file size — to a quarter.',
+          'Pixel dimensions. A 4000 × 3000 photo has 12 million pixels; a 600 × 800 passport-style photo has under half a million. Halving the width and height cuts the pixel count, and roughly the file size, to a quarter.',
           'Format. JPG and WEBP use lossy compression designed for photos. PNG is lossless and is usually five to ten times larger for the same photo.',
           'Quality setting. For JPG and WEBP, quality trades fine detail for size. The drop from 100 to 85 saves a lot and is hard to see; below about 60 artefacts start to show.',
         ],
@@ -145,7 +148,7 @@ export const GUIDES: Guide[] = [
       },
       {
         type: 'tip',
-        text: 'Aim slightly under the limit — for example 48 KB for a 50 KB cap. Some sites measure 1 KB as 1000 bytes and others as 1024, and a file that is exactly on the line can be rejected.',
+        text: 'Aim slightly under the limit, for example 48 KB for a 50 KB cap. Some sites measure 1 KB as 1000 bytes and others as 1024, and a file that is exactly on the line can be rejected.',
       },
       { type: 'h2', text: 'Signatures and scanned documents' },
       {
@@ -156,7 +159,7 @@ export const GUIDES: Guide[] = [
       {
         type: 'ul',
         items: [
-          'Compressing a screenshot of the photo instead of the original file — you lose quality twice.',
+          'Compressing a screenshot of the photo instead of the original file: you lose quality twice.',
           'Repeatedly re-saving a JPG. Each save loses a little more detail; always start again from the original.',
           'Converting a photo to PNG to "keep quality". It will be far larger, not better.',
           'Stretching a small image up to the required dimensions. That adds blur, not detail.',
@@ -165,15 +168,16 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'Doing it with Lumacut' },
       {
         type: 'p',
-        text: 'The Lumacut compressor lets you type a target size in KB. It tries quality levels automatically, keeps the best one that fits, and only reduces dimensions if quality alone cannot get there. The work happens in your browser, so ID photos and signed documents are never uploaded anywhere.',
+        text: 'The Lumacut compressor lets you pick a target size from 20 KB to 1 MB. It tries quality levels automatically, keeps the best one that fits, and only reduces dimensions if quality alone cannot get there. The work happens in your browser, so ID photos and signed documents are never uploaded anywhere.',
       },
     ],
   },
   {
     slug: 'jpg-vs-png-vs-webp',
+    author: 'ehtisham',
     title: 'JPG vs PNG vs WEBP: Which Image Format Should You Use?',
     description:
-      'A practical comparison of JPG, PNG and WEBP — compression, transparency, compatibility and file size — with clear rules for photos, logos, screenshots and websites.',
+      'A practical comparison of JPG, PNG and WEBP: compression, transparency, compatibility and file size, with clear rules for photos, logos, screenshots and websites.',
     h1: 'JPG vs PNG vs WEBP: which image format should you use?',
     intro:
       'Use JPG for photos you need to share anywhere, PNG for logos, screenshots and anything with transparency or sharp text, and WEBP for images on your own website, where it is usually 25–35% smaller than JPG at the same visual quality.',
@@ -181,9 +185,9 @@ export const GUIDES: Guide[] = [
     published: '2026-12-11',
     updated: '2026-12-11',
     sources: [
-      { title: 'Image file type and format guide — MDN Web Docs', url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types' },
-      { title: 'WebP: An image format for the Web — Google for Developers', url: 'https://developers.google.com/speed/webp' },
-      { title: 'PNG Specification (Third Edition) — W3C', url: 'https://www.w3.org/TR/png-3/' },
+      { title: 'Image file type and format guide - MDN Web Docs', url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types' },
+      { title: 'WebP: An image format for the Web - Google for Developers', url: 'https://developers.google.com/speed/webp' },
+      { title: 'PNG Specification (Third Edition) - W3C', url: 'https://www.w3.org/TR/png-3/' },
     ],
     tool: 'converter',
     toolLabel: 'Open the Image Converter',
@@ -200,7 +204,7 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'JPG (JPEG)' },
       {
         type: 'p',
-        text: 'JPG has been the default photo format since the early 1990s. Its compression throws away detail the eye is bad at noticing — subtle colour changes and very fine texture — which makes photographs dramatically smaller. That same trick is why JPG struggles with sharp edges: text and line art get faint "ringing" halos around them. JPG has no transparency, and quality drops a little every time you edit and re-save a file.',
+        text: 'JPG has been the default photo format since the early 1990s. Its compression throws away detail the eye is bad at noticing (subtle colour changes and very fine texture), which makes photographs dramatically smaller. That same trick is why JPG struggles with sharp edges: text and line art get faint "ringing" halos around them. JPG has no transparency, and quality drops a little every time you edit and re-save a file.',
       },
       {
         type: 'p',
@@ -209,7 +213,7 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'PNG' },
       {
         type: 'p',
-        text: 'PNG is lossless: what you save is exactly what you get back, no matter how many times you re-save. It supports full transparency, which is why it is the standard output of background removers and the right choice for logos placed on coloured backgrounds. It excels at flat colours and crisp edges — screenshots of interfaces, charts and diagrams are often smaller as PNG than as JPG.',
+        text: 'PNG is lossless: what you save is exactly what you get back, no matter how many times you re-save. It supports full transparency, which is why it is the standard output of background removers and the right choice for logos placed on coloured backgrounds. It excels at flat colours and crisp edges, screenshots of interfaces, charts and diagrams are often smaller as PNG than as JPG.',
       },
       {
         type: 'p',
@@ -228,11 +232,11 @@ export const GUIDES: Guide[] = [
       {
         type: 'ul',
         items: [
-          'Compression — JPG: lossy. PNG: lossless. WEBP: lossy or lossless.',
-          'Transparency — JPG: no. PNG: yes. WEBP: yes.',
-          'Best for — JPG: photos to share. PNG: graphics, text, cut-outs. WEBP: web images.',
-          'Compatibility — JPG: everywhere. PNG: everywhere. WEBP: all modern browsers, most but not all apps.',
-          'Re-saving — JPG and lossy WEBP lose a little detail each time; PNG and lossless WEBP do not.',
+          'Compression: JPG: lossy. PNG: lossless. WEBP: lossy or lossless.',
+          'Transparency: JPG: no. PNG: yes. WEBP: yes.',
+          'Best for: JPG: photos to share. PNG: graphics, text, cut-outs. WEBP: web images.',
+          'Compatibility: JPG: everywhere. PNG: everywhere. WEBP: all modern browsers, most but not all apps.',
+          'Re-saving: JPG and lossy WEBP lose a little detail each time; PNG and lossless WEBP do not.',
         ],
       },
       {
@@ -248,7 +252,7 @@ export const GUIDES: Guide[] = [
         type: 'ul',
         items: [
           'PNG → JPG: much smaller file. Transparent areas must be filled with a colour (usually white).',
-          'JPG → PNG: the file gets bigger but quality does not improve — lost detail cannot be restored. Worth doing only if you will edit the image repeatedly or need to add transparency.',
+          'JPG → PNG: the file gets bigger but quality does not improve. Lost detail cannot be restored. Worth doing only if you will edit the image repeatedly or need to add transparency.',
           'WEBP → JPG/PNG: fixes "file type not supported" errors in older apps and forms.',
           'JPG/PNG → WEBP: the quickest win for website speed.',
         ],
@@ -261,6 +265,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'white-background-product-photos',
+    author: 'shifa',
     title: 'How to Make White-Background Product Photos for Online Stores',
     description:
       'How to shoot and edit clean white-background product photos for marketplaces and online shops: lighting, background removal, framing, shadows and export settings.',
@@ -271,8 +276,8 @@ export const GUIDES: Guide[] = [
     published: '2026-12-11',
     updated: '2026-12-11',
     sources: [
-      { title: 'Requirements and Best Practices for Images in Your Etsy Shop — Etsy Help', url: 'https://help.etsy.com/hc/en-us/articles/115015663347-Requirements-and-Best-Practices-for-Images-in-Your-Etsy-Shop' },
-      { title: 'Image SEO best practices — Google Search Central', url: 'https://developers.google.com/search/docs/appearance/google-images' },
+      { title: 'Requirements and Best Practices for Images in Your Etsy Shop - Etsy Help', url: 'https://help.etsy.com/hc/en-us/articles/115015663347-Requirements-and-Best-Practices-for-Images-in-Your-Etsy-Shop' },
+      { title: 'Image SEO best practices - Google Search Central', url: 'https://developers.google.com/search/docs/appearance/google-images' },
     ],
     tool: 'background-remover',
     toolLabel: 'Open the AI Background Remover',
@@ -287,7 +292,7 @@ export const GUIDES: Guide[] = [
         type: 'ol',
         items: [
           'Use soft, even light. A large window on an overcast day works well; avoid direct sun, which creates hard shadows.',
-          'Use a plain, contrasting background — a sheet of white card or a sweep of paper. The cleaner the edge between product and background, the cleaner the cut-out.',
+          'Use a plain, contrasting background: a sheet of white card or a sweep of paper. The cleaner the edge between product and background, the cleaner the cut-out.',
           'Fill the frame. Shoot close enough that the product takes up most of the picture so you keep detail after cropping.',
           'Keep the camera level with the product and use the main lens rather than the ultra-wide, which distorts shapes.',
           'Take a few angles: front, side, detail of texture or labels, and the product in use for secondary images.',
@@ -297,7 +302,7 @@ export const GUIDES: Guide[] = [
       {
         type: 'ol',
         items: [
-          'Remove the background. An AI background remover handles most products in seconds. Zoom in on edges, especially hair, fur, transparent plastic and fine handles, and refine where needed.',
+          'Remove the background. An AI background remover handles most products well. Zoom in on edges, especially hair, fur, transparent plastic and fine handles, and refine where needed.',
           'Place the cut-out on pure white. "Nearly white" grey from a photographed backdrop is the most common reason images look dull next to competitors.',
           'Centre and size the product. A common guideline is for the product to fill about 85% of the frame with even margins.',
           'Optionally add a soft shadow beneath the product so it does not look like it is floating.',
@@ -314,7 +319,7 @@ export const GUIDES: Guide[] = [
       },
       {
         type: 'tip',
-        text: 'Batch-process a whole catalogue with identical settings — same canvas size, margin and background — so every product sits at the same scale in your store grid.',
+        text: 'Batch-process a whole catalogue with identical settings (same canvas size, margin and background), so every product sits at the same scale in your store grid.',
       },
       { type: 'h2', text: 'Tricky products' },
       {
@@ -333,7 +338,7 @@ export const GUIDES: Guide[] = [
           'Background is pure white, with no grey cast or leftover edges.',
           'Product is centred, straight and fills most of the frame.',
           'No text, watermarks, borders or props on the main image unless the platform allows them.',
-          'Colours match the real product — customers return items that look different.',
+          'Colours match the real product. Customers return items that look different.',
           'File meets the platform’s size and format rules.',
         ],
       },
@@ -345,6 +350,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'resize-images-without-distortion',
+    author: 'shifa',
     title: 'How to Resize Images Without Stretching or Blurring Them',
     description:
       'Aspect ratios explained: how to resize and crop images to exact dimensions without distortion, when to crop versus pad, and why enlarging a small image makes it blurry.',
@@ -355,8 +361,8 @@ export const GUIDES: Guide[] = [
     published: '2026-12-11',
     updated: '2026-12-11',
     sources: [
-      { title: 'Image scaling — Wikipedia', url: 'https://en.wikipedia.org/wiki/Image_scaling' },
-      { title: 'The <img> element — MDN Web Docs', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img' },
+      { title: 'Image scaling - Wikipedia', url: 'https://en.wikipedia.org/wiki/Image_scaling' },
+      { title: 'The <img> element - MDN Web Docs', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/img' },
     ],
     tool: 'crop-resize',
     toolLabel: 'Open Crop & Resize',
@@ -364,16 +370,16 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'Aspect ratio in one minute' },
       {
         type: 'p',
-        text: 'Aspect ratio is the relationship between width and height. A 4000 × 3000 photo is 4:3; a 1920 × 1080 video frame is 16:9; a square is 1:1. Resizing 4000 × 3000 to 2000 × 1500 keeps the ratio, so nothing distorts. Forcing it to 2000 × 2000 does not — something has to give, and if the software simply stretches the pixels, people and objects end up squashed.',
+        text: 'Aspect ratio is the relationship between width and height. A 4000 × 3000 photo is 4:3; a 1920 × 1080 video frame is 16:9; a square is 1:1. Resizing 4000 × 3000 to 2000 × 1500 keeps the ratio, so nothing distorts. Forcing it to 2000 × 2000 does not, something has to give, and if the software simply stretches the pixels, people and objects end up squashed.',
       },
       {
         type: 'ul',
         items: [
-          '1:1 — profile pictures, marketplace product photos, many feed posts.',
-          '4:5 — portrait feed posts on several social networks.',
-          '16:9 — video thumbnails, presentation slides, desktop banners.',
-          '9:16 — full-screen stories and short-form video covers.',
-          '3:2 and 4:3 — the native shape of most cameras and phones.',
+          '1:1 for profile pictures, marketplace product photos, many feed posts.',
+          '4:5 for portrait feed posts on several social networks.',
+          '16:9 for video thumbnails, presentation slides, desktop banners.',
+          '9:16 for full-screen stories and short-form video covers.',
+          '3:2 and 4:3 are the native shape of most cameras and phones.',
         ],
       },
       { type: 'h2', text: 'Three ways to change the shape' },
@@ -396,7 +402,7 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'Scaling down versus scaling up' },
       {
         type: 'p',
-        text: 'Making an image smaller combines several pixels into one and generally looks good, often even sharper. Making it larger has to invent pixels that were never captured. Standard resizing does this by averaging neighbours, which produces a soft, blurry result. If you must enlarge, an AI upscaler predicts plausible detail and gives a much cleaner result — but it cannot recover information that was never there, such as unreadable text in a tiny photo.',
+        text: 'Making an image smaller combines several pixels into one and generally looks good, often even sharper. Making it larger has to invent pixels that were never captured. Standard resizing does this by averaging neighbours, which produces a soft, blurry result. If you must enlarge, an AI upscaler predicts plausible detail and gives a much cleaner result, but it cannot recover information that was never there, such as unreadable text in a tiny photo.',
       },
       {
         type: 'tip',
@@ -411,7 +417,7 @@ export const GUIDES: Guide[] = [
       {
         type: 'ul',
         items: [
-          'Unlocking the aspect-ratio chain and typing both width and height — the usual cause of stretched faces.',
+          'Unlocking the aspect-ratio chain and typing both width and height: the usual cause of stretched faces.',
           'Resizing the same file again and again. Each pass softens it; always resize from the original.',
           'Uploading a huge photo and letting the website shrink it. You waste bandwidth, and the site’s resizing may be poorer than yours.',
           'Cropping too tightly for profile pictures that are later displayed as circles. Leave space around the head.',
@@ -421,18 +427,19 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'ai-image-upscaling-explained',
+    author: 'shifa',
     title: 'AI Image Upscaling Explained: What It Can and Cannot Do',
     description:
       'How AI upscalers enlarge images, how they differ from ordinary resizing, which photos benefit most, and the honest limits of "enhancing" a low-resolution image.',
     h1: 'AI image upscaling explained: what it can and cannot do',
     intro:
-      'An AI upscaler enlarges an image by predicting the fine detail a higher-resolution version would probably contain, based on patterns learned from millions of images. It gives far sharper results than ordinary resizing, especially at 2× and 4×, but it invents plausible detail rather than recovering real information — so it cannot reliably restore unreadable text, faces in a crowd or licence plates.',
+      'An AI upscaler enlarges an image by predicting the fine detail a higher-resolution version would probably contain, based on patterns learned from millions of images. It gives far sharper results than ordinary resizing, especially at 2× and 4×, but it invents plausible detail rather than recovering real information, so it cannot reliably restore unreadable text, faces in a crowd or licence plates.',
     category: 'Upscaling',
     published: '2026-12-11',
     updated: '2026-12-11',
     sources: [
-      { title: 'Super-resolution imaging — Wikipedia', url: 'https://en.wikipedia.org/wiki/Super-resolution_imaging' },
-      { title: 'Image scaling — Wikipedia', url: 'https://en.wikipedia.org/wiki/Image_scaling' },
+      { title: 'Super-resolution imaging - Wikipedia', url: 'https://en.wikipedia.org/wiki/Super-resolution_imaging' },
+      { title: 'Image scaling - Wikipedia', url: 'https://en.wikipedia.org/wiki/Image_scaling' },
     ],
     tool: 'upscaler',
     toolLabel: 'Open the AI Upscaler',
@@ -445,7 +452,7 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'What an AI upscaler does differently' },
       {
         type: 'p',
-        text: 'A super-resolution model is a neural network trained on pairs of images — a sharp original and a shrunken copy. It learns what kinds of fine structure usually sit behind a given blurry patch: how an edge, a strand of hair, brick or fabric weave tends to look up close. When you upscale, it draws that likely detail into the new pixels. Edges stay crisp and textures look natural instead of smeared.',
+        text: 'A super-resolution model is a neural network trained on pairs of images: a sharp original and a shrunken copy. It learns what kinds of fine structure usually sit behind a given blurry patch: how an edge, a strand of hair, brick or fabric weave tends to look up close. When you upscale, it draws that likely detail into the new pixels. Edges stay crisp and textures look natural instead of smeared.',
       },
       { type: 'h2', text: 'Where it works well' },
       {
@@ -494,6 +501,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'how-to-watermark-photos',
+    author: 'shifa',
     title: 'How to Watermark Your Photos: Placement, Opacity and Best Practices',
     description:
       'Practical advice on watermarking photos: what a watermark can and cannot protect, where to place it, how opaque to make it, and how to watermark a batch consistently.',
@@ -504,7 +512,7 @@ export const GUIDES: Guide[] = [
     published: '2026-12-11',
     updated: '2026-12-11',
     sources: [
-      { title: 'Digital watermarking — Wikipedia', url: 'https://en.wikipedia.org/wiki/Digital_watermarking' },
+      { title: 'Digital watermarking - Wikipedia', url: 'https://en.wikipedia.org/wiki/Digital_watermarking' },
     ],
     tool: 'watermark',
     toolLabel: 'Open the Watermark tool',
@@ -518,15 +526,15 @@ export const GUIDES: Guide[] = [
       {
         type: 'ul',
         items: [
-          'Text — your name, studio or website. Simple, readable and quick to change. Use a clean font; script fonts become illegible when small.',
-          'Logo — stronger branding if you have a recognisable mark. Use a PNG with a transparent background so it does not appear as a white box.',
+          'Text: your name, studio or website. Simple, readable and quick to change. Use a clean font; script fonts become illegible when small.',
+          'Logo: stronger branding if you have a recognisable mark. Use a PNG with a transparent background so it does not appear as a white box.',
           'Including a short web address helps people find you when the image travels without context.',
         ],
       },
       { type: 'h2', text: 'Placement' },
       {
         type: 'p',
-        text: 'Corners are the most common spot and the easiest to crop out. If deterrence matters — for client proofs or stock previews — place the mark partly over the subject, or use a faint repeating (tiled) pattern across the whole image. For portfolio and social posts, a small mark in a corner with enough margin from the edge is usually the right balance.',
+        text: 'Corners are the most common spot and the easiest to crop out. If deterrence matters, for client proofs or stock previews, place the mark partly over the subject, or use a faint repeating (tiled) pattern across the whole image. For portfolio and social posts, a small mark in a corner with enough margin from the edge is usually the right balance.',
       },
       {
         type: 'figure',
@@ -552,7 +560,7 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'Watermarking many photos at once' },
       {
         type: 'p',
-        text: 'Consistency looks professional. Decide on one style — text or logo, position, size relative to width, opacity — and apply it to the whole set in one pass. Lumacut’s batch tool applies the same watermark to every image and returns a single ZIP, and because it runs in your browser, client photos are never uploaded.',
+        text: 'Consistency looks professional. Decide on one style (text or logo, position, size relative to width, opacity) and apply it to the whole set in one pass. Lumacut’s batch tool applies the same watermark to every image and returns a single ZIP, and because it runs in your browser, client photos are never uploaded.',
       },
       { type: 'h2', text: 'When not to watermark' },
       {
@@ -560,13 +568,14 @@ export const GUIDES: Guide[] = [
         items: [
           'Product listing images on marketplaces that forbid watermarks on the main image.',
           'Final images a client has paid for.',
-          'Photos for job, visa or exam applications — they will be rejected.',
+          'Photos for job, visa or exam applications: they will be rejected.',
         ],
       },
     ],
   },
   {
     slug: 'optimize-images-for-website-speed',
+    author: 'ehtisham',
     title: 'Optimize Images for a Faster Website: A Practical Checklist',
     description:
       'A practical checklist for faster pages: right-size images, choose WEBP, compress sensibly, set width and height, lazy-load below the fold and avoid layout shift.',
@@ -577,9 +586,9 @@ export const GUIDES: Guide[] = [
     published: '2026-12-11',
     updated: '2026-12-11',
     sources: [
-      { title: 'Optimize Largest Contentful Paint — web.dev (Google)', url: 'https://web.dev/articles/optimize-lcp' },
-      { title: 'Learn Images — web.dev (Google)', url: 'https://web.dev/learn/images' },
-      { title: 'Image SEO best practices — Google Search Central', url: 'https://developers.google.com/search/docs/appearance/google-images' },
+      { title: 'Optimize Largest Contentful Paint - web.dev (Google)', url: 'https://web.dev/articles/optimize-lcp' },
+      { title: 'Learn Images - web.dev (Google)', url: 'https://web.dev/learn/images' },
+      { title: 'Image SEO best practices - Google Search Central', url: 'https://developers.google.com/search/docs/appearance/google-images' },
     ],
     tool: 'compressor',
     toolLabel: 'Open the Image Compressor',
@@ -587,7 +596,7 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'Why it matters' },
       {
         type: 'p',
-        text: 'Visitors leave slow pages, and Google uses page experience signals — including Core Web Vitals such as Largest Contentful Paint (LCP) and Cumulative Layout Shift (CLS) — as part of how it evaluates pages. On most sites the largest element on screen is an image, so image optimisation is usually the fastest way to improve LCP.',
+        text: 'Visitors leave slow pages, and Google uses page experience signals, including Core Web Vitals such as Largest Contentful Paint (LCP) and Cumulative Layout Shift (CLS), as part of how it evaluates pages. On most sites the largest element on screen is an image, so image optimisation is usually the fastest way to improve LCP.',
       },
       { type: 'h2', text: 'The checklist' },
       {
@@ -596,7 +605,7 @@ export const GUIDES: Guide[] = [
           'Right-size every image. If a photo displays at 800 pixels wide, do not upload a 4000-pixel original. For sharp results on high-density phone screens, export at up to twice the displayed width.',
           'Use WEBP for photos and most graphics. Keep PNG only where you need lossless edges and WEBP is not an option; use SVG for logos and icons.',
           'Compress sensibly. A quality of roughly 75–85 is visually indistinguishable from the original for most photos and much smaller.',
-          'Always set width and height (or an aspect-ratio in CSS). The browser can then reserve space before the image loads, preventing content from jumping around — the main cause of poor CLS.',
+          'Always set width and height (or an aspect-ratio in CSS). The browser can then reserve space before the image loads, preventing content from jumping around, the main cause of poor CLS.',
           'Lazy-load images below the fold with loading="lazy". Do not lazy-load the hero image; it should load as early as possible.',
           'Serve responsive sizes with srcset and sizes, so phones download small files and large screens get bigger ones.',
           'Strip unneeded metadata. Camera EXIF data adds size and can reveal location.',
@@ -629,7 +638,7 @@ export const GUIDES: Guide[] = [
       {
         type: 'ul',
         items: [
-          'Using CSS to shrink a huge image — the browser still downloads the full file.',
+          'Using CSS to shrink a huge image: the browser still downloads the full file.',
           'Saving photos as PNG because it looks "higher quality".',
           'Lazy-loading everything, including the image visible on first load, which makes LCP worse.',
           'Leaving out alt text, which hurts accessibility and image search.',
@@ -643,9 +652,10 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'etsy-listing-photo-size',
+    author: 'ehtisham',
     title: 'Etsy Listing Photo Size (2026): Best Dimensions & Tips',
     description:
-      'The best Etsy listing photo size in pixels, the right aspect ratio, how many photos to use and which shots sell — plus how to resize a whole shop of photos at once.',
+      'The best Etsy listing photo size in pixels, the right aspect ratio, how many photos to use and which shots sell, plus how to resize a whole shop of photos at once.',
     h1: 'Etsy listing photo size: the best dimensions, ratio and settings for 2026',
     intro:
       'Etsy recommends listing photos that are at least 2000 pixels on the shortest side. A good working size is 3000 × 2250 px (a 4:3 ratio) saved as a high-quality JPG of about 1 MB or less, with the product centered and some empty space around it so Etsy’s thumbnail crops never cut it off. Use as many of your photo slots as you can: a clear hero shot, a scale shot, close-up details and an in-use photo.',
@@ -653,7 +663,7 @@ export const GUIDES: Guide[] = [
     published: '2026-12-12',
     updated: '2026-12-12',
     sources: [
-      { title: 'Requirements and Best Practices for Images in Your Etsy Shop — Etsy Help', url: 'https://help.etsy.com/hc/en-us/articles/115015663347-Requirements-and-Best-Practices-for-Images-in-Your-Etsy-Shop' },
+      { title: 'Requirements and Best Practices for Images in Your Etsy Shop - Etsy Help', url: 'https://help.etsy.com/hc/en-us/articles/115015663347-Requirements-and-Best-Practices-for-Images-in-Your-Etsy-Shop' },
     ],
     tool: 'crop-resize',
     toolLabel: 'Resize photos for Etsy',
@@ -661,7 +671,7 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'What size should Etsy listing photos be?' },
       {
         type: 'p',
-        text: 'Aim for at least 2000 px on the shortest side. Etsy shows photos large on desktop and lets shoppers zoom, and a photo that is too small looks soft the moment someone zooms in — which is exactly when they are deciding whether to buy. There is no benefit to going far beyond about 3000 px on the long side: the file just gets heavier and slower to load on phones, where most Etsy shopping happens.',
+        text: 'Aim for at least 2000 px on the shortest side. Etsy shows photos large on desktop and lets shoppers zoom, and a photo that is too small looks soft the moment someone zooms in, which is exactly when they are deciding whether to buy. There is no benefit to going far beyond about 3000 px on the long side: the file just gets heavier and slower to load on phones, where most Etsy shopping happens.',
       },
       {
         type: 'figure',
@@ -678,14 +688,14 @@ export const GUIDES: Guide[] = [
         rows: [
           ['Listing photo', '3000 × 2250 px (4:3)', 'At least 2000 px on the shortest side'],
           ['Square listing photo', '2500 × 2500 px', 'Works well if your thumbnails are cropped square'],
-          ['Shop icon', '500 × 500 px', 'Shown as a small circle or square — keep the logo simple'],
+          ['Shop icon', '500 × 500 px', 'Shown as a small circle or square, so keep the logo simple'],
           ['Shop banner (big)', '3360 × 840 px', 'Keep text in the center; edges are cropped on phones'],
         ],
       },
       { type: 'h2', text: 'Which aspect ratio works best?' },
       {
         type: 'p',
-        text: 'Etsy crops your first photo into a thumbnail, and the shape of that thumbnail is not the same everywhere — search results, your shop page and the mobile app can all frame it slightly differently. The safe approach is a 4:3 landscape or a square photo with the product in the middle and a margin of empty background on every side. After uploading, use Etsy’s thumbnail adjustment step to check exactly what shoppers will see in search.',
+        text: 'Etsy crops your first photo into a thumbnail, and the shape of that thumbnail is not the same everywhere: search results, your shop page and the mobile app can all frame it slightly differently. The safe approach is a 4:3 landscape or a square photo with the product in the middle and a margin of empty background on every side. After uploading, use Etsy’s thumbnail adjustment step to check exactly what shoppers will see in search.',
       },
       {
         type: 'tip',
@@ -699,14 +709,14 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'How many photos should an Etsy listing have?' },
       {
         type: 'p',
-        text: 'Use every slot you can fill with a genuinely useful photo — Etsy now allows up to 20 photos plus a short video per listing. Shoppers cannot touch the product, so each photo should answer a question they would otherwise message you about.',
+        text: 'Use every slot you can fill with a genuinely useful photo. Etsy now allows up to 20 photos plus a short video per listing. Shoppers cannot touch the product, so each photo should answer a question they would otherwise message you about.',
       },
       {
         type: 'ol',
         items: [
           'Hero shot: the product alone on a clean, bright background. This is your thumbnail, so it has to read clearly at a small size.',
           'Scale shot: the product held in a hand, worn, or next to an everyday object so its real size is obvious.',
-          'Detail shots: texture, stitching, materials, engraving, clasps — whatever shows quality.',
+          'Detail shots: texture, stitching, materials, engraving, clasps, whatever shows quality.',
           'In-use or lifestyle shot: the product in a real setting, styled for your buyer.',
           'Options: every color, size or variation you offer.',
           'Size chart or dimensions graphic, packaging, and gift-wrapping if you offer it.',
@@ -715,7 +725,7 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'Do Etsy photos need a white background?' },
       {
         type: 'p',
-        text: 'No — unlike Amazon, Etsy does not require a white background. A clean, light, uncluttered background usually makes the best thumbnail because the product stands out in a busy search grid, while lifestyle photos work better further down the listing. Whatever you choose, keep it consistent across your shop so your listings look like they belong together.',
+        text: 'No. Unlike Amazon, Etsy does not require a white background. A clean, light, uncluttered background usually makes the best thumbnail because the product stands out in a busy search grid, while lifestyle photos work better further down the listing. Whatever you choose, keep it consistent across your shop so your listings look like they belong together.',
       },
       { type: 'h2', text: 'File format and file size' },
       {
@@ -724,7 +734,7 @@ export const GUIDES: Guide[] = [
           'Upload JPG for photos. PNG is fine for graphics such as size charts, but photo files saved as PNG are much larger for no visible gain.',
           'Keep each photo around 1 MB or less. Large files slow your listing down on mobile data without making it look any better.',
           'Use the sRGB color profile. Photos in other profiles can look dull or oddly colored in browsers.',
-          'Name files descriptively before uploading (sterling-silver-leaf-ring.jpg rather than IMG_2041.jpg) — it keeps your own library organized.',
+          'Name files descriptively before uploading (sterling-silver-leaf-ring.jpg rather than IMG_2041.jpg). It keeps your own library organized.',
         ],
       },
       { type: 'h2', text: 'How to resize all your Etsy photos at once' },
@@ -732,7 +742,7 @@ export const GUIDES: Guide[] = [
         type: 'ol',
         items: [
           'Pick one target size for the whole shop, for example 3000 × 2250 px.',
-          'Open Lumacut’s batch tool and add your photos — they are processed in your browser and never uploaded anywhere.',
+          'Open Lumacut’s batch tool and add your photos. They are processed in your browser and never uploaded anywhere.',
           'Choose the target size, keep the aspect ratio locked and choose JPG output at high quality.',
           'Download the ZIP and upload the resized photos to your listings.',
         ],
@@ -744,7 +754,7 @@ export const GUIDES: Guide[] = [
           'Product touching the edges of the frame, so the thumbnail cuts it off.',
           'Dark, yellow-tinted indoor lighting. Shoot near a window in daylight instead.',
           'Only one photo, or several near-identical angles.',
-          'Heavy filters that change the real color of the product — the most common reason for “not as described” complaints.',
+          'Heavy filters that change the real color of the product: the most common reason for “not as described” complaints.',
           'Mixed sizes and backgrounds across the shop, which looks less professional in your shop grid.',
         ],
       },
@@ -770,6 +780,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'cricut-print-then-cut-max-size',
+    author: 'shifa',
     title: 'Cricut Print Then Cut Max Size & Best Image Settings',
     description:
       'The maximum Cricut Print Then Cut size, the pixel dimensions you need at 300 DPI, and how to prepare sharp, cleanly cut images in Design Space.',
@@ -791,7 +802,7 @@ export const GUIDES: Guide[] = [
         type: 'figure',
         src: '/guides/cricut-print-area.svg',
         alt: 'A Letter page with the 6.75 by 9.25 inch Print Then Cut area inside a black registration border',
-        caption: 'On Letter or A4 paper the printable, cuttable area is 6.75 × 9.25 in — the rest of the page holds the registration border.',
+        caption: 'On Letter or A4 paper the printable, cuttable area is 6.75 × 9.25 in; the rest of the page holds the registration border.',
         width: 1200,
         height: 675,
       },
@@ -818,7 +829,7 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'PNG or JPG for Print Then Cut?' },
       {
         type: 'p',
-        text: 'Use PNG with a transparent background whenever you can. Design Space then cuts around the actual shape of the design instead of a rectangle, and you skip its manual background cleanup, which struggles with hair, soft edges and fine detail. Removing the background before you upload — with a dedicated background remover — gives a much cleaner outline.',
+        text: 'Use PNG with a transparent background whenever you can. Design Space then cuts around the actual shape of the design instead of a rectangle, and you skip its manual background cleanup, which struggles with hair, soft edges and fine detail. Removing the background before you upload, with a dedicated background remover, gives a much cleaner outline.',
       },
       { type: 'h2', text: 'How to prepare an image for Print Then Cut' },
       {
@@ -838,7 +849,7 @@ export const GUIDES: Guide[] = [
         items: [
           'Glossy or holographic paper reflects light into the sensor. Matte white paper reads most reliably; for glossy sticker paper, try covering the shiny area around the border with matte tape or printing on a matte version.',
           'Strong overhead light or direct sun shining on the machine can confuse the sensor.',
-          'The printer scaled the page. In your printer settings, print at 100% (“Actual size”) — never “Fit to page”.',
+          'The printer scaled the page. In your printer settings, print at 100% (“Actual size”), never “Fit to page”.',
           'The paper is not lined up with the top-left corner of the mat.',
         ],
       },
@@ -854,7 +865,7 @@ export const GUIDES: Guide[] = [
           'An inkjet printer is the usual choice; laser prints can be shiny and harder for the sensor to read.',
           'Print at the highest quality setting with the correct paper type selected in the printer dialog.',
           'Let ink dry for a few minutes before cutting so it does not smudge on the mat.',
-          'Printable vinyl and sticker paper need a lighter cut setting than cardstock — do a small test cut first.',
+          'Printable vinyl and sticker paper need a lighter cut setting than cardstock, so do a small test cut first.',
         ],
       },
     ],
@@ -879,6 +890,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'sublimation-image-size-and-dpi',
+    author: 'shifa',
     title: 'Sublimation Size Chart: 11 oz & 15 oz Mugs, Tumblers, Shirts',
     description:
       'Mug sublimation size: 8.5 × 3.5 in (2550 × 1050 px) for 11 oz and 8.5 × 4 in for 15 oz mugs, at 300 DPI. Plus tumbler and T-shirt sizes and mirroring tips.',
@@ -889,7 +901,7 @@ export const GUIDES: Guide[] = [
     published: '2026-12-12',
     updated: '2026-12-18',
     sources: [
-      { title: 'Dye-sublimation printing — Wikipedia', url: 'https://en.wikipedia.org/wiki/Dye-sublimation_printing' },
+      { title: 'Dye-sublimation printing - Wikipedia', url: 'https://en.wikipedia.org/wiki/Dye-sublimation_printing' },
     ],
     tool: 'upscaler',
     toolLabel: 'Upscale a low-resolution design',
@@ -915,7 +927,7 @@ export const GUIDES: Guide[] = [
       },
       {
         type: 'tip',
-        text: 'Blanks from different suppliers vary by a few millimeters. Measure your actual mug or tumbler — the printable height and the circumference minus the handle gap — before you finalize a template.',
+        text: 'Blanks from different suppliers vary by a few millimeters. Measure your actual mug or tumbler (the printable height and the circumference minus the handle gap) before you finalize a template.',
       },
       { type: 'h2', text: 'Do you mirror sublimation prints?' },
       {
@@ -999,12 +1011,13 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'christmas-card-photo-size',
+    author: 'ehtisham',
     title: 'Christmas Card Photo Size: 5x7, 4x6 & Square in Pixels',
     description:
       'The right photo size for 5x7, 4x6 and square Christmas cards in pixels, how much bleed to leave, how to crop a phone photo without cutting heads off, and postage tips.',
     h1: 'Christmas card photo size: pixels for 5x7, 4x6 and square cards',
     intro:
-      'For a sharp printed Christmas card, use a photo of at least 1500 × 2100 pixels for a 5x7 card, 1200 × 1800 pixels for a 4x6 card, or 1500 × 1500 pixels for a 5x5 square card — that is 300 DPI. Leave about 1/8 inch of extra image on every side for bleed, and keep faces at least 1/4 inch away from the edges so nobody gets trimmed off.',
+      'For a sharp printed Christmas card, use a photo of at least 1500 × 2100 pixels for a 5x7 card, 1200 × 1800 pixels for a 4x6 card, or 1500 × 1500 pixels for a 5x5 square card, that is 300 DPI. Leave about 1/8 inch of extra image on every side for bleed, and keep faces at least 1/4 inch away from the edges so nobody gets trimmed off.',
     category: 'Printing & crafts',
     published: '2026-12-12',
     updated: '2026-12-12',
@@ -1014,7 +1027,7 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'What size photo do you need for a Christmas card?' },
       {
         type: 'p',
-        text: 'Printers aim for 300 pixels per inch, so multiply the card size in inches by 300. Most modern phone photos (about 4000 × 3000 pixels) are more than big enough for any standard card. Problems start when the photo was saved from a messaging app or social media, which shrink and compress images heavily — always use the original from your camera roll.',
+        text: 'Printers aim for 300 pixels per inch, so multiply the card size in inches by 300. Most modern phone photos (about 4000 × 3000 pixels) are more than big enough for any standard card. Problems start when the photo was saved from a messaging app or social media, which shrink and compress images heavily, always use the original from your camera roll.',
       },
       {
         type: 'table',
@@ -1030,7 +1043,7 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'What is bleed, and do I need it?' },
       {
         type: 'p',
-        text: 'Bleed is extra image beyond the edge of the card. Cards are printed on larger sheets and then trimmed, and the blade can move a fraction of an inch. Bleed makes sure that if it does, you get a slightly tighter crop instead of a thin white line. Most online card printers build the bleed into their templates for you — your job is to keep faces and text inside the “safe area” they show, usually about 1/4 inch in from the trim line.',
+        text: 'Bleed is extra image beyond the edge of the card. Cards are printed on larger sheets and then trimmed, and the blade can move a fraction of an inch. Bleed makes sure that if it does, you get a slightly tighter crop instead of a thin white line. Most online card printers build the bleed into their templates for you, your job is to keep faces and text inside the “safe area” they show, usually about 1/4 inch in from the trim line.',
       },
       {
         type: 'figure',
@@ -1049,7 +1062,7 @@ export const GUIDES: Guide[] = [
         type: 'ol',
         items: [
           'Open the original photo (not a screenshot or a copy from a chat app).',
-          'Choose the card’s ratio — 5:7 for a 5x7 card or 2:3 for a 4x6 card — in a crop tool.',
+          'Choose the card’s ratio (5:7 for a 5x7 card or 2:3 for a 4x6 card) in a crop tool.',
           'Position the crop so faces sit comfortably inside the frame, with space above heads.',
           'Export as a high-quality JPG and upload that file to your card printer.',
           'Check the printer’s preview carefully: zoom in on faces and edges before ordering.',
@@ -1057,7 +1070,7 @@ export const GUIDES: Guide[] = [
       },
       {
         type: 'tip',
-        text: 'Leave empty space at the top or bottom of the photo when you take it. Many card designs put the greeting over the photo, and you want it over sky or wall — not over someone’s face.',
+        text: 'Leave empty space at the top or bottom of the photo when you take it. Many card designs put the greeting over the photo, and you want it over sky or wall, not over someone’s face.',
       },
       { type: 'h2', text: 'Why does the printer say my photo is low resolution?' },
       {
@@ -1069,7 +1082,7 @@ export const GUIDES: Guide[] = [
         type: 'ul',
         items: [
           'Shoot in soft daylight near a window or outdoors in shade; avoid harsh midday sun and flash.',
-          'Take a burst of photos — with kids or pets, one frame where everyone looks good is enough.',
+          'Take a burst of photos. With kids or pets, one frame where everyone looks good is enough.',
           'Pick portrait or landscape to match the card design you plan to use before the shoot.',
           'Go easy on filters: strong filters often print darker and more orange than they look on a phone.',
           'Keep the original colors in sRGB; most consumer printers expect it.',
@@ -1107,6 +1120,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'us-passport-photo-requirements',
+    author: 'ehtisham',
     title: 'US Passport Photo Size & Requirements: 2x2 in (600x600 px)',
     description:
       'A US passport photo is 2x2 inches (51x51 mm), or 600x600 px at 300 DPI, with a 1 to 1 3/8 inch head on a white background. Every rule, plus a free 2x2 photo maker.',
@@ -1117,8 +1131,8 @@ export const GUIDES: Guide[] = [
     published: '2026-12-12',
     updated: '2026-12-18',
     sources: [
-      { title: 'Passport photos — U.S. Department of State, travel.state.gov', url: 'https://travel.state.gov/content/travel/en/passports/how-apply/photos.html' },
-      { title: 'Upload a digital photo (online renewal) — U.S. Department of State', url: 'https://travel.state.gov/en/passports/renew-replace/online/upload-digital-photo.html' },
+      { title: 'Passport photos - U.S. Department of State, travel.state.gov', url: 'https://travel.state.gov/content/travel/en/passports/how-apply/photos.html' },
+      { title: 'Upload a digital photo (online renewal) - U.S. Department of State', url: 'https://travel.state.gov/en/passports/renew-replace/online/upload-digital-photo.html' },
     ],
     tool: 'crop-resize',
     toolHref: '/passport-photo-2x2',
@@ -1150,13 +1164,13 @@ export const GUIDES: Guide[] = [
         caption: 'US passport photo requirements at a glance',
         head: ['Requirement', 'Rule'],
         rows: [
-          ['Size', '2 × 2 inches (51 × 51 mm) — 600 × 600 px at 300 DPI'],
+          ['Size', '2 × 2 inches (51 × 51 mm), 600 × 600 px at 300 DPI'],
           ['Head size', '1 to 1 3/8 inches (25–35 mm), chin to top of head'],
           ['Background', 'Plain white or off-white, with no shadows, texture, objects or lines'],
           ['Age of photo', 'Taken within the last 6 months'],
-          ['Color', 'Color only — no black-and-white'],
+          ['Color', 'Color only: no black-and-white'],
           ['Expression', 'Neutral or a natural smile, eyes open, mouth closed, facing the camera'],
-          ['Glasses', 'Not allowed — take off eyeglasses, sunglasses and tinted glasses (medical exception needs a signed doctor’s statement)'],
+          ['Glasses', 'Not allowed: take off eyeglasses, sunglasses and tinted glasses (medical exception needs a signed doctor’s statement)'],
           ['Head coverings', 'Not allowed unless for religious or medical reasons, with a signed statement; the full face must be visible'],
           ['Clothing', 'No uniforms, camouflage, headphones or wireless earbuds'],
           ['Editing', 'No filters, apps or software changes; no red-eye'],
@@ -1168,13 +1182,13 @@ export const GUIDES: Guide[] = [
         type: 'figure',
         src: '/guides/passport-head-size.svg',
         alt: 'A 2 by 2 inch passport photo with the head measuring 1 to 1 3/8 inches from chin to top of hair',
-        caption: 'The photo is 2 × 2 in, and the head from chin to top of hair must measure 1 to 1 3/8 in — about 300 to 413 pixels at 300 DPI.',
+        caption: 'The photo is 2 × 2 in, and the head from chin to top of hair must measure 1 to 1 3/8 in, about 300 to 413 pixels at 300 DPI.',
         width: 1200,
         height: 675,
       },
       {
         type: 'p',
-        text: 'These rules come from the US Department of State, which publishes the full requirements and example photos on travel.state.gov. Rules can change, so check there before you apply — a rejected photo can delay your passport by weeks.',
+        text: 'These rules come from the US Department of State, which publishes the full requirements and example photos on travel.state.gov. Rules can change, so check there before you apply: a rejected photo can delay your passport by weeks.',
       },
       { type: 'h2', text: 'Can I take my own passport photo at home?' },
       {
@@ -1226,7 +1240,7 @@ export const GUIDES: Guide[] = [
       {
         type: 'ol',
         items: [
-          'Make a 1200 × 1800 pixel canvas — a 4 × 6 inch print at 300 DPI.',
+          'Make a 1200 × 1800 pixel canvas, a 4 × 6 inch print at 300 DPI.',
           'Place two copies of your 600 × 600 pixel passport photo on it, with a little white space around each.',
           'Save as a high-quality JPG and order it as a regular 4 × 6 print on photo paper (matte or glossy).',
           'Cut out the photos carefully along the 2 × 2 inch edges with a ruler and a craft knife or guillotine.',
@@ -1237,10 +1251,10 @@ export const GUIDES: Guide[] = [
         type: 'ul',
         items: [
           'Shadows on the face or on the background behind the head.',
-          'Head too small or too large — usually from standing too far from or too close to the camera.',
+          'Head too small or too large, usually from standing too far from or too close to the camera.',
           'Glasses worn in the photo.',
           'A blurry, grainy or pixelated print, often from a low-quality phone screenshot, or visible printer dots.',
-          'Filters, beauty modes or edits applied by the phone’s camera app — turn these off before you shoot.',
+          'Filters, beauty modes or edits applied by the phone’s camera app: turn these off before you shoot.',
           'An exaggerated expression or an open mouth.',
           'An old photo: it must have been taken within the last 6 months and look like you now.',
         ],

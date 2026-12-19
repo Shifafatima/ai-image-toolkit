@@ -35,7 +35,7 @@ const EDGE_PRESETS: {
   {
     id: 'off',
     label: 'Off',
-    note: "The model's raw mask — soft, and edges keep a tint of the old background.",
+    note: "The model's raw mask is soft, and its edges keep a tint of the old background.",
     value: false,
   },
   {

@@ -1,7 +1,8 @@
 import { Fragment } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowRight, ExternalLink } from 'lucide-react';
-import { GUIDES, GUIDE_AUTHOR, guideBySlug, readMinutes, type Block, type Guide } from '@/seo/guides';
+import { GUIDES, guideBySlug, readMinutes, type Block, type Guide } from '@/seo/guides';
+import { authorOf, type Author } from '@/seo/authors';
 import { AdSlot } from '@/ads/AdSlot';
 import { popularExcept } from '@/seo/popular';
 import { NotFound } from './NotFound';
@@ -25,14 +26,14 @@ const INK = 'text-[#242424] dark:text-neutral-100';
 const MUTED = 'text-[#6b6b6b] dark:text-neutral-400';
 const RULE = 'border-neutral-200 dark:border-white/10';
 
-function Avatar({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
-  const dim = size === 'lg' ? 'h-14 w-14 text-xl' : 'h-10 w-10 text-base';
+function Avatar({ author, size = 'sm' }: { author: Author; size?: 'sm' | 'lg' }) {
+  const dim = size === 'lg' ? 'h-14 w-14 text-lg' : 'h-10 w-10 text-sm';
   return (
     <span
       aria-hidden
       className={`${dim} flex shrink-0 items-center justify-center rounded-full bg-[#242424] font-serif font-semibold text-white dark:bg-neutral-200 dark:text-[#121212]`}
     >
-      L
+      {author.initials}
     </span>
   );
 }
@@ -56,8 +57,8 @@ export function Guides() {
           Image guides
         </h1>
         <p className={`mt-3 font-serif text-lg leading-relaxed ${MUTED}`}>
-          Practical, in-depth guides on getting images right — file sizes, formats, product
-          photos, printing, ID photos and website speed. Written and checked by {GUIDE_AUTHOR}.
+          Practical, in-depth guides on getting images right: file sizes, formats, product
+          photos, printing, ID photos and website speed.
         </p>
       </header>
       <ul>
@@ -244,6 +245,7 @@ export function GuidePage() {
     ...others.filter((x) => x.category !== g.category),
   ].slice(0, 3);
   const adAt = articleAdPositions(g.body);
+  const author = authorOf(g.author);
 
   return (
     <article className="mx-auto w-full max-w-[680px]">
@@ -264,11 +266,11 @@ export function GuidePage() {
           {g.description}
         </p>
         <div className="mt-8 flex items-center gap-3">
-          <Avatar />
+          <Avatar author={author} />
           <div className="text-[15px] leading-tight">
-            <Link to="/about" className={`font-medium hover:underline ${INK}`}>
-              {GUIDE_AUTHOR}
-            </Link>
+            <a href="#author" className={`font-medium hover:underline ${INK}`}>
+              {author.name}
+            </a>
             <p className={`mt-1 text-sm ${MUTED}`}>
               <Dateline g={g} />
             </p>
@@ -356,20 +358,32 @@ export function GuidePage() {
 
       <AdSlot placement="article" className="font-sans" />
 
-      <section className={`mt-4 flex gap-4 border-t pt-8 ${RULE}`}>
-        <Avatar size="lg" />
-        <div>
-          <p className={`font-sans text-lg font-bold ${INK}`}>Written by {GUIDE_AUTHOR}</p>
-          <p className={`mt-2 font-serif text-base leading-relaxed ${MUTED}`}>
-            We build Lumacut's free, in-browser image tools and test every size, format and
-            setting in these guides with real files before we publish. Found something out of
-            date?{' '}
-            <Link to="/contact" className="underline underline-offset-2 hover:text-[#242424] dark:hover:text-white">
-              Tell us
-            </Link>
-            .
-          </p>
+      <section id="author" className={`mt-4 scroll-mt-24 border-t pt-8 ${RULE}`}>
+        <div className="flex gap-4">
+          <Avatar author={author} size="lg" />
+          <div>
+            <h2 className={`font-sans text-lg font-bold ${INK}`}>Written by {author.name}</h2>
+            <p className={`mt-1 font-serif text-base leading-relaxed ${MUTED}`}>{author.bio}</p>
+            {author.linkedin ? (
+              <a
+                href={author.linkedin}
+                target="_blank"
+                rel="noopener"
+                aria-label={`${author.name} on LinkedIn`}
+                className={`mt-1 inline-block font-sans text-sm underline underline-offset-2 ${MUTED}`}
+              >
+                LinkedIn
+              </a>
+            ) : null}
+          </div>
         </div>
+        <p className={`mt-5 font-serif text-base leading-relaxed ${MUTED}`}>
+          Found something out of date?{' '}
+          <Link to="/contact" className="underline underline-offset-2 hover:text-[#242424] dark:hover:text-white">
+            Tell us
+          </Link>
+          .
+        </p>
       </section>
 
       <nav aria-label="Popular guides and tools" className={`mt-12 border-t pt-8 ${RULE}`}>

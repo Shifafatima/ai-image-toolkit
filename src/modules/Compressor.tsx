@@ -168,7 +168,7 @@ export function Compressor({ targetKB: initialTarget = 0, format: initialFormat 
               </div>
               {result && (
                 <p className="mt-3 text-center text-sm font-bold text-emerald-600 dark:text-emerald-400">
-                  {savings >= 0 ? `You saved ${savings}%` : `${-savings}% larger — lower quality`}
+                  {savings >= 0 ? `You saved ${savings}%` : `${-savings}% larger, try a lower quality`}
                 </p>
               )}
               {result && targetKB > 0 && (
@@ -179,7 +179,7 @@ export function Compressor({ targetKB: initialTarget = 0, format: initialFormat 
                   )}
                 >
                   {missedTarget
-                    ? `Couldn't reach ${targetLabel(targetKB)} — try JPG or WEBP, or crop the image.`
+                    ? `Couldn't reach ${targetLabel(targetKB)}. Try JPG or WEBP, or crop the image.`
                     : `✓ Under ${targetLabel(targetKB)}`}
                 </p>
               )}
