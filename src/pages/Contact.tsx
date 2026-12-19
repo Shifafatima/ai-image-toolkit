@@ -12,7 +12,7 @@ const CHANNELS = [
     value: CONTACT_EMAIL,
     href: `mailto:${CONTACT_EMAIL}`,
   },
-  { icon: Github, label: 'GitHub issues', value: 'Report a bug', href: 'https://github.com' },
+  { icon: Github, label: 'GitHub issues', value: 'Report a bug', href: 'https://github.com/Shifafatima/ai-image-toolkit/issues' },
   { icon: MessageSquare, label: 'Feedback', value: 'Feature requests welcome', href: null },
 ];
 

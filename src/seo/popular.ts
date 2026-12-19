@@ -28,12 +28,9 @@ export const POPULAR_PAGES: PopularLink[] = [
 const GUIDE_SLUG_FOR_PAGE: Record<string, string> = {
   '/passport-photo-2x2': 'us-passport-photo-requirements',
   '/compress-image-to-20kb': 'compress-image-to-specific-file-size',
-  '/compress-image-to-30kb': 'compress-image-to-specific-file-size',
   '/compress-image-to-50kb': 'compress-image-to-specific-file-size',
   '/compress-image-to-100kb': 'compress-image-to-specific-file-size',
   '/compress-image-to-200kb': 'compress-image-to-specific-file-size',
-  '/compress-image-to-500kb': 'compress-image-to-specific-file-size',
-  '/compress-image-to-1mb': 'compress-image-to-specific-file-size',
   '/remove-background-from-logo': 'jpg-vs-png-vs-webp',
   '/remove-background-from-signature': 'jpg-vs-png-vs-webp',
   '/product-photo-white-background': 'white-background-product-photos',

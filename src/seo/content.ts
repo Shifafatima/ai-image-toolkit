@@ -12,10 +12,11 @@
  * Keep this file free of React / browser imports — vite.config.ts imports it.
  */
 
-import { LANDINGS } from './landings';
-import { GUIDES, GUIDE_AUTHOR, guideText, type Guide } from './guides';
+import { LANDINGS, REDIRECTS } from './landings';
+import { authorOf } from './authors';
+import { GUIDES, guideText, type Guide } from './guides';
 
-export { LANDINGS, GUIDES, GUIDE_AUTHOR };
+export { LANDINGS, REDIRECTS, GUIDES };
 
 export const SITE = {
   name: 'Lumacut',
@@ -127,16 +128,21 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     description:
       'Compress JPG, PNG and WEBP images in your browser. Adjust quality with a slider and see file-size savings live. Free, private, no upload, no limits.',
     h1: 'Image Compressor',
-    intro: `The Lumacut Image Compressor reduces the file size of JPG, PNG and WEBP images using a quality slider, showing the before/after size so you can choose the best trade-off. ${PRIVACY_LINE}`,
+    intro: `The Lumacut Image Compressor reduces the file size of JPG, PNG and WEBP images. Pick a target from 20 KB to 1 MB and it finds the best quality that fits, or turn the target off and set the quality yourself. The before and after sizes are shown side by side. ${PRIVACY_LINE}`,
     steps: [
-      'Upload one or more images.',
-      'Choose an output format (JPG, WEBP or PNG) and drag the quality slider.',
+      'Drop in an image.',
+      'Pick a target file size (20, 30, 50, 100, 200 or 500 KB, or 1 MB), or drag the quality slider yourself.',
+      'Choose an output format: JPG, WEBP or PNG.',
       'Compare the original and compressed size, then download.',
     ],
     faqs: [
       {
         q: 'Which format gives the smallest file?',
         a: 'WEBP is usually 25–35% smaller than JPG at the same visual quality and supports transparency. JPG is the most widely compatible.',
+      },
+      {
+        q: 'Which target size should I pick?',
+        a: 'Use the limit your form states. Without one, 20 to 50 KB suits signatures and ID photos, 100 to 200 KB suits web pages, and 500 KB to 1 MB suits large photos for email, shops and newsletters.',
       },
       {
         q: 'Is there a file size or count limit?',
@@ -159,6 +165,14 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
       {
         q: 'Can I convert PNG to JPG without losing transparency?',
         a: 'JPG does not support transparency, so transparent areas are filled. Convert to WEBP or keep PNG to preserve the alpha channel.',
+      },
+      {
+        q: 'Should I convert JPG or PNG to WEBP for my website?',
+        a: 'Usually yes. WEBP files are often 25–35% smaller than JPG at similar quality, and unlike JPG they keep transparency, so logos and cut-outs load faster without losing their clear background.',
+      },
+      {
+        q: 'Why convert WEBP to PNG?',
+        a: 'To edit the picture in a program that does not open WEBP. PNG keeps the transparency and does not compress the picture a second time.',
       },
       {
         q: 'Can I convert many images at once?',
@@ -325,7 +339,7 @@ export const PAGES: PageSeo[] = [
       'Practical, in-depth guides to working with images: hitting file size limits, choosing JPG/PNG/WEBP, product photos, resizing, upscaling, watermarks and web speed.',
     h1: 'Image guides',
     intro:
-      'Practical, in-depth guides written by the Lumacut team on getting images right: file sizes, formats, product photos, resizing, upscaling, watermarks and website speed.',
+      'Practical, in-depth guides on getting images right: file sizes, formats, product photos, resizing, upscaling, watermarks and website speed.',
   },
   ...GUIDES.map(
     (g): PageSeo => ({
@@ -499,7 +513,13 @@ export function jsonLd(p: PageSeo, siteUrl: string): Record<string, unknown> {
       description: p.description,
       datePublished: p.guide.published,
       dateModified: p.guide.updated,
-      author: { '@type': 'Organization', name: GUIDE_AUTHOR, url: absUrl(siteUrl, '/about') },
+      author: {
+        '@type': 'Person',
+        name: authorOf(p.guide.author).name,
+        ...(authorOf(p.guide.author).linkedin
+          ? { url: authorOf(p.guide.author).linkedin, sameAs: [authorOf(p.guide.author).linkedin] }
+          : {}),
+      },
       publisher: { '@id': org['@id'] },
       // Lead photo first, then the guide's own raster figures. Google ignores SVG
       // here, so diagrams drawn as SVG are left out and the share image stands in.

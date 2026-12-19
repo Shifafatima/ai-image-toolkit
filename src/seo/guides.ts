@@ -9,6 +9,8 @@
  * Node-safe: no React / browser imports (imported by vite.config.ts via content.ts).
  */
 
+import type { AuthorId } from './authors';
+
 export type Block =
   | { type: 'h2'; text: string }
   | { type: 'p'; text: string }
@@ -61,6 +63,8 @@ export interface Guide {
     | 'Selling online'
     | 'Printing & crafts'
     | 'ID photos';
+  /** Who wrote it (key in authors.ts). One person per guide. */
+  author: AuthorId;
   published: string;
   updated: string;
   /** Tool the guide puts into practice (slug under /tool/). */
@@ -81,11 +85,10 @@ export interface GuideSource {
   url: string;
 }
 
-export const GUIDE_AUTHOR = 'The Lumacut team';
-
 export const GUIDES: Guide[] = [
   {
     slug: 'compress-image-to-specific-file-size',
+    author: 'ehtisham',
     title: 'How to Compress an Image to a Specific File Size (KB)',
     description:
       'Why upload forms cap photos at 20, 50 or 100 KB, what actually makes a file small, and a step-by-step method to hit a size limit while keeping the photo sharp.',
@@ -165,12 +168,13 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'Doing it with Lumacut' },
       {
         type: 'p',
-        text: 'The Lumacut compressor lets you type a target size in KB. It tries quality levels automatically, keeps the best one that fits, and only reduces dimensions if quality alone cannot get there. The work happens in your browser, so ID photos and signed documents are never uploaded anywhere.',
+        text: 'The Lumacut compressor lets you pick a target size from 20 KB to 1 MB. It tries quality levels automatically, keeps the best one that fits, and only reduces dimensions if quality alone cannot get there. The work happens in your browser, so ID photos and signed documents are never uploaded anywhere.',
       },
     ],
   },
   {
     slug: 'jpg-vs-png-vs-webp',
+    author: 'ehtisham',
     title: 'JPG vs PNG vs WEBP: Which Image Format Should You Use?',
     description:
       'A practical comparison of JPG, PNG and WEBP: compression, transparency, compatibility and file size, with clear rules for photos, logos, screenshots and websites.',
@@ -261,6 +265,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'white-background-product-photos',
+    author: 'shifa',
     title: 'How to Make White-Background Product Photos for Online Stores',
     description:
       'How to shoot and edit clean white-background product photos for marketplaces and online shops: lighting, background removal, framing, shadows and export settings.',
@@ -345,6 +350,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'resize-images-without-distortion',
+    author: 'shifa',
     title: 'How to Resize Images Without Stretching or Blurring Them',
     description:
       'Aspect ratios explained: how to resize and crop images to exact dimensions without distortion, when to crop versus pad, and why enlarging a small image makes it blurry.',
@@ -421,6 +427,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'ai-image-upscaling-explained',
+    author: 'shifa',
     title: 'AI Image Upscaling Explained: What It Can and Cannot Do',
     description:
       'How AI upscalers enlarge images, how they differ from ordinary resizing, which photos benefit most, and the honest limits of "enhancing" a low-resolution image.',
@@ -494,6 +501,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'how-to-watermark-photos',
+    author: 'shifa',
     title: 'How to Watermark Your Photos: Placement, Opacity and Best Practices',
     description:
       'Practical advice on watermarking photos: what a watermark can and cannot protect, where to place it, how opaque to make it, and how to watermark a batch consistently.',
@@ -567,6 +575,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'optimize-images-for-website-speed',
+    author: 'ehtisham',
     title: 'Optimize Images for a Faster Website: A Practical Checklist',
     description:
       'A practical checklist for faster pages: right-size images, choose WEBP, compress sensibly, set width and height, lazy-load below the fold and avoid layout shift.',
@@ -643,6 +652,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'etsy-listing-photo-size',
+    author: 'ehtisham',
     title: 'Etsy Listing Photo Size (2026): Best Dimensions & Tips',
     description:
       'The best Etsy listing photo size in pixels, the right aspect ratio, how many photos to use and which shots sell, plus how to resize a whole shop of photos at once.',
@@ -770,6 +780,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'cricut-print-then-cut-max-size',
+    author: 'shifa',
     title: 'Cricut Print Then Cut Max Size & Best Image Settings',
     description:
       'The maximum Cricut Print Then Cut size, the pixel dimensions you need at 300 DPI, and how to prepare sharp, cleanly cut images in Design Space.',
@@ -879,6 +890,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'sublimation-image-size-and-dpi',
+    author: 'shifa',
     title: 'Sublimation Size Chart: 11 oz & 15 oz Mugs, Tumblers, Shirts',
     description:
       'Mug sublimation size: 8.5 × 3.5 in (2550 × 1050 px) for 11 oz and 8.5 × 4 in for 15 oz mugs, at 300 DPI. Plus tumbler and T-shirt sizes and mirroring tips.',
@@ -999,6 +1011,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'christmas-card-photo-size',
+    author: 'ehtisham',
     title: 'Christmas Card Photo Size: 5x7, 4x6 & Square in Pixels',
     description:
       'The right photo size for 5x7, 4x6 and square Christmas cards in pixels, how much bleed to leave, how to crop a phone photo without cutting heads off, and postage tips.',
@@ -1107,6 +1120,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'us-passport-photo-requirements',
+    author: 'ehtisham',
     title: 'US Passport Photo Size & Requirements: 2x2 in (600x600 px)',
     description:
       'A US passport photo is 2x2 inches (51x51 mm), or 600x600 px at 300 DPI, with a 1 to 1 3/8 inch head on a white background. Every rule, plus a free 2x2 photo maker.',

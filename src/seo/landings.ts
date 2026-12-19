@@ -18,98 +18,263 @@ const LOCAL =
   'It runs entirely in your browser, so the image is never uploaded. Free, no sign-up, no watermark.';
 
 // ── "compress image to N kb" (50kb ≈ 90K/mo; 20kb, 100kb, 200kb all autocomplete-confirmed)
-const kbUse: Record<number, string> = {
-  20: 'government and exam application forms (signatures and passport photos are often capped at 20 KB)',
-  50: 'online job, visa and exam application forms that cap photo uploads at 50 KB',
-  100: 'web forms, email attachments and profile pictures limited to 100 KB',
-  30: 'job portals and exam forms that ask for a photo between 10 and 30 KB',
-  200: 'websites, marketplaces and CMS uploads that limit images to 200 KB',
-  500: 'blog posts, online shops and email newsletters where pages need to load fast',
-  1024: 'upload forms, chat apps and email services that reject photos over 1 MB',
-};
-
-function compressLanding(kb: number): Landing {
-  const label = kb >= 1024 ? `${kb / 1024}MB` : `${kb}KB`;
-  const unit = kb >= 1024 ? `${kb / 1024} MB` : `${kb} KB`;
-  return {
-    path: `/compress-image-to-${label.toLowerCase()}`,
+// Each page is written by hand for its own job. Do not turn these into a template
+// again: near-identical pages are what AdSense and Google treat as low value.
+// Sizes quoted below were measured in this tool (Dec 2026, Chrome) on the site's own
+// sample photos in public/images: a 1536 × 1024 portrait and its 1:1 head-and-shoulders crop.
+const COMPRESS: Landing[] = [
+  {
+    path: '/compress-image-to-20kb',
     tool: 'compressor',
-    preset: { targetKB: kb, format: 'jpeg' },
-    title: `Compress Image to ${label} Online Free: Sharp, No Upload`,
-    description: `Compress a JPG, PNG or WEBP to under ${unit} in one step, at the sharpest quality that fits. Free, no sign-up, and the photo never leaves your device.`,
-    h1: `Compress Image to ${label}`,
-    intro: `This free tool shrinks a JPG, PNG or WEBP photo to under ${unit} automatically. It searches for the highest quality that still fits the limit and only reduces the dimensions if quality alone is not enough. Useful for ${kbUse[kb]}. ${LOCAL}`,
+    preset: { targetKB: 20, format: 'jpeg' },
+    title: 'Compress Image to 20KB: Signatures & Small ID Photos',
+    description:
+      'Get a signature or ID photo under 20 KB without turning it to mush. See which pixel sizes still look clean at 20 KB, then compress it free in your browser.',
+    h1: 'Compress Image to 20KB',
+    intro:
+      'Twenty kilobytes is a tight limit, and it mostly turns up on exam and government application forms, for the signature box or a small ID photo. At this size the number of pixels matters more than anything else. A 400 × 400 head-and-shoulders photo fits in 20 KB at about 80% JPG quality and looks clean. The same photo at 1000 × 1000 does not fit even at 20% quality. So crop and shrink first, then compress. The file stays on your device the whole time.',
     steps: [
-      'Drop your photo into the box above (JPG, PNG or WEBP).',
-      `The target is already set to ${unit}. The tool finds the best quality that fits.`,
-      'Check the preview and the new file size, then download the compressed image.',
+      'Crop the picture to what the form asks for: just the ink for a signature, or head and shoulders for a photo.',
+      'If the form gives a pixel size, resize to it in Crop & Resize. If it does not, 300 to 400 pixels wide is a safe choice.',
+      'Drop the result in the box above. The 20 KB target is already on.',
+      'Look at the eyes, or the thin strokes of the signature, in the preview before you download.',
     ],
     faqs: [
       {
-        q: `How do I compress an image to exactly ${unit}?`,
-        a: `Upload it above with the ${unit} target selected. The compressor tries quality levels until the file is as close as possible to ${unit} without going over, and shrinks the pixel size only if needed.`,
+        q: 'How many pixels can I keep at 20 KB?',
+        a: 'In our test with a portrait photo, 300 × 300 fitted at 90% quality (19.4 KB), 400 × 400 at 80% (19.4 KB) and 600 × 600 only at about 40% (18.5 KB), where skin starts to look patchy. Plain backgrounds do a little better, busy ones do worse.',
       },
       {
-        q: 'Will the photo lose quality?',
-        a: `Some compression is unavoidable to hit ${unit}, but the tool keeps the highest quality that fits. Starting from a cropped photo (just the face for ID photos) gives the sharpest result.`,
+        q: 'What happens if I drop in a full-size photo?',
+        a: 'The tool still gets there, but by shrinking the picture. Our 1536 × 1024 sample came out at 1229 × 819 and 19.4 KB with very strong compression, so the detail was poor. Cropping first gives a much better result from the same 20 KB.',
       },
       {
-        q: `Why is my PNG still bigger than ${unit}?`,
-        a: 'PNG is lossless, so only resizing makes it smaller. Choose JPG or WEBP output for much smaller files at the same dimensions.',
+        q: 'My signature looks grey and fuzzy. What can I do?',
+        a: 'Grey paper is the usual cause: the file spends its few kilobytes on paper texture instead of ink. Photograph the signature in daylight with no shadow, crop close to it, and use a dark pen.',
       },
       {
-        q: 'Is it safe for ID or document photos?',
-        a: 'Yes. The image is processed on your own device and never uploaded, so sensitive documents stay private.',
+        q: 'The form also sets a minimum size, such as 10 KB. Will this pass?',
+        a: 'Usually. The tool aims for the biggest file that still fits under 20 KB, so a normal photo lands close to 20 KB. A very small or very plain image can come out lower, and then you should start with more pixels.',
       },
     ],
-  };
-}
+  },
+  {
+    path: '/compress-image-to-50kb',
+    tool: 'compressor',
+    preset: { targetKB: 50, format: 'jpeg' },
+    title: 'Compress Image to 50KB Online Free: Sharp, No Upload',
+    description:
+      'Compress a JPG, PNG or WEBP to under 50 KB for a job, exam or visa form. Picks the sharpest quality that fits. Free, no sign-up, nothing is uploaded.',
+    h1: 'Compress Image to 50KB',
+    intro:
+      'A 50 KB cap is common on job applications, exam registration and other online forms that want a face photo. It is enough room for a good one: a 600 × 600 head-and-shoulders picture fits at about 85% JPG quality, where most people cannot see the compression. A phone photo is often 2 to 5 MB, so it has to lose more than 95% of its weight, and most of that should come from cropping, not from quality. Drop your photo in above and the tool finds the best quality that stays under the limit, without sending the photo anywhere.',
+    steps: [
+      'Crop to head and shoulders if the form wants an ID-style photo.',
+      'Drop the photo above. It is set to stay under 50 KB and to save as JPG, which nearly every form accepts.',
+      'Compare the two sizes shown next to the preview, then download and upload that file to the form.',
+    ],
+    faqs: [
+      {
+        q: 'Why was my 50 KB photo rejected?',
+        a: 'Check three things: the file type (many forms take only .jpg), the pixel size if one is stated, and how the site counts. Some count 50 KB as 50,000 bytes and others as 51,200. This tool uses 51,200, so if a form is strict, pick the 30 KB target or crop a little tighter and try again.',
+      },
+      {
+        q: 'What pixel size works best for 50 KB?',
+        a: 'For a face photo, about 600 × 600. In our test it came to 48 KB at 85% quality. At 1000 × 1000 the same photo had to drop to about 50% quality to fit, which is bigger but visibly rougher.',
+      },
+      {
+        q: 'Can I get a PNG under 50 KB?',
+        a: 'Only a simple one, such as a logo with a few flat colours. PNG keeps every pixel, so a photo has to become tiny to fit. Choose JPG for photos, or WEBP if the form accepts it.',
+      },
+      {
+        q: 'Should I compress a photo I have already compressed?',
+        a: 'Go back to the original if you still have it. Every time a JPG is saved it loses a bit more detail, so one step from the original to 50 KB looks better than two or three smaller steps.',
+      },
+    ],
+  },
+  {
+    path: '/compress-image-to-100kb',
+    tool: 'compressor',
+    preset: { targetKB: 100, format: 'jpeg' },
+    title: 'Compress Image to 100KB Free: JPG, PNG or WEBP',
+    description:
+      'Shrink a photo to under 100 KB for forms, profile pictures, email and web pages. See what 100 KB can hold, and when to pick WEBP instead of JPG.',
+    h1: 'Compress Image to 100KB',
+    intro:
+      'At 100 KB you no longer have to choose between small and sharp, as long as the picture is a sensible size. It suits profile pictures, staff directories, forum avatars, email signatures and the smaller pictures on a web page. A square 600 × 600 portrait fits at the highest quality this tool uses, and a 1000 × 1000 one fits at around 80%. Everything happens in the browser tab, so you can use it for private pictures too.',
+    steps: [
+      'Open your picture above. JPG, PNG and WEBP all work.',
+      'Leave the output on JPG for forms and email, or switch to WEBP if the picture is for your own website.',
+      'For a web page, set “Max width” to the width the picture is shown at. Fewer pixels means more quality for the same 100 KB.',
+      'Download once the file shows as under 100 KB.',
+    ],
+    faqs: [
+      {
+        q: 'Is 100 KB good enough for a website?',
+        a: 'Yes, for pictures inside an article, cards and thumbnails. Full-width banners need more room, so use 200 KB for those.',
+      },
+      {
+        q: 'Is 100 KB good enough to print?',
+        a: 'For something small, like a 2 × 2 inch photo at 600 × 600 pixels, yes. For anything larger keep the original file. Compression that is invisible on a phone can show up on paper.',
+      },
+      {
+        q: 'Should I choose JPG or WEBP?',
+        a: 'WEBP fits more detail into the same size. Saved at the same setting, our three sample photos were 21% to 44% smaller as WEBP. Use JPG when you do not control where the file will be opened, because some forms and older programs refuse WEBP.',
+      },
+      {
+        q: 'My file came out well under 100 KB. Is something wrong?',
+        a: 'No. The picture is small or simple enough to fit at top quality, and adding more kilobytes would not make it look better.',
+      },
+    ],
+  },
+  {
+    path: '/compress-image-to-200kb',
+    tool: 'compressor',
+    preset: { targetKB: 200, format: 'jpeg' },
+    title: 'Compress Image to 200KB: Web, Listings & Visa Photos',
+    description:
+      'Reduce a large photo to under 200 KB and keep its full pixel size. Made for web banners, shop listings and forms with a 200 to 250 KB limit. Free, private.',
+    h1: 'Compress Image to 200KB',
+    intro:
+      'Use 200 KB when the picture has to stay large: a blog header, a shop listing, a property photo, or a form that allows a couple of hundred kilobytes. Our three sample photos, each over 1,500 pixels wide and 1.6 to 2.1 MB as PNG, all came in under 200 KB without losing a single pixel of width. That makes this the easiest target to hit, and often the right one for pictures that fill a screen. The work is done by your own computer or phone.',
+    steps: [
+      'Add the large version of the photo, straight from the camera or design program.',
+      'For a web page, set “Max width” to about 1600 pixels. Most screens will not show the difference.',
+      'Check fine texture such as fabric, leaves or small text in the preview.',
+      'Save the file, and keep the original in case you need a bigger copy later.',
+    ],
+    faqs: [
+      {
+        q: 'Does this work for a US visa photo?',
+        a: 'For the size limit, yes. The online visa form takes a square JPG from 600 × 600 to 1200 × 1200 pixels and no more than 240 KB, so a file under 200 KB fits. Crop it square first with the 2x2 passport photo page, because compressing does not change the shape.',
+      },
+      {
+        q: 'Why do websites ask for images under 200 KB?',
+        a: 'Pictures are usually the heaviest part of a page. Ten photos at 200 KB are 2 MB, while ten straight from a phone can be 30 MB or more, which is slow and costly on mobile data.',
+      },
+      {
+        q: 'Will a 12-megapixel phone photo fit in 200 KB?',
+        a: 'It will, but not comfortably at 4000 × 3000. Set “Max width” to 1600 or 2000 first. You will get a sharper picture than by squeezing all 12 million pixels into 200 KB.',
+      },
+      {
+        q: 'What if I need 500 KB or 1 MB instead?',
+        a: 'Pick that size from the “Target file size” buttons. The same tool handles every target from 20 KB to 1 MB.',
+      },
+    ],
+  },
+];
 
 // ── format conversions ("convert to jpg" ≈ 246K/mo; png/webp/jpeg → jpg autocomplete-confirmed)
-type Fmt = 'png' | 'jpeg' | 'webp';
-const NAME: Record<Fmt, string> = { png: 'PNG', jpeg: 'JPG', webp: 'WEBP' };
-const WHY: Record<string, string> = {
-  'png>jpeg': 'JPG files are much smaller than PNG and open everywhere, which makes them ideal for email, web forms and sharing. Transparent areas are filled with white.',
-  'jpeg>png': 'PNG is lossless, so the converted image will not lose any more quality when edited and saved again. It is also the format to use before removing a background.',
-  'webp>jpeg': 'WEBP images saved from websites often will not open in older apps, Office or upload forms. Converting to JPG makes them universally compatible.',
-  'jpeg>webp': 'WEBP is typically 25–35% smaller than JPG at the same visual quality, so pages load faster and score better on Core Web Vitals.',
-  'png>webp': 'WEBP keeps transparency like PNG but is usually far smaller, so logos, screenshots and graphics load faster on websites without losing their clear background.',
-  'webp>png': 'PNG keeps WEBP transparency and is supported by every editor, so it is the safest way to edit a WEBP downloaded from the web.',
-};
-
-function convertLanding(from: Fmt, to: Fmt): Landing {
-  const F = NAME[from];
-  const T = NAME[to];
-  const slug = `${F.toLowerCase()}-to-${T.toLowerCase()}`;
-  return {
-    path: `/${slug}`,
+const CONVERT: Landing[] = [
+  {
+    path: '/png-to-jpg',
     tool: 'converter',
-    preset: { format: to },
-    title: `${F} to ${T} Converter: Free, Batch, No Upload`,
-    description: `Convert ${F} to ${T} online for free. Batch-convert many images at once and download them as a ZIP, runs in your browser, nothing is uploaded.`,
-    h1: `${F} to ${T} Converter`,
-    intro: `Convert ${F} images to ${T} in one click, one file or hundreds at a time. ${WHY[`${from}>${to}`]} ${LOCAL}`,
+    preset: { format: 'jpeg' },
+    title: 'PNG to JPG Converter: Free, Batch, No Upload',
+    description:
+      'Turn PNG photos and screenshots into much smaller JPG files. Convert one or a whole folder at once and save a ZIP. Free, and nothing leaves your device.',
+    h1: 'PNG to JPG Converter',
+    intro:
+      'The usual reason to turn a PNG into a JPG is weight. PNG stores every pixel exactly, which is wasteful for a photograph. Our sample portrait went from 2.0 MB as PNG to 327 KB as JPG at 95% quality, about six times smaller, with no difference you would notice on screen. JPG is also the format that upload forms and older programs are least likely to refuse. The one thing you give up is transparency: see-through areas become white.',
     steps: [
-      `Drop one or more ${F} files into the box above.`,
-      `${T} is already selected as the output format. Press Convert.`,
-      'Download each image individually or everything as a single ZIP.',
+      'Drop your PNG files above, as many as you need.',
+      'JPG is already chosen. Press Convert.',
+      'Download the files one at a time, or take them all in a ZIP.',
     ],
     faqs: [
       {
-        q: `How do I convert ${F} to ${T} for free?`,
-        a: `Add your ${F} files above and press Convert. There is no limit on the number of files, no account and no watermark.`,
+        q: 'What happens to a transparent background?',
+        a: 'It turns white, because JPG cannot store transparency. If you want another colour behind your picture, set it in the Background Editor first. To keep it see-through, stay with PNG or convert to WEBP.',
       },
       {
-        q: 'Can I convert many files at once?',
-        a: 'Yes. Select or drop as many images as you like; they are converted together and can be downloaded as one ZIP.',
+        q: 'When should I not convert a PNG to JPG?',
+        a: 'Keep PNG for logos, charts and screenshots full of text. JPG leaves faint smudges around sharp edges, and for flat colours the PNG may already be the smaller file.',
       },
       {
-        q: 'Are my images uploaded to a server?',
-        a: 'No. Conversion uses your browser’s built-in image encoder, so files never leave your device.',
+        q: 'What quality are the JPG files saved at?',
+        a: '95%, which is close to the original. If you need a smaller file than that gives you, run the result through the compressor and pick a size in KB.',
       },
     ],
-  };
-}
+  },
+  {
+    path: '/jpg-to-png',
+    tool: 'converter',
+    preset: { format: 'png' },
+    title: 'JPG to PNG Converter: Free, Lossless, No Upload',
+    description:
+      'Convert JPG to PNG when you need to edit a picture, add transparency or meet a PNG-only rule. Plus what the conversion cannot do. Free and private.',
+    h1: 'JPG to PNG Converter',
+    intro:
+      'Converting a JPG to PNG freezes the picture as it is now, so you can edit and save it again and again without losing more detail. It is worth doing before you work on an image in several steps, or when a printer, app or form insists on PNG. It does not repair the picture: marks left by JPG compression stay, and the file gets bigger. Our 327 KB sample JPG became a 2.0 MB PNG that looks exactly the same.',
+    steps: [
+      'Add your JPG or JPEG pictures in the box above.',
+      'Press Convert. The output is set to PNG.',
+      'Save the PNG and use that copy for any further editing.',
+    ],
+    faqs: [
+      {
+        q: 'Will converting to PNG make my photo sharper?',
+        a: 'No. Detail that the JPG threw away cannot be brought back by changing the format. If you have the original photo or design file, export the PNG from that instead.',
+      },
+      {
+        q: 'Does the PNG get a transparent background?',
+        a: 'Not by itself. PNG can hold transparency, but the converter keeps the background you had. To cut it out, use the Background Remover, which opens JPG files directly and saves a transparent PNG.',
+      },
+      {
+        q: 'Is there a difference between JPG and JPEG?',
+        a: 'No, they are the same format. Old versions of Windows allowed only three letters in a file ending, so .jpeg was shortened to .jpg. Both work here.',
+      },
+    ],
+  },
+  {
+    path: '/webp-to-jpg',
+    tool: 'converter',
+    preset: { format: 'jpeg' },
+    title: 'WEBP to JPG Converter: Open WEBP Images Anywhere',
+    description:
+      'Saved a picture and got a .webp file your program will not open? Convert WEBP to JPG in your browser, one file or many at once. Free, no upload.',
+    h1: 'WEBP to JPG Converter',
+    intro:
+      'You save a picture from a website, and it arrives as a .webp file that your photo program, printer or upload form will not take. Websites like WEBP because it is light, but support outside the browser is still patchy. Your browser can already read it, so this page uses the browser itself to open the picture and save a normal JPG. Expect the JPG to be a bit larger: our sample went from 259 KB to 325 KB.',
+    steps: [
+      'Find the .webp file, usually in your Downloads folder, and drop it above. You can add several.',
+      'Press Convert to make JPG copies.',
+      'Download them. The .webp originals on your device are not changed.',
+    ],
+    faqs: [
+      {
+        q: 'Why did the picture save as WEBP in the first place?',
+        a: 'Many sites send WEBP to any browser that can show it, even when the original upload was a JPG or PNG. “Save image as” simply keeps the file the site sent.',
+      },
+      {
+        q: 'Can I just rename .webp to .jpg?',
+        a: 'No. That changes the name but not what is inside. Some programs will open it anyway, and others will say the file is damaged. Converting it makes a real JPG.',
+      },
+      {
+        q: 'What about WEBP files with transparency or animation?',
+        a: 'Transparent areas turn white in a JPG, so choose PNG as the output if you need to keep them. For an animated WEBP you get a single still picture.',
+      },
+      {
+        q: 'Does converting lose quality?',
+        a: 'A little, because JPG compresses the picture again, but at 95% quality it is hard to see. Choose PNG as the output if you plan to edit the picture further.',
+      },
+    ],
+  },
+];
+
+/**
+ * Pages that were only a different number or file type on the same template.
+ * The tool itself does the job, so the old addresses go there (dist/_redirects
+ * for Cloudflare, <Navigate> in App.tsx for links inside the app).
+ */
+export const REDIRECTS: Record<string, string> = {
+  '/compress-image-to-30kb': '/tool/compressor',
+  '/compress-image-to-500kb': '/tool/compressor',
+  '/compress-image-to-1mb': '/tool/compressor',
+  '/jpg-to-webp': '/tool/converter',
+  '/webp-to-png': '/tool/converter',
+  '/png-to-webp': '/tool/converter',
+};
 
 // ── exact-size resize intents ("youtube thumbnail size", "linkedin banner size",
 // "resize image for instagram" …). Sizes are the platforms' own published recommendations.
@@ -161,7 +326,7 @@ const SIZES: SizeSpec[] = [
     faqs: [
       { q: 'What size is a YouTube thumbnail?', a: '1280 × 720 pixels with a 16:9 aspect ratio. YouTube accepts JPG, PNG and GIF thumbnails under 2 MB, with a minimum width of 640 pixels.' },
       { q: 'Why does my thumbnail look cut off?', a: 'Your image was not 16:9, so YouTube cropped or added bars. Cropping to 1280 × 720 here first means YouTube shows exactly what you chose.' },
-      { q: 'My thumbnail is still over 2 MB.', a: 'Open “Compress image to 1MB” and drop the downloaded thumbnail in. It keeps the size and only reduces the file weight.' },
+      { q: 'My thumbnail is still over 2 MB.', a: 'Open the Image Compressor, pick the 1 MB target and drop the downloaded thumbnail in. It keeps the size and only reduces the file weight.' },
       { q: 'Can I upload a custom thumbnail on a new channel?', a: 'YouTube may ask you to verify your account before custom thumbnails are allowed. Check the Features section of YouTube Studio settings.' },
     ],
   },
@@ -273,14 +438,9 @@ const SIZES: SizeSpec[] = [
 
 // ── background removal intents ("remove background" ≈ 20.4M/mo)
 const LANDINGS_RAW: Landing[] = [
-  ...[20, 30, 50, 100, 200, 500, 1024].map(compressLanding),
+  ...COMPRESS,
   ...SIZES.map(sizeLanding),
-  convertLanding('png', 'jpeg'),
-  convertLanding('jpeg', 'png'),
-  convertLanding('webp', 'jpeg'),
-  convertLanding('jpeg', 'webp'),
-  convertLanding('webp', 'png'),
-  convertLanding('png', 'webp'),
+  ...CONVERT,
   {
     path: '/remove-background-from-logo',
     tool: 'background-remover',

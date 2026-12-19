@@ -44,6 +44,13 @@ export function About() {
         </p>
       </Section>
 
+      <Section heading="Who makes Lumacut">
+        <p>
+          Lumacut is built and run by two developers. Each guide is signed by the one who wrote it,
+          with a short bio and a LinkedIn profile at the end.
+        </p>
+      </Section>
+
       <Section heading="Why everything runs on your device">
         <p>
           Most online image tools upload your file to a server, process it there and send back a
@@ -87,7 +94,7 @@ export function About() {
 
       <Section heading="How we write our guides">
         <p>
-          Our {GUIDES.length} guides are written and reviewed by the Lumacut team based on hands-on
+          Our {GUIDES.length} guides are written and reviewed by the two of us, based on hands-on
           testing of image formats, compression settings and editing workflows. Each guide shows
           the date it was last updated, and we revise guides when platform requirements or best
           practices change. If you spot something inaccurate or out of date, please{' '}

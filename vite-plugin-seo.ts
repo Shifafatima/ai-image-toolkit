@@ -7,18 +7,23 @@
  *    text snapshot inside #root (React replaces it on load). Search engines and
  *    AI crawlers that do not execute JavaScript read this snapshot.
  *  - dist/404.html (noindex)
- *  - dist/sitemap.xml, dist/robots.txt, dist/llms.txt
+ *  - dist/sitemap.xml, dist/robots.txt, dist/llms.txt, dist/_redirects
+ *
+ * The text pages (About, Privacy…) are rendered from their React components, so
+ * their full text is in the HTML (see src/seo/staticPages.tsx).
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import type { Plugin } from 'vite';
+import react from '@vitejs/plugin-react';
+import { createServer, type Plugin } from 'vite';
 import type { Block } from './src/seo/guides';
+import { authorOf } from './src/seo/authors';
 import { CHANGELOG } from './src/seo/changelog';
 import {
   GUIDES,
-  GUIDE_AUTHOR,
   NOT_FOUND,
   PAGES,
+  REDIRECTS,
   SITE,
   TOOL_SEO,
   absUrl,
@@ -79,7 +84,7 @@ function blockHtml(b: Block): string {
 }
 
 /** Plain semantic HTML that mirrors the page's key content. */
-function snapshot(p: PageSeo): string {
+function snapshot(p: PageSeo, body?: string): string {
   const toolLinks = Object.entries(TOOL_SEO)
     .map(([slug, t]) => `<li><a href="/tool/${slug}">${esc(t.h1)}</a></li>`)
     .join('');
@@ -96,8 +101,8 @@ function snapshot(p: PageSeo): string {
       <main>
         ${
           p.guide
-            ? `<article><h1>${esc(p.h1)}</h1><p><small>By ${esc(GUIDE_AUTHOR)} · Published <time datetime="${p.guide.published}">${p.guide.published}</time> · Updated <time datetime="${p.guide.updated}">${p.guide.updated}</time></small></p>${p.guide.cover ? `<figure><img src="${esc(p.guide.cover.src)}" alt="${esc(p.guide.cover.alt)}" width="${p.guide.cover.width}" height="${p.guide.cover.height}" />${p.guide.cover.credit ? `<figcaption>Photo: ${esc(p.guide.cover.credit)}</figcaption>` : ''}</figure>` : ''}<p>${esc(p.intro)}</p>${p.guide.body.map(blockHtml).join('')}${p.guide.sources?.length ? `<h2>Sources</h2><ol>${p.guide.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ol>` : ''}<p><a href="${esc(p.guide.toolHref ?? `/tool/${p.guide.tool}`)}">${esc(p.guide.toolLabel)}</a></p></article>`
-            : `<h1>${esc(p.h1)}</h1><p>${esc(p.intro)}</p>${p.checked ? `<p><small>Sizes last checked <time datetime="${p.checked}">${p.checked}</time></small></p>` : ''}`
+            ? `<article><h1>${esc(p.h1)}</h1><p><small>By ${esc(authorOf(p.guide.author).name)} · Published <time datetime="${p.guide.published}">${p.guide.published}</time> · Updated <time datetime="${p.guide.updated}">${p.guide.updated}</time></small></p>${p.guide.cover ? `<figure><img src="${esc(p.guide.cover.src)}" alt="${esc(p.guide.cover.alt)}" width="${p.guide.cover.width}" height="${p.guide.cover.height}" />${p.guide.cover.credit ? `<figcaption>Photo: ${esc(p.guide.cover.credit)}</figcaption>` : ''}</figure>` : ''}<p>${esc(p.intro)}</p>${p.guide.body.map(blockHtml).join('')}${p.guide.sources?.length ? `<h2>Sources</h2><ol>${p.guide.sources.map((s) => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ol>` : ''}<p><a href="${esc(p.guide.toolHref ?? `/tool/${p.guide.tool}`)}">${esc(p.guide.toolLabel)}</a></p><h2>Written by ${esc(authorOf(p.guide.author).name)}</h2><p>${esc(authorOf(p.guide.author).bio)}${authorOf(p.guide.author).linkedin ? ` <a href="${esc(authorOf(p.guide.author).linkedin!)}" rel="noopener">LinkedIn</a>` : ''}</p></article>`
+            : body ?? `<h1>${esc(p.h1)}</h1><p>${esc(p.intro)}</p>${p.checked ? `<p><small>Sizes last checked <time datetime="${p.checked}">${p.checked}</time></small></p>` : ''}`
         }
         ${p.path === '/guides' ? `<ul>${GUIDES.map((g) => `<li><a href="/guides/${g.slug}">${esc(g.h1)}</a>: ${esc(g.description)}</li>`).join('')}</ul>` : ''}
         ${p.path === '/whats-new' ? CHANGELOG.map((e) => `<h2><time datetime="${e.date}">${e.date}</time></h2><ul>${e.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`).join('') : ''}
@@ -111,7 +116,7 @@ function snapshot(p: PageSeo): string {
     </div>`;
 }
 
-function render(template: string, p: PageSeo, siteUrl: string): string {
+function render(template: string, p: PageSeo, siteUrl: string, body?: string): string {
   return template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(fullTitle(p))}</title>`)
     .replace(
@@ -119,7 +124,7 @@ function render(template: string, p: PageSeo, siteUrl: string): string {
       `<meta name="description" content="${esc(p.description)}" />`,
     )
     .replace('</head>', `    ${headTags(p, siteUrl)}\n  </head>`)
-    .replace('<div id="root"></div>', `<div id="root">${snapshot(p)}</div>`);
+    .replace('<div id="root"></div>', () => `<div id="root">${snapshot(p, body)}</div>`);
 }
 
 function sitemap(siteUrl: string): string {
@@ -197,25 +202,57 @@ ${faqs}
 `;
 }
 
+/** HTML of the text pages, rendered from the real React components (path → HTML). */
+async function staticPages(root: string, mode: string): Promise<Record<string, string>> {
+  const server = await createServer({
+    configFile: false,
+    root,
+    mode,
+    appType: 'custom',
+    logLevel: 'error',
+    plugins: [react()],
+    resolve: { alias: { '@': path.resolve(root, 'src') } },
+    optimizeDeps: { noDiscovery: true },
+    server: { middlewareMode: true, hmr: false, watch: null },
+  });
+  try {
+    const mod = await server.ssrLoadModule('/src/seo/staticPages.tsx');
+    return mod.renderStaticPages();
+  } finally {
+    await server.close();
+  }
+}
+
+/** dist/_redirects (read by Cloudflare): permanent redirects for pages that were merged into a tool. */
+function redirects(): string {
+  return `${Object.entries(REDIRECTS).map(([from, to]) => `${from} ${to} 301`).join('\n')}\n`;
+}
+
 export function seoPrerender(siteUrl: string): Plugin {
   let outDir = 'dist';
+  let root = process.cwd();
+  let mode = 'production';
   return {
     name: 'seo-prerender',
     apply: 'build',
     configResolved(c) {
+      root = c.root;
+      mode = c.mode;
       outDir = path.resolve(c.root, c.build.outDir);
     },
-    closeBundle() {
+    async closeBundle() {
       const indexPath = path.join(outDir, 'index.html');
       const template = fs.readFileSync(indexPath, 'utf8');
+      const bodies = await staticPages(root, mode);
       for (const p of PAGES) {
         const file =
           p.path === '/' ? indexPath : path.join(outDir, p.path.slice(1), 'index.html');
         fs.mkdirSync(path.dirname(file), { recursive: true });
-        fs.writeFileSync(file, render(template, p, siteUrl));
+        fs.writeFileSync(file, render(template, p, siteUrl, bodies[p.path]));
       }
       fs.writeFileSync(path.join(outDir, '404.html'), render(template, NOT_FOUND, siteUrl));
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap(siteUrl));
+      fs.writeFileSync(path.join(outDir, '_redirects'), redirects());
       fs.writeFileSync(path.join(outDir, 'robots.txt'), robots(siteUrl));
       fs.writeFileSync(path.join(outDir, 'llms.txt'), llmsTxt(siteUrl));
       if (siteUrl.includes('example.com')) {

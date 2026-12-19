@@ -10,7 +10,7 @@
 - **Single source of truth:** all copy lives in `src/seo/content.ts`. Edit it there to change titles, descriptions or FAQs.
 - **12 search-intent landing pages** are defined in `src/seo/landings.ts`. Each one opens the real tool with a preset and is prerendered and listed in the sitemap.
   - `/compress-image-to-20kb`, `/compress-image-to-50kb`, `/compress-image-to-100kb`, `/compress-image-to-200kb`
-  - `/png-to-jpg`, `/jpg-to-png`, `/webp-to-jpg`, `/jpg-to-webp`, `/webp-to-png`
+  - `/png-to-jpg`, `/jpg-to-png`, `/webp-to-jpg`
   - `/remove-background-from-logo`, `/remove-background-from-signature`, `/product-photo-white-background`
   - To add one, copy an entry. No other code changes are needed.
 - **The compressor can hit an exact size target**: 20KB, 50KB, 100KB, 200KB, 500KB or 1MB.

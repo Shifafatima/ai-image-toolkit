@@ -10,6 +10,13 @@ export interface ChangeEntry {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    date: '2026-12-20',
+    items: [
+      'Rewrote the pages for 20, 50, 100 and 200 KB, PNG to JPG, JPG to PNG and WEBP to JPG, with results we measured in our own tools.',
+      'Merged six near-identical pages into the compressor and converter. Old links still work.',
+    ],
+  },
+  {
     date: '2026-12-12',
     items: [
       'A calmer look: one green colour instead of purple-to-blue gradients, a scissors logo, and plainer wording across the site.',
