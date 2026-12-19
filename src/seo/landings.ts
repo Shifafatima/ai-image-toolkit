@@ -146,7 +146,7 @@ const COMPRESS: Landing[] = [
     faqs: [
       {
         q: 'Does this work for a US visa photo?',
-        a: 'For the size limit, yes. The online visa form takes a square JPG from 600 × 600 to 1200 × 1200 pixels and no more than 240 KB, so a file under 200 KB fits. Crop it square first with the 2x2 passport photo page, because compressing does not change the shape.',
+        a: 'For the size limit, yes. The online visa form takes a square JPG of no more than 240 KB, and the State Department photo tool crops it to 600 × 600 pixels, so a file under 200 KB fits. Crop it square first with the 2x2 passport photo page, because compressing does not change the shape.',
       },
       {
         q: 'Why do websites ask for images under 200 KB?',
