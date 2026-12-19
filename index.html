@@ -40,6 +40,120 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
       rel="stylesheet"
     />
+    <!--
+      First-paint loader. vite-plugin-seo.ts prerenders a plain-text snapshot of
+      each page inside the root div for crawlers. Until the React bundle loads
+      that text would flash on screen unstyled, so hide it and show a spinner
+      instead. React replaces the snapshot on mount, which removes the spinner.
+      Without JavaScript the noscript rules below bring the text back.
+    -->
+    <script>
+      (function () {
+        try {
+          var theme = localStorage.getItem('lumacut-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (theme === 'dark' || (!theme && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <style>
+      html { background: #f8fafc; }
+      html.dark { background: #0a0b14; }
+      #root > [data-seo-snapshot] { display: none; }
+      #root:has(> [data-seo-snapshot]) {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      #root:has(> [data-seo-snapshot])::before {
+        content: '';
+        box-sizing: border-box;
+        width: 40px;
+        height: 40px;
+        border: 3px solid rgba(99, 102, 241, 0.2);
+        border-top-color: #6366f1;
+        border-radius: 50%;
+        animation: page-spin 0.8s linear infinite;
+      }
+      @keyframes page-spin { to { transform: rotate(360deg); } }
+    </style>
+    <noscript>
+      <style>
+        #root > [data-seo-snapshot] { display: block; }
+        #root:has(> [data-seo-snapshot]) { position: static; display: block; }
+        #root:has(> [data-seo-snapshot])::before { display: none; }
+      </style>
+    </noscript>
+    <!--
+      Boot guard. If the main bundle (or its CSS) fails to download, which
+      happens when a flaky connection drops mid-download, the spinner above
+      would spin forever. Reload the page automatically (at most twice), and
+      if that doesn't help, or nothing has started after 20 s, show a message
+      with a Reload button. src/main.tsx sets window.__lumacutBooted on start.
+    -->
+    <style>
+      html.boot-failed #root::before { display: none !important; }
+      #boot-fallback {
+        position: fixed; inset: 0; z-index: 2147483647;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 16px; padding: 24px; text-align: center;
+        font: 500 15px/1.5 Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+        color: #334155; background: #f8fafc;
+      }
+      html.dark #boot-fallback { color: #cbd5e1; background: #0a0b14; }
+      #boot-fallback p { margin: 0; max-width: 360px; }
+      #boot-fallback button {
+        cursor: pointer; border: 0; border-radius: 12px; padding: 10px 20px;
+        font: 600 15px/1 Inter, system-ui, sans-serif; color: #fff; background: #6366f1;
+      }
+      #boot-fallback button:hover { background: #4f46e5; }
+    </style>
+    <script>
+      (function () {
+        var KEY = 'lumacut-boot-retry';
+        var settled = false;
+        function booted() { return !!window.__lumacutBooted; }
+        function showFallback() {
+          if (settled || booted()) return;
+          settled = true;
+          document.documentElement.classList.add('boot-failed');
+          var box = document.createElement('div');
+          box.id = 'boot-fallback';
+          box.setAttribute('role', 'alert');
+          box.innerHTML =
+            '<p>The page didn\u2019t finish loading. This is usually a brief connection hiccup.</p>' +
+            '<button type="button">Reload page</button>';
+          box.querySelector('button').onclick = function () { location.reload(); };
+          (document.body || document.documentElement).appendChild(box);
+        }
+        function retry() {
+          if (settled || booted()) return;
+          var n = 0;
+          try {
+            n = Number(sessionStorage.getItem(KEY)) || 0;
+            if (n >= 2) return showFallback();
+            sessionStorage.setItem(KEY, String(n + 1));
+          } catch (e) {
+            return showFallback(); // no storage: never risk a reload loop
+          }
+          settled = true;
+          setTimeout(function () { location.reload(); }, 700 * (n + 1));
+        }
+        // Load errors don't bubble, so listen in the capture phase.
+        window.addEventListener('error', function (e) {
+          var t = e.target;
+          if (!t || !t.tagName) return;
+          var url = t.src || t.href || '';
+          if ((t.tagName === 'SCRIPT' || t.tagName === 'LINK') &&
+              url.indexOf(location.origin + '/assets/') === 0) retry();
+        }, true);
+        setTimeout(showFallback, 20000);
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
