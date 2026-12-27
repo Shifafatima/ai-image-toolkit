@@ -62,7 +62,8 @@ export interface Guide {
     | 'Web performance'
     | 'Selling online'
     | 'Printing & crafts'
-    | 'ID photos';
+    | 'ID photos'
+    | 'Privacy';
   /** Who wrote it (key in authors.ts). One person per guide. */
   author: AuthorId;
   published: string;
@@ -1297,6 +1298,412 @@ export const GUIDES: Guide[] = [
       {
         q: 'Can I print my passport photo at home?',
         a: 'Yes, if you print it on matte or glossy photo-quality paper and it is sharp, with no visible printer dots. Photocopies and scanned photos are not accepted. A 4 × 6 print from a pharmacy photo lab is the cheapest reliable option.',
+      },
+    ],
+  },
+  {
+    slug: 'photo-print-sizes-in-pixels',
+    author: 'shifa',
+    title: 'Photo Print Sizes in Pixels: 4x6, 5x7, 8x10 to 24x36',
+    description:
+      'How many pixels you need for 4x6, 5x7, 8x10, 11x14, 16x20 and poster prints, how large a phone photo can go, and how much of the picture each size cuts off.',
+    h1: 'Photo print sizes in pixels: 4×6, 5×7, 8×10 and larger',
+    intro:
+      'For a sharp print, multiply each side in inches by 300. A 4×6 needs 1200 × 1800 px, a 5×7 needs 1500 × 2100 px and an 8×10 needs 2400 × 3000 px. Large prints seen from further away can use fewer pixels per inch: about 180 is a reasonable middle level. Check the shape too, because most print sizes do not match the shape of a phone or camera photo, so part of the picture is cut off.',
+    category: 'Printing & crafts',
+    published: '2026-12-28',
+    updated: '2026-12-28',
+    sources: [
+      { title: 'Image Resolution Guidelines - Nations Photo Lab', url: 'https://nationsphotolab.com/pages/guide-image-resolution' },
+      { title: 'File Resolution Settings - Full Color', url: 'https://www.fullcolor.com/file-resolution-settings' },
+    ],
+    tool: 'crop-resize',
+    toolLabel: 'Crop a photo to a print size',
+    body: [
+      { type: 'h2', text: 'Print size to pixels chart' },
+      {
+        type: 'p',
+        text: 'The 300 column is the usual target for prints you hold in your hand. The 180 column is a middle level for prints that hang on a wall. Nations Photo Lab, a US print lab, publishes a chart with three levels (125, 180 and 300 pixels per inch), and the figures here follow the same arithmetic.',
+      },
+      {
+        type: 'table',
+        caption: 'Pixels needed for common photo print sizes',
+        head: ['Print (inches)', 'In cm', 'Pixels at 300 PPI', 'Pixels at 180 PPI'],
+        rows: [
+          ['4 × 6', '10.2 × 15.2', '1200 × 1800', '720 × 1080'],
+          ['5 × 7', '12.7 × 17.8', '1500 × 2100', '900 × 1260'],
+          ['8 × 10', '20.3 × 25.4', '2400 × 3000', '1440 × 1800'],
+          ['11 × 14', '27.9 × 35.6', '3300 × 4200', '1980 × 2520'],
+          ['16 × 20', '40.6 × 50.8', '4800 × 6000', '2880 × 3600'],
+          ['20 × 30', '50.8 × 76.2', '6000 × 9000', '3600 × 5400'],
+          ['24 × 36', '61.0 × 91.4', '7200 × 10800', '4320 × 6480'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'For a landscape print, swap the two numbers. For a size that is not listed, multiply each side in inches by 300. If you have centimetres, divide by 2.54 first.',
+      },
+      { type: 'h2', text: 'Do you really need 300 pixels per inch?' },
+      {
+        type: 'p',
+        text: 'Not always. Print labs set their own minimums, and they are lower than 300. Full Color, another US lab, lists 800 × 1200 px as its minimum for a 4×6 and 1600 × 2000 px for an 8×10, which works out at 200 pixels per inch. For a 16×20 it accepts 2000 × 2500 px, or 125 per inch. The figure drops because people stand further back from a big print.',
+      },
+      {
+        type: 'p',
+        text: 'Treat 300 as the point where adding more pixels stops being worth it, not as a pass mark. Below about 125, softness and jagged edges become easy to see, first in text, eyelashes and hair.',
+      },
+      { type: 'h2', text: 'How large can you print a phone photo?' },
+      {
+        type: 'p',
+        text: 'A 12-megapixel phone photo is 4032 × 3024 px. This table shows how many pixels per inch are left after it is cropped to the shape of each print.',
+      },
+      {
+        type: 'table',
+        caption: 'A 4032 × 3024 px phone photo at different print sizes',
+        head: ['Print', 'Pixels per inch', 'What to expect'],
+        rows: [
+          ['8 × 10', '378', 'More than enough'],
+          ['11 × 14', '275', 'Sharp, even up close'],
+          ['16 × 20', '189', 'Good on a wall'],
+          ['20 × 30', '134', 'Fine from across a room, soft up close'],
+          ['24 × 36', '112', 'Below the lowest level in the chart above'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'These numbers assume the original file. A picture saved from a chat app or a social network is usually much smaller, so ask for the original before you order. Digital zoom and heavy cropping also throw pixels away.',
+      },
+      { type: 'h2', text: 'Why prints cut off part of the photo' },
+      {
+        type: 'p',
+        text: 'Most phones take 4:3 photos and most cameras take 3:2. A 4×6 print has the 3:2 shape, but 5×7, 8×10 and 11×14 match neither. The lab either trims the photo to fill the paper or leaves white strips at the sides.',
+      },
+      {
+        type: 'figure',
+        src: '/guides/print-size-crop.svg',
+        alt: 'Diagram of a 3:2 camera photo with the areas trimmed for a 5 by 7 and an 8 by 10 print marked at both ends',
+        caption: 'An 8×10 print loses a sixth of a 3:2 camera photo. Leave space around people so nobody is trimmed.',
+        width: 1200,
+        height: 675,
+      },
+      {
+        type: 'table',
+        caption: 'How much of the photo is trimmed to fill the paper',
+        head: ['Print', 'From a phone photo (4:3)', 'From a camera photo (3:2)'],
+        rows: [
+          ['4 × 6', '11%', 'Nothing'],
+          ['5 × 7', '5%', '7%'],
+          ['8 × 10', '6%', '17%'],
+          ['11 × 14', '5%', '15%'],
+          ['20 × 30 and 24 × 36', '11%', 'Nothing'],
+        ],
+      },
+      { type: 'h2', text: 'How to prepare a photo for printing' },
+      {
+        type: 'ol',
+        items: [
+          'Find the original file and check its size in pixels.',
+          'Open it in Lumacut’s Crop & Resize tool. The photo stays on your device.',
+          'Under Output size, type the pixels from the chart, for example 2400 and 3000 for a portrait 8×10. The crop box locks to that shape.',
+          'Move the box so that faces and hands are not close to the edge. Labs often trim a little more when they cut the paper.',
+          'Download the picture and upload it to the print lab. If the lab shows a low-resolution warning, choose a smaller print.',
+        ],
+      },
+      {
+        type: 'tip',
+        text: 'If your photo has more pixels than the chart asks for, you do not need to shrink it. Crop it to the right shape and let the lab reduce it.',
+      },
+      { type: 'h2', text: 'What if the photo is too small?' },
+      {
+        type: 'p',
+        text: 'Choose a smaller print first. Enlarging a file makes the numbers fit, but it does not bring back detail that the camera never recorded. Our own upscaler resamples and sharpens, which can make edges look smoother on a slightly small photo, but it will not turn a 600 px picture into a sharp poster. Another option is to print it small with a wide white border: a 5×7 image on 8×10 paper often looks better than a stretched 8×10.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What size is an 8×10 photo in pixels?',
+        a: '2400 × 3000 px at 300 pixels per inch. Some labs accept less: Full Color, for example, lists 1600 × 2000 px as its minimum.',
+      },
+      {
+        q: 'What size is a 4×6 photo in pixels?',
+        a: '1200 × 1800 px at 300 pixels per inch, or 1800 × 1200 px for a landscape print.',
+      },
+      {
+        q: 'Can I print an 8×10 from my phone?',
+        a: 'Yes. A 12-megapixel photo leaves about 378 pixels per inch at 8×10, which is more than you need. Use the original file, not a copy from a chat app.',
+      },
+      {
+        q: 'Does changing the DPI number make a photo sharper?',
+        a: 'No. The DPI value in a file is only a label. What matters is how many pixels the photo has and how large you print it.',
+      },
+    ],
+  },
+  {
+    slug: 'remove-location-from-photos',
+    author: 'ehtisham',
+    title: 'How to Remove Location from Photos (iPhone, Android, PC)',
+    description:
+      'Photos can carry the exact place they were taken. How to check for GPS data and remove it on iPhone, Android, Windows and Mac before you share a picture.',
+    h1: 'How to remove the location from a photo before you share it',
+    intro:
+      'If location access is on for your camera, your phone writes the GPS position into every photo. On an iPhone, tap Share, then Options, and turn off Location before you send it. On Windows, open the file’s Properties, then Details, and remove the GPS values. On any device you can also save a new copy with a tool that does not carry the hidden data over. To stop it for new photos, turn off location for the camera.',
+    category: 'Privacy',
+    published: '2026-12-28',
+    updated: '2026-12-28',
+    sources: [
+      { title: 'Manage location metadata in Photos - Apple Support', url: 'https://support.apple.com/guide/personal-safety/manage-location-metadata-in-photos-ips0d7a5df82/web' },
+      { title: 'Manage your photos’ locations - Google Photos Help', url: 'https://support.google.com/photos/answer/6153599' },
+      { title: 'How to remove personal information from pictures on Windows 10 - Windows Central', url: 'https://www.windowscentral.com/how-remove-personal-information-picture-files-windows-10' },
+    ],
+    tool: 'compressor',
+    toolLabel: 'Save a copy without location',
+    body: [
+      { type: 'h2', text: 'What a photo can reveal' },
+      {
+        type: 'p',
+        text: 'Next to the picture itself, a photo file holds a block of details called EXIF or metadata. It usually lists the date and time, the phone or camera model and the exposure settings. If location is on, it also holds the latitude and longitude, often accurate enough to point to a single house.',
+      },
+      {
+        type: 'p',
+        text: 'That is useful in your own photo library, where it lets you search by place. It matters when the file goes to someone you do not know: a photo of something you are selling from home, a picture of your children, or an image posted on a forum.',
+      },
+      {
+        type: 'figure',
+        src: '/guides/photo-location-data.svg',
+        alt: 'Diagram of a photo file that contains the picture plus date, camera and GPS details, next to a new copy that contains only the picture',
+        caption: 'The location sits beside the picture in the same file. A newly saved copy can leave it behind.',
+        width: 1200,
+        height: 675,
+      },
+      { type: 'h2', text: 'How to check whether a photo has a location' },
+      {
+        type: 'ul',
+        items: [
+          'iPhone or iPad: open the photo and swipe up. If a location was saved, you see it on a map.',
+          'Google Photos: open the photo and look at its details. Google also estimates places from landmarks, so a place name does not always mean that the file holds GPS data.',
+          'Windows: right-click the file, choose Properties, open the Details tab and look for a GPS section.',
+          'Mac: open the photo in the Photos app and click the info button.',
+        ],
+      },
+      { type: 'h2', text: 'iPhone: share without the location' },
+      {
+        type: 'ol',
+        items: [
+          'In Photos, select one or more pictures and tap the Share button.',
+          'Tap Options at the top of the share sheet.',
+          'Turn off Location. The sheet then says that the location is not included.',
+          'Send the photos as usual.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'This leaves the location in your own library. To remove it there as well, open the photo’s information, tap Adjust Info, then Adjust Location, and choose No Location. Menu names change a little between iOS versions.',
+      },
+      { type: 'h2', text: 'Android and Google Photos' },
+      {
+        type: 'p',
+        text: 'Google Photos has a limit that surprises many people. You can remove a place that Google estimated or that you typed in yourself, but not one that your camera saved. Google also says that if you download a photo or email it to someone, the original location from your device is still in the file.',
+      },
+      {
+        type: 'p',
+        text: 'So on Android it is safer to make a clean copy before you send the file. Some phone makers, including Samsung, add their own option to remove location in the gallery app. Look in the photo’s details or the share screen.',
+      },
+      { type: 'h2', text: 'Windows and Mac' },
+      {
+        type: 'ol',
+        items: [
+          'On Windows, right-click the photo, choose Properties and open the Details tab.',
+          'Click Remove Properties and Personal Information.',
+          'Choose Remove the following properties from this file, tick the GPS entries and click OK.',
+          'Open Details again to confirm that they are gone. Some people report that Windows cannot clear GPS values on certain files.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'On a Mac, select the pictures in the Photos app and choose Image, then Location, then Hide Location.',
+      },
+      { type: 'h2', text: 'Make a clean copy in your browser' },
+      {
+        type: 'p',
+        text: 'Lumacut’s compressor, converter and crop tools draw your picture again and save it as a new file, so the hidden details are not carried over. We tested this on 28 December 2026 with a JPG that had GPS coordinates in it. We saved it as JPG, PNG and WEBP with the compressor, the converter and the crop tool, and none of the new files contained the EXIF block.',
+      },
+      {
+        type: 'ol',
+        items: [
+          'Open the compressor and add your photo. It is not uploaded to a server.',
+          'Set the quality to about 90% to keep it looking close to the original.',
+          'Download the new file and share that one.',
+        ],
+      },
+      {
+        type: 'tip',
+        text: 'Keep your original. The new copy also loses the date taken and the camera details, which you may want in your own library. Saving again as JPG also costs a little quality.',
+      },
+      {
+        type: 'p',
+        text: 'One limit: iPhone HEIC files open only in browsers that support that format, such as Safari. If yours does not open, use the iPhone share option above.',
+      },
+      { type: 'h2', text: 'Do apps remove the location for you?' },
+      {
+        type: 'p',
+        text: 'Some do and some do not, and it can depend on how you send the picture. An app that shrinks photos often drops the hidden data along the way. Sending the same photo as an email attachment, a document or a shared cloud file normally passes on the original, with everything in it. Do not depend on the app when the place matters.',
+      },
+      { type: 'h2', text: 'Stop saving the location in new photos' },
+      {
+        type: 'ul',
+        items: [
+          'iPhone: Settings, Privacy & Security, Location Services, Camera, then Never.',
+          'Android: open the camera app’s settings and turn off the location option. The name differs by phone, for example Location tags or Save location.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'This does not change photos you have already taken. Also look at the picture itself: a street sign, a school badge or a view from a window can give away a place with no GPS data at all.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Do all photos contain a location?',
+        a: 'No. A photo has GPS data only if the camera could read your position when you took it. Screenshots normally have none, and many standalone cameras have no GPS.',
+      },
+      {
+        q: 'Can I remove the location from many photos at once?',
+        a: 'Yes. On an iPhone, select several photos before you tap Share and Options. In a browser, a batch tool can save new copies of all of them.',
+      },
+      {
+        q: 'Does a screenshot of a photo remove the location?',
+        a: 'Yes, because it is a new picture without the original’s GPS data. It is usually smaller and less sharp than the photo, though.',
+      },
+      {
+        q: 'Does removing the location change how the photo looks?',
+        a: 'Removing only the metadata changes nothing you can see. Saving a new JPG copy compresses it again, which is hard to notice at high quality.',
+      },
+    ],
+  },
+  {
+    slug: 'uk-passport-photo-size-and-rules',
+    author: 'ehtisham',
+    title: 'UK Passport Photo Size: mm, Pixels & Rules (2026)',
+    description:
+      'UK passport photo size for online and paper applications: 600 × 750 px minimum or 45 × 35 mm printed, head height, background, baby photos and editing rules.',
+    h1: 'UK passport photo size and rules: online and printed photos',
+    intro:
+      'For an online UK passport application, the photo must be at least 600 px wide and 750 px tall, and between 50 KB and 10 MB. For a paper form you need two identical prints, 45 mm high by 35 mm wide, with the head 29 to 34 mm high. Both must have been taken in the last month and must not be altered with software. If you use your own device, do not crop the photo: the passport service does that for you.',
+    category: 'ID photos',
+    published: '2026-12-28',
+    updated: '2026-12-28',
+    sources: [
+      { title: 'Get a passport photo: digital photos - GOV.UK', url: 'https://www.gov.uk/photos-for-passports' },
+      { title: 'Get a passport photo: printed photos - GOV.UK', url: 'https://www.gov.uk/photos-for-passports/printed-photos' },
+    ],
+    tool: 'crop-resize',
+    toolLabel: 'Crop a photo for other forms',
+    body: [
+      { type: 'h2', text: 'UK passport photo size at a glance' },
+      {
+        type: 'table',
+        caption: 'UK passport photo requirements, checked on GOV.UK on 28 December 2026',
+        head: ['', 'Online application', 'Paper form'],
+        rows: [
+          ['Size', 'At least 600 × 750 px', '45 mm high × 35 mm wide'],
+          ['File or copies', '50 KB to 10 MB', '2 identical prints'],
+          ['What to include', 'Head, shoulders and upper body (own device)', 'Full head and upper shoulders'],
+          ['Head height', 'No measurement given', '29 to 34 mm, crown to chin'],
+          ['Background', 'Plain and light-coloured', 'Plain cream or light grey'],
+          ['Age of photo', 'Taken in the last month', 'Taken in the last month'],
+          ['Editing', 'Not allowed', 'Not allowed'],
+        ],
+      },
+      {
+        type: 'figure',
+        src: '/guides/uk-passport-photo.svg',
+        alt: 'Diagram of a printed UK passport photo, 45 mm high and 35 mm wide, with the head marked as 29 to 34 mm from crown to chin',
+        caption: 'The printed photo. For an online application, send the whole picture and leave the cropping to the passport service.',
+        width: 1200,
+        height: 675,
+      },
+      { type: 'h2', text: 'Do not edit or crop the photo yourself' },
+      {
+        type: 'p',
+        text: 'GOV.UK says the photo must be “unaltered by computer software”. That rules out filters, skin smoothing, red-eye repair and replacing the background. It includes our own background remover: do not use it for a UK passport photo. If the wall behind you is wrong, take the picture again in front of a better one.',
+      },
+      {
+        type: 'p',
+        text: 'Printed photos have a similar rule. They must not be a cut-down version of a larger picture, so trimming a holiday photo to 45 × 35 mm does not count. Use a photo booth or a shop that prints passport photos.',
+      },
+      { type: 'h2', text: 'Two ways to get a digital photo' },
+      {
+        type: 'ul',
+        items: [
+          'A booth or shop that gives you a photo code. You type the code into the application and the photo is added for you. GOV.UK says these photos are more likely to be approved.',
+          'Your own phone, tablet or camera, during the application. You need someone else to take the picture.',
+        ],
+      },
+      { type: 'h2', text: 'How to take the photo at home' },
+      {
+        type: 'ol',
+        items: [
+          'Stand in front of a plain, light wall. Leave some space behind you so that you do not cast a shadow on it.',
+          'Face a window for even light. Turn off the flash, which causes red eyes and hard shadows.',
+          'Ask the other person to hold the phone level with your eyes and to include your head, shoulders and upper body.',
+          'Look straight at the camera with a plain expression, mouth closed and eyes open.',
+          'Keep hair away from your eyes and take your glasses off if you can.',
+          'Turn off portrait mode, beauty filters and any other effect.',
+          'Take several, pick the sharpest and upload the original file.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Modern phone photos are far larger than 600 × 750 px, so size is rarely the problem. Trouble starts when the picture has been through a chat app, which can shrink it and save it at lower quality. Move the original by cable, email or cloud storage instead.',
+      },
+      { type: 'h2', text: 'Glasses, head coverings and children' },
+      {
+        type: 'ul',
+        items: [
+          'Glasses: leave them off unless you have to wear them. Sunglasses and tinted lenses are not allowed, and frames, glare or shadows must not cover your eyes.',
+          'Head coverings: only for religious or medical reasons, and your face must be uncovered.',
+          'Children under 6 do not have to look straight at the camera or keep a plain expression.',
+          'Babies under one can have their eyes closed. Lay the baby on a plain, light sheet and take the photo from above. You can support the head, but your hand must not show.',
+          'No toys, dummies or other people in the picture.',
+        ],
+      },
+      { type: 'h2', text: 'UK and US passport photos are not the same' },
+      {
+        type: 'p',
+        text: 'A US passport photo is a 2 × 2 inch square (51 × 51 mm) on a white or off-white background, and it can be up to six months old. A UK print is a 45 × 35 mm rectangle on cream or light grey, and it must be less than a month old. One cannot stand in for the other.',
+      },
+      {
+        type: 'cta',
+        text: 'Applying for a US passport or visa instead? The head size and background rules are different.',
+        href: '/guides/us-passport-photo-requirements',
+        label: 'Read the US guide',
+      },
+      { type: 'h2', text: 'When you can crop a 35 × 45 mm photo yourself' },
+      {
+        type: 'p',
+        text: 'Clubs, courses and employers often ask for a “passport-size” photo without the government rules. For those, you can crop your own picture. At 300 pixels per inch, 35 × 45 mm is 413 × 531 px. For a sharper print use 827 × 1063 px, which is the same size at 600 per inch. Type the two numbers under Output size in the crop tool. If the photo is for an official document, read that authority’s rules first.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What size is a UK passport photo in pixels?',
+        a: 'For an online application, at least 600 px wide and 750 px tall, with a file between 50 KB and 10 MB.',
+      },
+      {
+        q: 'What size is a UK passport photo in cm and inches?',
+        a: 'The printed photo is 4.5 cm high and 3.5 cm wide, or about 1.77 × 1.38 inches.',
+      },
+      {
+        q: 'Can I take my own UK passport photo with an iPhone?',
+        a: 'Yes, for an online application. Have someone else take it, include your upper body, and upload it without cropping or editing.',
+      },
+      {
+        q: 'Can I wear glasses in a UK passport photo?',
+        a: 'Only if you have to. They cannot be tinted, and nothing may cover your eyes, including glare or the frames.',
+      },
+      {
+        q: 'Can the background be white?',
+        a: 'Online, GOV.UK asks for a plain light-coloured background. For printed photos it asks for plain cream or light grey, so avoid pure white there.',
       },
     ],
   },

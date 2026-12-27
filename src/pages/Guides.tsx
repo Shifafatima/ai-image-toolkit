@@ -284,7 +284,7 @@ export function GuidePage() {
           ) : null}
           {g.sources?.length ? (
             <a href="#sources" className="hover:underline">
-              Checked against {g.sources.length} official source{g.sources.length > 1 ? 's' : ''}
+              Checked against {g.sources.length} source{g.sources.length > 1 ? 's' : ''}
             </a>
           ) : null}
           <Link to="/about" className="hover:underline">

@@ -12,6 +12,7 @@ export const CHANGELOG: ChangeEntry[] = [
   {
     date: '2026-12-28',
     items: [
+      'Three new guides: photo print sizes in pixels, removing the location from photos, and UK passport photo rules.',
       'Crop & Resize now works with a finger on phones and tablets, and you can type the exact output size.',
       'Every tool page now explains what the tool really does, with file sizes we measured and the cases it handles badly.',
       'Corrections: the upscaler uses resampling and sharpening, not AI, and we no longer say otherwise. We also removed old notes about quality levels and offline use that did not match the tools.',
