@@ -20,9 +20,28 @@ export function CropResize({ width: outW, height: outH, format = 'png' }: ToolPr
   const { images, addFiles, clear } = useImageUpload();
   const source = images[0];
   // A landing page can fix the output size (e.g. 1280×720); the crop is locked to its ratio.
-  const out = outW && outH ? { width: outW, height: outH } : undefined;
-  const [ratio, setRatio] = useState<number | null>(out ? out.width / out.height : null);
+  const fixed = outW && outH ? { width: outW, height: outH } : undefined;
+  const [ratio, setRatio] = useState<number | null>(fixed ? fixed.width / fixed.height : null);
   const [crop, setCrop] = useState<Crop>({ x: 0, y: 0, width: 0, height: 0 });
+  // Optional output size typed by the visitor. One side alone follows the crop's shape.
+  const [size, setSize] = useState({ w: 0, h: 0 });
+  const chooseSize = (w: number, h: number) => {
+    setSize({ w, h });
+    if (w && h) setRatio(w / h);
+  };
+  const chooseRatio = (r: number | null) => {
+    setSize({ w: 0, h: 0 });
+    setRatio(r);
+  };
+  const shape = crop.width && crop.height ? crop.width / crop.height : 1;
+  const out =
+    fixed ??
+    (size.w || size.h
+      ? {
+          width: size.w || Math.max(1, Math.round(size.h * shape)),
+          height: size.h || Math.max(1, Math.round(size.w / shape)),
+        }
+      : undefined);
   const [result, setResult] = useState<ProcessedResult | null>(null);
   const [busy, setBusy] = useState(false);
   const imgRef = useRef<HTMLImageElement>(null);
@@ -72,14 +91,14 @@ export function CropResize({ width: outW, height: outH, format = 'png' }: ToolPr
     return () => window.removeEventListener('resize', handler);
   }, []);
 
-  const startDrag = (mode: string) => (e: React.MouseEvent) => {
+  const startDrag = (mode: string) => (e: React.PointerEvent) => {
     e.preventDefault();
     e.stopPropagation();
     drag.current = { mode, sx: e.clientX, sy: e.clientY, start: { ...crop } };
   };
 
   useEffect(() => {
-    const move = (e: MouseEvent) => {
+    const move = (e: PointerEvent) => {
       if (!drag.current || !source) return;
       const { mode, sx, sy, start } = drag.current;
       const dx = (e.clientX - sx) / scale;
@@ -114,11 +133,14 @@ export function CropResize({ width: outW, height: outH, format = 'png' }: ToolPr
       setCrop({ x, y, width, height });
     };
     const up = () => (drag.current = null);
-    window.addEventListener('mousemove', move);
-    window.addEventListener('mouseup', up);
+    // Pointer events cover mouse, touch and pen.
+    window.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+    window.addEventListener('pointercancel', up);
     return () => {
-      window.removeEventListener('mousemove', move);
-      window.removeEventListener('mouseup', up);
+      window.removeEventListener('pointermove', move);
+      window.removeEventListener('pointerup', up);
+      window.removeEventListener('pointercancel', up);
     };
   }, [scale, ratio, source]);
 
@@ -168,7 +190,7 @@ export function CropResize({ width: outW, height: outH, format = 'png' }: ToolPr
         <ToolGrid>
           <div className="flex flex-col gap-4">
             {/* With a fixed output size the ratio is locked, so ratio pickers would only distort it. */}
-            {!out && (
+            {!fixed && (
               <>
                 <GlassCard>
                   <h3 className="label">Aspect ratio</h3>
@@ -176,7 +198,7 @@ export function CropResize({ width: outW, height: outH, format = 'png' }: ToolPr
                     {ASPECT_PRESETS.map((p) => (
                       <button
                         key={p.label}
-                        onClick={() => setRatio(p.ratio)}
+                        onClick={() => chooseRatio(p.ratio)}
                         className={cn(
                           'rounded-xl border px-3 py-2 text-sm font-semibold transition',
                           ratio === p.ratio
@@ -193,16 +215,43 @@ export function CropResize({ width: outW, height: outH, format = 'png' }: ToolPr
                 <GlassCard>
                   <h3 className="label">Social presets</h3>
                   <div className="flex flex-wrap gap-2">
-                    {SOCIAL_PRESETS.slice(0, 6).map((s) => (
+                    {SOCIAL_PRESETS.map((s) => (
                       <button
                         key={s.label}
-                        onClick={() => setRatio(s.width / s.height)}
+                        onClick={() => chooseSize(s.width, s.height)}
                         className="rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold transition hover:bg-slate-500/5 dark:border-white/10"
                       >
                         {s.label}
                       </button>
                     ))}
                   </div>
+                </GlassCard>
+
+                <GlassCard>
+                  <h3 className="label">Output size (px, optional)</h3>
+                  <div className="grid grid-cols-2 gap-3">
+                    {(['w', 'h'] as const).map((k) => (
+                      <label key={k} className="label">
+                        {k === 'w' ? 'Width' : 'Height'}
+                        <input
+                          type="number"
+                          min={1}
+                          max={10000}
+                          inputMode="numeric"
+                          placeholder="Same as crop"
+                          className="input mt-1"
+                          value={size[k] || ''}
+                          onChange={(e) => {
+                            const v = Math.min(10000, Math.max(0, Math.round(Number(e.target.value) || 0)));
+                            chooseSize(k === 'w' ? v : size.w, k === 'h' ? v : size.h);
+                          }}
+                        />
+                      </label>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
+                    Fill in both to lock the crop to that shape, or one and the other follows.
+                  </p>
                 </GlassCard>
               </>
             )}
@@ -297,14 +346,14 @@ export function CropResize({ width: outW, height: outH, format = 'png' }: ToolPr
               </div>
               {/* Crop box */}
               <div
-                className="absolute cursor-move rounded-sm outline-dashed outline-2 outline-white"
+                className="absolute cursor-move touch-none rounded-sm outline-dashed outline-2 outline-white"
                 style={{
                   left: crop.x * scale,
                   top: crop.y * scale,
                   width: crop.width * scale,
                   height: crop.height * scale,
                 }}
-                onMouseDown={startDrag('move')}
+                onPointerDown={startDrag('move')}
               >
                 {/* Rule-of-thirds */}
                 <div className="pointer-events-none absolute inset-0 grid grid-cols-3 grid-rows-3">
@@ -316,9 +365,11 @@ export function CropResize({ width: outW, height: outH, format = 'png' }: ToolPr
                 {handles.map((h) => (
                   <span
                     key={h}
-                    onMouseDown={startDrag(h)}
+                    onPointerDown={startDrag(h)}
                     className={cn(
-                      'absolute h-3 w-3 rounded-full border-2 border-brand-500 bg-white',
+                      'absolute h-3 w-3 touch-none rounded-full border-2 border-brand-500 bg-white',
+                      // A larger invisible target, so a finger can grab it.
+                      "before:absolute before:-inset-3 before:content-['']",
                       h.includes('n') && '-top-1.5',
                       h.includes('s') && '-bottom-1.5',
                       h.includes('e') && '-right-1.5',

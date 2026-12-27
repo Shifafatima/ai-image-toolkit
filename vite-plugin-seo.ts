@@ -107,6 +107,7 @@ function snapshot(p: PageSeo, body?: string): string {
         ${p.path === '/guides' ? `<ul>${GUIDES.map((g) => `<li><a href="/guides/${g.slug}">${esc(g.h1)}</a>: ${esc(g.description)}</li>`).join('')}</ul>` : ''}
         ${p.path === '/whats-new' ? CHANGELOG.map((e) => `<h2><time datetime="${e.date}">${e.date}</time></h2><ul>${e.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>`).join('') : ''}
         ${steps}
+        ${p.details?.map(blockHtml).join('') ?? ''}
         ${faqs}
         ${(() => { const g = guideLinkFor(p.path); return g ? `<p>Read the guide: <a href="${esc(g.href)}">${esc(g.label)}</a></p>` : ''; })()}
         <nav aria-label="Popular guides and tools"><h2>Popular guides and tools</h2><ul>${popularExcept(p.path).map((l) => `<li><a href="${esc(l.href)}">${esc(l.label)}</a></li>`).join('')}</ul></nav>

@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import type { PageSeo } from '@/seo/content';
+import { pageByPath, type PageSeo } from '@/seo/content';
 import { TOOL_COMPONENTS } from '@/modules/ToolRouter';
 import { ToolHeadingContext } from '@/components/layout/ToolHeading';
 import { SeoContent } from '@/seo/ToolSeoContent';
@@ -16,7 +16,7 @@ export function LandingPage({ page }: { page: PageSeo }) {
         <Tool {...page.preset} />
       </Suspense>
       <AdSlot placement="afterTool" />
-      <SeoContent page={page} toolSlug={page.tool} />
+      <SeoContent page={pageByPath(page.path)} toolSlug={page.tool} />
     </ToolHeadingContext.Provider>
   );
 }

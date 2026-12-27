@@ -16,7 +16,7 @@ export function About() {
         <p>
           Lumacut is a free toolkit of {MODULES.length} image tools: AI background removal,
           crop and resize, compression to an exact file size, format conversion (JPG, PNG, WEBP),
-          AI upscaling, watermarking, batch processing and social-media exports, together with a
+          enlarging, watermarking, batch processing and social-media exports, together with a
           library of <Link className={link} to="/guides">in-depth guides</Link> on getting images
           right.
         </p>

@@ -1,35 +1,8 @@
 import { PageShell } from '@/components/layout/PageShell';
+import { pageByPath } from '@/seo/content';
 
-const QA = [
-  {
-    q: 'Are my images uploaded anywhere?',
-    a: 'No. Every tool runs in your browser. Your files stay on your device from open to export.',
-  },
-  {
-    q: 'Do I need an account?',
-    a: 'No sign-up, no email, no limits on how many images you process.',
-  },
-  {
-    q: 'Is there a file size limit?',
-    a: "Only whatever your device can hold in memory. Very large images may be slower on phones.",
-  },
-  {
-    q: 'Why is the first AI run slow?',
-    a: 'The model file downloads once on first use, then stays cached. Later runs start instantly.',
-  },
-  {
-    q: 'Which formats can I export?',
-    a: 'PNG, JPG and WEBP. Background removal exports transparent PNG by default.',
-  },
-  {
-    q: 'Can I process many images at once?',
-    a: 'Yes. The Batch tool applies an operation across a whole set and gives you one ZIP back.',
-  },
-  {
-    q: 'Does it work offline?',
-    a: 'Once the page and any model you need are cached, the tools keep working without a connection.',
-  },
-];
+/** Same list as the page’s FAQ schema and prerendered HTML. */
+const QA = pageByPath('/faq').faqs ?? [];
 
 export function Faq() {
   return (

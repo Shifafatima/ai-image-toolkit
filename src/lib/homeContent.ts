@@ -11,6 +11,7 @@ import {
   WifiOff,
   type LucideIcon,
 } from 'lucide-react';
+import { HOME_FAQS } from '@/seo/content';
 import type { SceneId } from '@/components/home/showcaseArt';
 
 interface Item {
@@ -83,7 +84,7 @@ export const USE_CASES: UseCase[] = [
   {
     scene: 'pet',
     title: 'Animals & pets',
-    body: 'Fur is the hard case. Switch to Best quality and brush back the whiskers.',
+    body: 'Fur is the hard case. Keep the Clean edge setting and brush back the whiskers.',
     before: '/images/pets-before.png',
     after: '/images/pets-after.png',
   },
@@ -106,7 +107,7 @@ export const FEATURES: Item[] = [
   {
     icon: Cpu,
     title: 'WebGPU when you have it',
-    body: 'The model runs on the GPU where the browser supports it and falls back to WebAssembly everywhere else. Pick Fast, Balanced or Best per image.',
+    body: 'The model runs on the GPU where the browser supports it and falls back to WebAssembly everywhere else. You do not have to choose anything.',
   },
   {
     icon: MousePointerClick,
@@ -115,13 +116,13 @@ export const FEATURES: Item[] = [
   },
   {
     icon: WifiOff,
-    title: 'Works offline after the first run',
-    body: 'The model is cached the first time you use it. After that the tool keeps working on a plane or a bad connection.',
+    title: 'One download, then it is yours',
+    body: 'The AI model is about 87 MB and downloads the first time you use it. Your browser keeps a copy, so the next photo starts without the wait.',
   },
   {
     icon: Layers,
     title: 'Part of a full toolkit',
-    body: 'Crop, compress, convert, upscale, watermark and export social sizes. The cutout goes straight into the next tool.',
+    body: 'Crop, compress, convert, upscale, watermark and export social sizes. Save the cutout and open it in the next tool.',
   },
 ];
 
@@ -132,33 +133,5 @@ export const STATS = [
   { icon: Gauge, label: 'Cost', value: 'Free & unlimited' },
 ];
 
-export const FAQS = [
-  {
-    q: 'Is the background remover really free?',
-    a: 'Yes. There is no account, no credit system and no watermark on the output. All the computation happens on your own machine, so there is no per-image cost to pass on.',
-  },
-  {
-    q: 'Do my images get uploaded anywhere?',
-    a: 'No. The file is read locally with the browser File API and processed in this tab. The only thing downloaded from the network is the AI model itself, once, and it is then cached for reuse.',
-  },
-  {
-    q: 'What image formats can I use?',
-    a: 'JPG, PNG and WEBP go in; PNG and WEBP with real alpha transparency come out. Very large files still work, they simply take longer on slower hardware.',
-  },
-  {
-    q: 'Why is the first run slower than the rest?',
-    a: 'The first run downloads the segmentation model (roughly 44–176 MB depending on the quality you pick) and warms up the inference backend. Every run after that reuses the cached model and starts immediately.',
-  },
-  {
-    q: 'The edge is not perfect on hair or fur. What can I do?',
-    a: 'Switch the mask quality to Best, try the Clean or Sharp edge preset, then open Refine cutout and brush the mask back in where it was cut too far. Fine strands are the hardest case for any automatic tool.',
-  },
-  {
-    q: 'Can I replace the background instead of deleting it?',
-    a: 'Yes. The Background Editor puts a solid colour, gradient, blur or your own image behind the cutout, and exports the composite.',
-  },
-  {
-    q: 'Can I process a whole folder at once?',
-    a: 'Batch Processing takes many images, runs the same operation across all of them and hands back a single ZIP.',
-  },
-];
+/** Same list as the page’s FAQ schema and prerendered HTML. */
+export const FAQS = HOME_FAQS;

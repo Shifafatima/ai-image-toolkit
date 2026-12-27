@@ -61,9 +61,9 @@ export const MODULES: ModuleDef[] = [
   },
   {
     slug: 'upscaler',
-    title: 'AI Upscaler',
+    title: 'Image Upscaler',
     short: 'Upscaler',
-    description: '2x / 4x enhancement with sharpness controls.',
+    description: 'Enlarge a photo 2x or 4x and set how much to sharpen it.',
     icon: Sparkles,
     gradient: 'bg-sky-700',
     group: 'Studio',

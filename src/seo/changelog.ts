@@ -10,6 +10,16 @@ export interface ChangeEntry {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    date: '2026-12-28',
+    items: [
+      'Crop & Resize now works with a finger on phones and tablets, and you can type the exact output size.',
+      'Every tool page now explains what the tool really does, with file sizes we measured and the cases it handles badly.',
+      'Corrections: the upscaler uses resampling and sharpening, not AI, and we no longer say otherwise. We also removed old notes about quality levels and offline use that did not match the tools.',
+      'Batch Processing no longer enlarges pictures that are narrower than the maximum width, and compresses each picture only once.',
+      'WEBP files saved by the compressor, crop and batch tools now keep their transparency.',
+    ],
+  },
+  {
     date: '2026-12-20',
     items: [
       'Rewrote the pages for 20, 50, 100 and 200 KB, PNG to JPG, JPG to PNG and WEBP to JPG, with results we measured in our own tools.',
