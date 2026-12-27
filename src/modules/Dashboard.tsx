@@ -272,7 +272,7 @@ export function Dashboard() {
         <SectionHeading
           eyebrow="The full toolkit"
           title={`${MODULES.length} tools, one tab`}
-          subtitle="Once the background is gone, keep going. The cutout goes straight into the next tool."
+          subtitle="Once the background is gone, keep going. Save the cutout and open it in the next tool."
         />
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_1.25fr]">
           <Reveal>
@@ -386,7 +386,7 @@ export function Dashboard() {
         <SectionHeading
           eyebrow="Your turn"
           title="Tell us how it went"
-          subtitle="This is built and maintained by one person. Feedback shapes what gets fixed next. Tips are welcome, never expected."
+          subtitle="Lumacut is a small independent project. Your feedback shapes what gets fixed next."
         />
         <Reveal>
           <FeedbackSection />

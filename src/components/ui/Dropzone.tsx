@@ -57,7 +57,7 @@ export function Dropzone({
         {label ?? (isDragActive ? 'Drop to upload' : 'Drag & drop or click to upload')}
       </p>
       <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-        {hint ?? (multiple ? 'PNG, JPG or WEBP. You can drop several at once.' : 'PNG, JPG, WEBP up to 30MB')}
+        {hint ?? (multiple ? 'PNG, JPG or WEBP. You can drop several at once.' : 'PNG, JPG or WEBP')}
       </p>
     </div>
   );

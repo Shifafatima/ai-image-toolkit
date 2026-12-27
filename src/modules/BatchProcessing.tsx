@@ -37,8 +37,9 @@ export function BatchProcessing() {
     try {
       for (let i = 0; i < images.length; i++) {
         let src: string | Blob = images[i].url;
-        if (resize) {
-          const r = await resizeImage(src, { width: maxWidth, maintainAspect: true, format });
+        if (resize && images[i].width > maxWidth) {
+          // PNG between steps, so the picture is compressed only once, at the end.
+          const r = await resizeImage(src, { width: maxWidth, maintainAspect: true, format: 'png' });
           src = r.blob;
         }
         if (watermark) {
@@ -49,7 +50,7 @@ export function BatchProcessing() {
             fontSize: 42,
             color: '#ffffff',
             padding: 30,
-          }, format);
+          }, 'png');
           src = w.blob;
         }
         const compressed = await compressImage(src, quality / 100, format);

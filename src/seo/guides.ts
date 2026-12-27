@@ -436,13 +436,13 @@ export const GUIDES: Guide[] = [
       'An AI upscaler enlarges an image by predicting the fine detail a higher-resolution version would probably contain, based on patterns learned from millions of images. It gives far sharper results than ordinary resizing, especially at 2× and 4×, but it invents plausible detail rather than recovering real information, so it cannot reliably restore unreadable text, faces in a crowd or licence plates.',
     category: 'Upscaling',
     published: '2026-12-11',
-    updated: '2026-12-11',
+    updated: '2026-12-28',
     sources: [
       { title: 'Super-resolution imaging - Wikipedia', url: 'https://en.wikipedia.org/wiki/Super-resolution_imaging' },
       { title: 'Image scaling - Wikipedia', url: 'https://en.wikipedia.org/wiki/Image_scaling' },
     ],
     tool: 'upscaler',
-    toolLabel: 'Open the AI Upscaler',
+    toolLabel: 'Open the Image Upscaler',
     body: [
       { type: 'h2', text: 'How ordinary resizing enlarges an image' },
       {
@@ -492,10 +492,10 @@ export const GUIDES: Guide[] = [
         width: 1200,
         height: 675,
       },
-      { type: 'h2', text: 'Privacy' },
+      { type: 'h2', text: 'What our own upscaler does' },
       {
         type: 'p',
-        text: 'Most online upscalers upload your photo to a server. Lumacut runs the upscaling model inside your browser using WebGPU or WebAssembly, so the image stays on your device. The first run downloads the model once; after that it is cached and starts immediately.',
+        text: 'The Lumacut upscaler is not an AI upscaler. It belongs to the first group on this page: it enlarges with smooth resampling and then sharpens the edges. That makes it quick and predictable, it never invents a face or a letter, and the photo stays on your device. It also means it cannot rebuild texture the way a trained model can. For a small photo that has to look detailed at 4×, a dedicated AI upscaler will do more. An earlier version of this page described our tool as running an AI model. That was wrong, and we corrected it on 28 December 2026.',
       },
     ],
   },
@@ -789,7 +789,7 @@ export const GUIDES: Guide[] = [
       'On Letter (8.5 × 11 in) or A4 paper, the maximum Print Then Cut size in Cricut Design Space is 6.75 × 9.25 inches. For a sharp print at that size your image should be about 2025 × 2775 pixels (300 DPI). Upload a PNG with a transparent background, keep “Add bleed” switched on, and print on matte white paper so the machine’s sensor can read the registration marks.',
     category: 'Printing & crafts',
     published: '2026-12-12',
-    updated: '2026-12-12',
+    updated: '2026-12-28',
     tool: 'background-remover',
     toolLabel: 'Make a transparent PNG',
     body: [
@@ -820,7 +820,7 @@ export const GUIDES: Guide[] = [
       { type: 'h2', text: 'What resolution should Print Then Cut images be?' },
       {
         type: 'p',
-        text: 'Aim for 300 DPI at the size you will print: multiply the printed width and height in inches by 300. A 3-inch sticker needs a 900-pixel image. Around 150 DPI is the lowest that still looks acceptable on paper; below that, edges look jagged and text blurs. If your only copy of an image is small, an AI upscaler can enlarge it 2× or 4× with far cleaner edges than simply stretching it in Design Space.',
+        text: 'Aim for 300 DPI at the size you will print: multiply the printed width and height in inches by 300. A 3-inch sticker needs a 900-pixel image. Around 150 DPI is the lowest that still looks acceptable on paper; below that, edges look jagged and text blurs. If your only copy of an image is small, enlarging and sharpening it before you upload gives cleaner edges than stretching it in Design Space, but it will not add detail.',
       },
       {
         type: 'tip',

@@ -153,8 +153,9 @@ export async function resizeImage(
   const canvas = makeCanvas(targetW, targetH);
   const ctx = get2d(canvas);
   const format = opts.format ?? 'png';
-  if (format !== 'png' && opts.background) {
-    ctx.fillStyle = opts.background;
+  // JPG has no transparency: without a fill, see-through areas would turn black.
+  if (format === 'jpeg') {
+    ctx.fillStyle = opts.background ?? '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
   ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
@@ -173,7 +174,7 @@ export async function cropImage(
   const img = await loadImageElement(src);
   const canvas = makeCanvas(out?.width ?? crop.width, out?.height ?? crop.height);
   const ctx = get2d(canvas);
-  if (format !== 'png') {
+  if (format === 'jpeg') {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
   }
@@ -210,7 +211,7 @@ export async function compressImage(
   }
   const canvas = makeCanvas(w, h);
   const ctx = get2d(canvas);
-  if (format !== 'png') {
+  if (format === 'jpeg') {
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, w, h);
   }
@@ -242,7 +243,7 @@ export async function compressToTarget(
   const encode = async (cw: number, ch: number, q: number) => {
     const canvas = makeCanvas(cw, ch);
     const ctx = get2d(canvas);
-    if (format !== 'png') {
+    if (format === 'jpeg') {
       ctx.fillStyle = '#ffffff';
       ctx.fillRect(0, 0, cw, ch);
     }

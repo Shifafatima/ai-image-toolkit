@@ -301,11 +301,11 @@ function sizeLanding(x: SizeSpec): Landing {
     title: x.title,
     description: x.description,
     h1: x.h1,
-    intro: `${x.what} This tool crops your picture to the right shape and saves it at exactly ${x.w} × ${x.h} pixels, so nothing gets cut off or squashed when you upload it. ${x.why} ${LOCAL}`,
+    intro: `${x.what} ${x.why}`,
     steps: [
       'Drop your image into the box above (JPG, PNG or WEBP).',
-      `The crop box is already locked to ${x.w} × ${x.h}. Drag it to choose what stays in the frame.`,
-      `Click “Crop & resize”, check the preview, then download. ${x.tip}`,
+      `The crop box is already locked to the right shape. Drag it to choose what stays in the frame.`,
+      `Press the button to save it at exactly ${x.w} × ${x.h} pixels. ${x.tip}`,
     ],
     faqs: x.faqs,
   };
@@ -344,7 +344,7 @@ const SIZES: SizeSpec[] = [
     faqs: [
       { q: 'What is the best image size for an Instagram post?', a: '1080 × 1350 pixels (4:5 portrait) uses the most screen space in the feed. Square posts are 1080 × 1080 and landscape posts 1080 × 566.' },
       { q: 'Why does Instagram crop my photo?', a: 'Feed posts must fall between 1.91:1 landscape and 4:5 portrait. Anything taller, such as a 9:16 phone photo, is cropped. Resizing to 4:5 first lets you choose the crop.' },
-      { q: 'Will resizing make my photo blurry?', a: 'Not if the original is at least 1080 pixels wide. If it is smaller, run it through the Upscaler first.' },
+      { q: 'Will resizing make my photo blurry?', a: 'Not if the original is at least 1080 pixels wide. A smaller photo is stretched to fit and turns soft, so look for a larger copy first.' },
       { q: 'What size is an Instagram Story?', a: '1080 × 1920 pixels (9:16). There is a separate Story resizer linked below.' },
     ],
   },
@@ -378,7 +378,7 @@ const SIZES: SizeSpec[] = [
     tip: 'Keep the left third simple: your profile photo sits over it on desktop and mobile.',
     faqs: [
       { q: 'What size is a LinkedIn background photo?', a: '1584 × 396 pixels (4:1) for a personal profile, as a JPG or PNG under 8 MB.' },
-      { q: 'Why is my LinkedIn banner blurry?', a: 'The image was smaller than 1584 pixels wide and LinkedIn stretched it. Start from a larger image or upscale it first.' },
+      { q: 'Why is my LinkedIn banner blurry?', a: 'The image was smaller than 1584 pixels wide and LinkedIn stretched it. Start from a larger image.' },
       { q: 'What should I put on a LinkedIn banner?', a: 'A simple background that matches your field, with any text on the right-hand side, away from your profile photo.' },
     ],
   },
@@ -412,7 +412,7 @@ const SIZES: SizeSpec[] = [
     tip: 'Read our Etsy listing photo size guide for thumbnail tips.',
     faqs: [
       { q: 'What is the best Etsy listing photo size?', a: 'Etsy recommends at least 2000 pixels on the shortest side. A 4:3 photo such as 3000 × 2250 crops well into Etsy’s thumbnails.' },
-      { q: 'Will this make a small photo sharper?', a: 'No. Resizing up does not add detail. If your photo is under 2000 pixels on its short side, run it through the Upscaler first.' },
+      { q: 'Will this make a small photo sharper?', a: 'No. Resizing up does not add detail. If your photo is under 2000 pixels on its short side, take it again or find the full-size original.' },
       { q: 'Should I use a white background?', a: 'Etsy does not require one, but a clean background makes thumbnails easier to read. The Product Photo White Background tool does it in one click.' },
     ],
   },
@@ -446,17 +446,17 @@ const LANDINGS_RAW: Landing[] = [
     tool: 'background-remover',
     preset: {},
     title: 'Remove Background from Logo: Free Transparent PNG Maker',
-    description: 'Make your logo background transparent in seconds. Removes white, colored or photo backgrounds and keeps text and thin lines. Free PNG, no upload, no watermark.',
+    description: 'Make your logo background transparent in seconds. Removes white, colored or photo backgrounds, with a brush to fix small letters. Free PNG, no upload, no watermark.',
     h1: 'Remove Background from Logo',
-    intro: `Turn a logo on a white or coloured background into a transparent PNG you can place on any website, slide deck, video or T-shirt mock-up. The AI detects the logo shape, including text and thin lines. ${LOCAL}`,
+    intro: `Turn a logo on a white or coloured background into a transparent PNG you can place on any website, slide deck, video or T-shirt mock-up. The AI finds the shape of the logo, and you can repair small letters by hand if it misses any. ${LOCAL}`,
     steps: [
       'Drop your logo (JPG, PNG or WEBP) into the box above. Use the largest version you have.',
-      'The AI removes the background automatically in a few seconds.',
+      'Choose the Sharp edge setting and press Remove background.',
       'Touch up any edges with the brush if needed, then download a transparent PNG.',
     ],
     faqs: [
-      { q: 'How do I make my logo background transparent?', a: 'Upload the logo above. The background is removed automatically and you can download a transparent PNG immediately.' },
-      { q: 'What resolution should the logo be?', a: 'Use the largest file you have, at least 1000 px wide. Small, blurry logos give soft edges; run them through the Upscaler first.' },
+      { q: 'How do I make my logo background transparent?', a: 'Upload the logo above. Press Remove background, check the edges, and download the transparent PNG.' },
+      { q: 'What resolution should the logo be?', a: 'Use the largest file you have, at least 1000 px wide. Small, blurry logos give soft edges, and enlarging them first does not help much.' },
       { q: 'Which format keeps transparency?', a: 'PNG or WEBP. JPG does not support transparency and will fill the background with white.' },
     ],
   },
@@ -470,13 +470,13 @@ const LANDINGS_RAW: Landing[] = [
     intro: `Sign a sheet of white paper, take a photo, and this tool turns it into a transparent PNG signature you can insert into PDFs, Word documents, emails and contracts. Because a signature is sensitive, processing happens only on your device. ${LOCAL}`,
     steps: [
       'Sign on plain white paper with a dark pen and photograph it in good light.',
-      'Drop the photo above: the paper background is removed automatically.',
+      'Drop the photo above and press Remove background.',
       'Download the transparent PNG and insert it into your document.',
     ],
     faqs: [
       { q: 'Is it safe to upload my signature?', a: 'Nothing is uploaded. The signature is processed inside your browser and never sent to any server.' },
       { q: 'How do I get the cleanest result?', a: 'Use a thick black or blue pen, even lighting and no shadows. Crop close to the signature before or after removal.' },
-      { q: 'My form needs the signature under 20 KB.', a: 'After removing the background, open “Compress image to 20KB” and pick PNG or WEBP to keep it small.' },
+      { q: 'My form needs the signature under 20 KB.', a: 'After removing the background, crop close to the ink, then open “Compress image to 20KB” and pick PNG or WEBP. Both keep the transparency. JPG turns it white.' },
     ],
   },
   {
@@ -486,10 +486,10 @@ const LANDINGS_RAW: Landing[] = [
     title: 'Product Photo White Background: Amazon & Shopify Ready',
     description: 'Put any product photo on a pure white background (#FFFFFF) for Amazon, eBay, Etsy and Shopify listings. Cut out with AI, free, no upload.',
     h1: 'Product Photo White Background',
-    intro: `Marketplaces such as Amazon require the main product image on a pure white background (RGB 255,255,255). This tool cuts the product out with AI and places it on clean white automatically, no studio or Photoshop needed. ${LOCAL}`,
+    intro: `Marketplaces such as Amazon require the main product image on a pure white background (RGB 255,255,255). This tool cuts the product out with AI and lets you place it on clean white in one click, no studio or Photoshop needed. ${LOCAL}`,
     steps: [
       'Drop your product photo above. Any background works.',
-      'The AI cuts out the product and places it on pure white (#FFFFFF).',
+      'Wait for the AI to cut out the product, then press Apply background. White (#FFFFFF) is already chosen.',
       'Download as JPG for marketplace listings, or pick another colour or gradient.',
     ],
     faqs: [

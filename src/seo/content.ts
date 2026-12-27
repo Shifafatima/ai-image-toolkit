@@ -14,7 +14,8 @@
 
 import { LANDINGS, REDIRECTS } from './landings';
 import { authorOf } from './authors';
-import { GUIDES, guideText, type Guide } from './guides';
+import { GUIDES, guideText, type Block, type Guide } from './guides';
+import { PAGE_DETAILS } from './toolDetails';
 
 export { LANDINGS, REDIRECTS, GUIDES };
 
@@ -44,6 +45,8 @@ export interface PageSeo {
   intro: string;
   steps?: string[];
   faqs?: Faq[];
+  /** Tool and size pages: the longer hand-written part (see toolDetails.ts). */
+  details?: Block[];
   priority: number;
   changefreq: 'daily' | 'weekly' | 'monthly' | 'yearly';
   /** 'tool' pages get SoftwareApplication + HowTo schema; 'article' pages get Article schema. */
@@ -97,25 +100,25 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
       },
       {
         q: 'Why is the first run slower?',
-        a: 'The first run downloads the segmentation model (about 44–176 MB depending on quality). Later runs reuse the cached model and start immediately.',
+        a: 'The first run downloads the AI model, about 87 MB, and prepares it for your device. The browser keeps a copy, so later runs skip the download.',
       },
     ],
   },
   'crop-resize': {
     title: 'Crop & Resize Image Online Free: Custom Size & Aspect Ratio',
     description:
-      'Crop and resize images online for free. Free-form crop, preset aspect ratios (1:1, 16:9, 4:5), social media sizes and exact pixel dimensions. No upload.',
+      'Crop and resize images online for free. Free-form crop, preset aspect ratios (1:1, 16:9, 2:3), social media sizes and exact pixel dimensions. No upload.',
     h1: 'Crop & Resize Image',
     intro: `The Lumacut Crop & Resize Studio crops images freely or to a fixed aspect ratio and resizes them to exact pixel dimensions or social-media presets. ${PRIVACY_LINE}`,
     steps: [
       'Upload a JPG, PNG or WEBP image.',
-      'Pick a ratio preset (1:1, 4:5, 16:9…) or drag the crop box freely, and set a target width and height.',
+      'Pick a shape such as 1:1 or 16:9, or drag the crop box freely. If you need an exact size, type the output width and height.',
       'Export the cropped, resized image as PNG, JPG or WEBP.',
     ],
     faqs: [
       {
         q: 'Can I resize to an exact pixel size?',
-        a: 'Yes. Enter a custom width and height, or choose a preset size for Instagram, YouTube, LinkedIn and other platforms.',
+        a: 'Yes. Type the output width and height, up to 10,000 pixels a side, or press a preset for Instagram, YouTube, LinkedIn and other platforms.',
       },
       {
         q: 'Does cropping reduce image quality?',
@@ -176,7 +179,7 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
       },
       {
         q: 'Can I convert many images at once?',
-        a: 'Yes. Drop multiple files and they are all converted to the selected format.',
+        a: 'Yes, up to 50 at a time. They are all converted to the format you picked, and you can save them as one ZIP.',
       },
     ],
   },
@@ -194,7 +197,11 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     faqs: [
       {
         q: 'How large can the output be?',
-        a: 'Up to 4× the original width and height. Very large outputs depend on your device’s memory.',
+        a: 'Up to 4× the original width and height. Very large outputs depend on your device’s memory, and phones reach their limit sooner than computers.',
+      },
+      {
+        q: 'Does the upscaler use AI?',
+        a: 'No. It uses high-quality resampling and sharpening, so it does not add detail that was not in your photo. The Background Remover and Background Editor are the tools here that run an AI model.',
       },
     ],
   },
@@ -213,6 +220,10 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
       {
         q: 'Can I add a white background for product photos?',
         a: 'Yes. Pick a solid white colour, useful for marketplace listings such as Amazon, Etsy or Shopify.',
+      },
+      {
+        q: 'Can I keep my own background and only blur it?',
+        a: 'Yes. Choose Blur and set the strength from 2 to 40 pixels. The subject stays sharp and the original scene behind it goes soft.',
       },
     ],
   },
@@ -239,16 +250,16 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     description:
       'Bulk resize, compress and convert many images at once, then download a single ZIP. Free batch image processor that runs entirely in your browser.',
     h1: 'Batch Image Processing',
-    intro: `Lumacut Batch Processing applies the same operation (resize, compress or convert) to many images at once and returns a single ZIP file. ${PRIVACY_LINE}`,
+    intro: `Lumacut Batch Processing resizes, watermarks, compresses and converts up to 50 images with one set of settings and returns a single ZIP file. ${PRIVACY_LINE}`,
     steps: [
       'Drop a set of images.',
-      'Choose the operation and output format (JPG, WEBP or PNG).',
+      'Choose the output format and quality, and switch on a maximum width or a text watermark if you want one.',
       'Run the batch and download everything as one ZIP.',
     ],
     faqs: [
       {
         q: 'How many images can I process at once?',
-        a: 'There is no fixed limit; it depends on your device’s memory and speed.',
+        a: 'Up to 50. On a phone or an older computer, smaller sets of about ten are safer, because all the results are held in memory until the ZIP is ready.',
       },
     ],
   },
@@ -260,8 +271,8 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
     intro: `The Lumacut Social Media Toolkit exports one image at the correct dimensions for each major platform, including Instagram posts and stories, Facebook, X (Twitter), LinkedIn and YouTube thumbnails. ${PRIVACY_LINE}`,
     steps: [
       'Upload one image.',
-      'Select the platforms and formats you need.',
-      'Download every size individually or as a ZIP.',
+      'All eight sizes are made for you. Check each preview, because every one is cropped from the centre.',
+      'Download the sizes you need one by one, or all of them as a ZIP.',
     ],
     faqs: [
       {
@@ -279,19 +290,31 @@ export const TOOL_SEO: Record<string, Omit<PageSeo, 'path' | 'priority' | 'chang
 export const HOME_FAQS: Faq[] = [
   {
     q: 'Is Lumacut really free?',
-    a: 'Yes. There is no account, credit system or watermark. All computation happens on your own device, so there is no per-image cost.',
+    a: 'Yes. There is no account, no credit system and no watermark on the output. The work is done by your own device, so there is no per-image cost to pass on. Advertising pays for the site.',
   },
   {
     q: 'Do my images get uploaded anywhere?',
-    a: 'No. Files are read locally with the browser File API and processed in the tab. Only the AI model is downloaded once and cached.',
+    a: 'No. The browser reads the file and works on it in this tab. The AI model travels the other way: it is downloaded to you once, and then kept by your browser.',
   },
   {
     q: 'What image formats are supported?',
     a: 'JPG, PNG and WEBP input; PNG, JPG and WEBP output, with real alpha transparency for PNG and WEBP.',
   },
   {
-    q: 'Does it work offline?',
-    a: 'Once the page and any model you need are cached, the tools keep working without an internet connection.',
+    q: 'Why is the first run slower than the rest?',
+    a: 'The first run downloads the AI model, about 87 MB, and prepares it for your device. After that the browser reuses its copy.',
+  },
+  {
+    q: 'The edge is not perfect on hair or fur. What can I do?',
+    a: 'Use the Clean edge setting, then open Refine cutout and paint the missing strands back with the Restore brush. Fine strands are the hardest case for any automatic tool.',
+  },
+  {
+    q: 'Can I replace the background instead of deleting it?',
+    a: 'Yes. The Background Editor puts a solid colour, a gradient, a blur or your own image behind the cutout.',
+  },
+  {
+    q: 'Can I process many images at once?',
+    a: 'Batch Processing resizes, watermarks, compresses and converts up to 50 images and hands back one ZIP. Background removal works on one image at a time.',
   },
 ];
 
@@ -323,12 +346,13 @@ export const PAGES: PageSeo[] = [
     ([slug, t]): PageSeo => ({
       ...t,
       path: `/tool/${slug}`,
+      details: PAGE_DETAILS[`/tool/${slug}`],
       kind: 'tool',
       priority: slug === 'background-remover' ? 0.95 : 0.8,
       changefreq: 'monthly',
     }),
   ),
-  ...LANDINGS,
+  ...LANDINGS.map((l): PageSeo => ({ ...l, details: PAGE_DETAILS[l.path] })),
   {
     path: '/guides',
     kind: 'page',
@@ -373,17 +397,22 @@ export const PAGES: PageSeo[] = [
     changefreq: 'monthly',
     title: 'FAQ: Free Online Image Tools',
     description:
-      'Answers about Lumacut: privacy, file formats, limits, offline use, batch processing and why the first AI run is slower.',
+      'Answers about Lumacut: privacy, which tools use AI, file formats, HEIC photos, limits, offline use and commercial use.',
     h1: 'Frequently asked questions',
     intro: 'Quick answers to the most common questions about Lumacut.',
     faqs: [
       { q: 'Are my images uploaded anywhere?', a: 'No. Every tool runs in your browser. Your files stay on your device from open to export.' },
-      { q: 'Do I need an account?', a: 'No sign-up, no email, no limits on how many images you process.' },
-      { q: 'Is there a file size limit?', a: 'Only whatever your device can hold in memory. Very large images may be slower on phones.' },
-      { q: 'Why is the first AI run slow?', a: 'The model file downloads once on first use, then stays cached. Later runs start instantly.' },
-      { q: 'Which formats can I export?', a: 'PNG, JPG and WEBP. Background removal exports transparent PNG by default.' },
-      { q: 'Can I process many images at once?', a: 'Yes. The Batch tool applies an operation across a whole set and gives you one ZIP back.' },
-      { q: 'Does it work offline?', a: 'Once the page and any model you need are cached, the tools keep working without a connection.' },
+      { q: 'Do I need an account?', a: 'No. There is no sign-up and no daily limit. Open a tool and start.' },
+      { q: 'Is there a file size limit?', a: 'We do not set one. The limit is the memory of your device, so a very large photo that opens on a computer may fail on a phone. If that happens, make it smaller in Crop & Resize first.' },
+      { q: 'Why is the first AI run slow?', a: 'Background removal needs an AI model of about 87 MB. It downloads on first use, and your browser keeps a copy for next time. Clearing your browsing data removes it.' },
+      { q: 'Which formats can I export?', a: 'PNG, JPG and WEBP. A cutout with a clear background can be saved as PNG or WEBP, because JPG cannot store transparency.' },
+      { q: 'Can I process many images at once?', a: 'Yes, up to 50 in Batch Processing or the Converter, saved as one ZIP. Background removal is one image at a time.' },
+      { q: 'Does it work offline?', a: 'Not fully. You need a connection to open a page. Once a tool is open and its AI model has loaded, the work itself is done on your device.' },
+      { q: 'Which tools use AI?', a: 'The Background Remover and the Background Editor. Both use a model called ISNet to find the subject. Cropping, compressing, converting, enlarging and watermarking are ordinary image processing.' },
+      { q: 'Can I open iPhone HEIC photos?', a: 'Only if your browser can read HEIC, which Safari usually can and Chrome usually cannot. Otherwise, set the iPhone camera to “Most Compatible” in Settings, Camera, Formats, or share the photo as a JPG first.' },
+      { q: 'Does it remove the location from my photos?', a: 'Yes. Pictures saved here are newly encoded, and the hidden camera details, such as the date and the GPS position, are not copied to the new file. Your original is not changed.' },
+      { q: 'May I use the results commercially?', a: 'Yes, as far as we are concerned. We claim no rights over your pictures. You still need the right to use the photo you started from.' },
+      { q: 'A tool failed or gave a poor result. What now?', a: 'Reload the page and try a smaller version of the photo. If it still fails, write to us from the Contact page and say which tool, browser and device you used.' },
     ],
   },
   {

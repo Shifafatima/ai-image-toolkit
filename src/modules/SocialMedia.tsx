@@ -32,6 +32,8 @@ async function renderPreset(src: string, preset: SocialPreset): Promise<Processe
   let dh = preset.height;
   if (ir > cr) dw = preset.height * ir;
   else dh = preset.width / ir;
+  ctx.fillStyle = '#ffffff'; // JPG has no transparency
+  ctx.fillRect(0, 0, preset.width, preset.height);
   ctx.drawImage(img, (preset.width - dw) / 2, (preset.height - dh) / 2, dw, dh);
   const blob = await canvasToBlob(canvas, 'jpeg', 0.92);
   const res = await blobToResult(blob, preset.width, preset.height, 'jpeg', preset.label.replace(/\s+/g, '-').toLowerCase());

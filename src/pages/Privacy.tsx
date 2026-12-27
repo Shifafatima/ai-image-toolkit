@@ -102,8 +102,8 @@ export function Privacy() {
 
       <Section heading="AI model downloads">
         <p>
-          AI features (background removal, upscaling) fetch a model file from a public CDN the
-          first time you use them. That request carries nothing about your images: it is a plain
+          Background removal downloads an AI model file from this website the first time you use
+          it. That request carries nothing about your images: it is a plain
           static file download.
         </p>
       </Section>
