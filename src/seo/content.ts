@@ -467,7 +467,7 @@ export function jsonLd(p: PageSeo, siteUrl: string): Record<string, unknown> {
     '@id': absUrl(siteUrl, '/#org'),
     name: SITE.name,
     url: absUrl(siteUrl, '/'),
-    logo: absUrl(siteUrl, '/favicon.svg'),
+    logo: absUrl(siteUrl, '/lumacut-icon-512.png'),
   };
   const website = {
     '@type': 'WebSite',
