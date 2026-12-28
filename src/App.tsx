@@ -1,25 +1,29 @@
-import { Navigate, Routes, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import { DashboardLayout } from './components/layout/DashboardLayout';
 import { Dashboard } from './modules/Dashboard';
-import { Tools } from './modules/Tools';
-import { ToolRouter } from './modules/ToolRouter';
-import { About } from './pages/About';
-import { Contact } from './pages/Contact';
-import { Faq } from './pages/Faq';
-import { HowItWorks } from './pages/HowItWorks';
-import { Privacy } from './pages/Privacy';
-import { Terms } from './pages/Terms';
-import { WhatsNew } from './pages/WhatsNew';
-import { NotFound } from './pages/NotFound';
 import { useTheme } from './hooks/useTheme';
+import { useLinkPreload } from './hooks/useLinkPreload';
+import { lazyWithRetry } from './lib/lazyWithRetry';
+import { load } from './routes';
 import { Seo } from './seo/Seo';
-import { LANDINGS, REDIRECTS } from './seo/content';
-import { LandingPage } from './pages/LandingPage';
-import { GuidePage, Guides } from './pages/Guides';
+
+const Tools = lazyWithRetry(() => load.tools().then((m) => ({ default: m.Tools })));
+const ToolRouter = lazyWithRetry(() => load.tool().then((m) => ({ default: m.ToolRouter })));
+const Guides = lazyWithRetry(() => load.guides().then((m) => ({ default: m.Guides })));
+const GuidePage = lazyWithRetry(() => load.guides().then((m) => ({ default: m.GuidePage })));
+const About = lazyWithRetry(() => load.about().then((m) => ({ default: m.About })));
+const Contact = lazyWithRetry(() => load.contact().then((m) => ({ default: m.Contact })));
+const Faq = lazyWithRetry(() => load.faq().then((m) => ({ default: m.Faq })));
+const HowItWorks = lazyWithRetry(() => load.howItWorks().then((m) => ({ default: m.HowItWorks })));
+const Privacy = lazyWithRetry(() => load.privacy().then((m) => ({ default: m.Privacy })));
+const Terms = lazyWithRetry(() => load.terms().then((m) => ({ default: m.Terms })));
+const WhatsNew = lazyWithRetry(() => load.whatsNew().then((m) => ({ default: m.WhatsNew })));
+const LandingRoute = lazyWithRetry(() => load.landing().then((m) => ({ default: m.LandingRoute })));
 
 export default function App() {
   const { theme } = useTheme();
+  useLinkPreload();
   return (
     <>
       <Routes>
@@ -36,13 +40,8 @@ export default function App() {
           <Route path="/privacy" element={<Privacy />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/whats-new" element={<WhatsNew />} />
-          {LANDINGS.map((p) => (
-            <Route key={p.path} path={p.path} element={<LandingPage page={p} />} />
-          ))}
-          {Object.entries(REDIRECTS).map(([from, to]) => (
-            <Route key={from} path={from} element={<Navigate to={to} replace />} />
-          ))}
-          <Route path="*" element={<NotFound />} />
+          {/* Landing pages, redirects from old links, and the not-found page. */}
+          <Route path="*" element={<LandingRoute />} />
         </Route>
       </Routes>
       <Seo />

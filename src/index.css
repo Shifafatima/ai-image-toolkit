@@ -199,6 +199,44 @@ input[type='range'] {
   }
 }
 
+/* Entrance animations, in CSS so no animation library has to load.
+   .fade-up runs only after the first in-site navigation (html.navigated, set in
+   DashboardLayout): the page someone lands on is shown at once. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+.navigated .fade-up {
+  animation: fade-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.pop-in {
+  animation: fade-up 0.18s ease-out backwards;
+}
+/* Home sections rise as they scroll in. Browsers without scroll-driven
+   animations simply show them. */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal linear backwards;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+}
+@keyframes reveal {
+  /* Movement only: text is never dimmed, whatever captures the page. */
+  from {
+    transform: translateY(18px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navigated .fade-up,
+  .pop-in,
+  .reveal {
+    animation: none;
+  }
+}
+
 /* Processing overlay (components/ui/ProcessingOverlay.tsx): a glowing bar that
    sweeps down the whole image and back up while a tool is working. Kept here
    rather than in tailwind.config so it never depends on a config reload. */

@@ -1,12 +1,9 @@
-import { motion } from 'framer-motion';
-
 export function ProgressBar({ value }: { value: number }) {
   return (
     <div className="h-2 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
-      <motion.div
-        className="h-full rounded-full bg-brand-600"
-        animate={{ width: `${Math.max(0, Math.min(100, value))}%` }}
-        transition={{ ease: 'easeOut', duration: 0.3 }}
+      <div
+        className="h-full rounded-full bg-brand-600 transition-[width] duration-300 ease-out"
+        style={{ width: `${Math.max(0, Math.min(100, value))}%` }}
       />
     </div>
   );

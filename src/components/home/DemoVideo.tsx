@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type RefObject } from 'react';
 import { Download, Sparkles, UploadCloud } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
@@ -16,8 +16,8 @@ const VIDEO_SRC: string | null = null; // e.g. '/demo/background-removal.mp4'
  * the same shot, so the cutout sits pixel-exact on top of the original — that
  * alignment is what makes the wipe read as the background being erased.
  */
-const PHOTO_SRC = '/demo/hero-before.jpg';
-const CUTOUT_SRC = '/demo/hero-after.png';
+const PHOTO_SRC = '/demo/hero-before.webp';
+const CUTOUT_SRC = '/demo/hero-after.webp';
 
 const DURATION = 11_000;
 
@@ -28,6 +28,9 @@ const PHASES = [
   { id: 'cut', label: 'Erasing the background', from: 0.42, to: 0.78, icon: Sparkles },
   { id: 'export', label: 'Transparent PNG ready', from: 0.78, to: 1, icon: Download },
 ] as const;
+
+/** Start with the photo in place, so the prerendered page shows it at once. */
+const START = 0.14;
 
 const clamp01 = (n: number) => Math.max(0, Math.min(1, n));
 /** Progress through one phase, 0 before it starts and 1 after it ends. */
@@ -54,11 +57,19 @@ export function DemoVideo() {
   );
 }
 
-/** Drives the looping 0→1 timeline the animation reads from. */
-function useTimeline() {
-  const [t, setT] = useState(0);
+/** Drives the looping 0→1 timeline, paused while `ref` is off screen. */
+function useTimeline(ref: RefObject<HTMLElement>) {
+  const [t, setT] = useState(START);
   const [playing, setPlaying] = useState(true);
-  const tRef = useRef(0);
+  const [onScreen, setOnScreen] = useState(true);
+  const tRef = useRef(START);
+
+  useEffect(() => {
+    if (!ref.current || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(([e]) => setOnScreen(e.isIntersecting));
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [ref]);
 
   // Respect reduced-motion: hold the finished frame instead of looping.
   useEffect(() => {
@@ -71,7 +82,7 @@ function useTimeline() {
   }, []);
 
   useEffect(() => {
-    if (!playing) return;
+    if (!playing || !onScreen) return;
     let raf = 0;
     let last = performance.now();
     const tick = (now: number) => {
@@ -86,7 +97,7 @@ function useTimeline() {
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [playing]);
+  }, [playing, onScreen]);
 
   return t;
 }
@@ -97,7 +108,8 @@ function useTimeline() {
  * is missing, so the section is never empty.
  */
 function AnimatedDemo() {
-  const t = useTimeline();
+  const frame = useRef<HTMLDivElement>(null);
+  const t = useTimeline(frame);
   const [hasPhotos, setHasPhotos] = useState(true);
 
   // Preload both frames up front. The wipe reveals the cutout mid-animation, so
@@ -131,7 +143,7 @@ function AnimatedDemo() {
   const PhaseIcon = phase.icon;
 
   return (
-    <div className="glass overflow-hidden p-2">
+    <div ref={frame} className="glass overflow-hidden p-2">
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-white">
         {/* Transparency checkerboard, uncovered only where the background has
             actually been erased. Before the wipe starts the frame is plain

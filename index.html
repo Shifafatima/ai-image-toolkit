@@ -37,12 +37,26 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fonts must not hold up the first paint: text shows in a system font until they arrive. -->
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
       rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
     <!--
-      First-paint loader. vite-plugin-seo.ts prerenders a plain-text snapshot of
+      First-paint loader. The home page is prerendered in full
+      (#root[data-prerendered]) and shows without waiting, so there the spinner
+      is a small badge at the bottom until the page's code is ready. The same
+      badge shows while a clicked page loads (html.page-loading, set in
+      src/hooks/useLinkPreload.ts).
+      vite-plugin-seo.ts prerenders a plain-text snapshot of
       each page inside the root div for crawlers. Until the React bundle loads
       that text would flash on screen unstyled, so hide it and show a spinner
       instead. React replaces the snapshot on mount, which removes the spinner.
@@ -80,6 +94,26 @@
         border-radius: 50%;
         animation: page-spin 0.8s linear infinite;
       }
+      html:not(.app-ready) #root[data-prerendered]::after,
+      html.page-loading #root::after {
+        content: '';
+        box-sizing: border-box;
+        position: fixed;
+        left: 50%;
+        bottom: 24px;
+        z-index: 60;
+        width: 40px;
+        height: 40px;
+        margin-left: -20px;
+        border: 3px solid rgba(99, 102, 241, 0.2);
+        border-top-color: #6366f1;
+        border-radius: 50%;
+        background: var(--loader-bg, #fff);
+        box-shadow: 0 4px 16px rgba(2, 6, 23, 0.25);
+        pointer-events: none;
+        animation: page-spin 0.8s linear infinite;
+      }
+      html.dark { --loader-bg: #14162a; }
       @keyframes page-spin { to { transform: rotate(360deg); } }
     </style>
     <noscript>
@@ -87,6 +121,7 @@
         #root > [data-seo-snapshot] { display: block; }
         #root:has(> [data-seo-snapshot]) { position: static; display: block; }
         #root:has(> [data-seo-snapshot])::before { display: none; }
+        #root::after { display: none !important; }
       </style>
     </noscript>
     <!--
@@ -97,7 +132,8 @@
       with a Reload button. src/main.tsx sets window.__lumacutBooted on start.
     -->
     <style>
-      html.boot-failed #root::before { display: none !important; }
+      html.boot-failed #root::before,
+      html.boot-failed #root::after { display: none !important; }
       #boot-fallback {
         position: fixed; inset: 0; z-index: 2147483647;
         display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -118,8 +154,14 @@
         var KEY = 'lumacut-boot-retry';
         var settled = false;
         function booted() { return !!window.__lumacutBooted; }
-        function showFallback() {
+        function showFallback(late) {
           if (settled || booted()) return;
+          // The home page can be read before its code arrives: don't cover it,
+          // just stop the spinner.
+          if (late === true && document.querySelector('#root[data-prerendered]')) {
+            document.documentElement.classList.add('app-ready');
+            return;
+          }
           settled = true;
           document.documentElement.classList.add('boot-failed');
           var box = document.createElement('div');
@@ -152,7 +194,7 @@
           if ((t.tagName === 'SCRIPT' || t.tagName === 'LINK') &&
               url.indexOf(location.origin + '/assets/') === 0) retry();
         }, true);
-        setTimeout(showFallback, 20000);
+        setTimeout(function () { showFallback(true); }, 20000);
       })();
     </script>
   </head>

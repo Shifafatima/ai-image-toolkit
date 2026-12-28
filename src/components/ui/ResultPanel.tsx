@@ -1,5 +1,4 @@
 import { Download, RefreshCw } from 'lucide-react';
-import { motion } from 'framer-motion';
 import { Button } from './Button';
 import { formatBytes, convertImage, formatLabel } from '@/lib/image';
 import { downloadResult } from '@/lib/download';
@@ -77,11 +76,7 @@ export function ResultPanel({
   };
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.97 }}
-      animate={{ opacity: 1, scale: 1 }}
-      className="flex flex-col gap-4"
-    >
+    <div className="pop-in flex flex-col gap-4">
       {!compact && (
         <>
           <div
@@ -124,6 +119,6 @@ export function ResultPanel({
           </Button>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }

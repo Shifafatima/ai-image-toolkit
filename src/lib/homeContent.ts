@@ -11,7 +11,7 @@ import {
   WifiOff,
   type LucideIcon,
 } from 'lucide-react';
-import { HOME_FAQS } from '@/seo/content';
+import { HOME_FAQS } from '@/seo/homeFaqs';
 import type { SceneId } from '@/components/home/showcaseArt';
 
 interface Item {
@@ -64,36 +64,36 @@ export const USE_CASES: UseCase[] = [
     title: 'People & portraits',
     body: 'Headshots for a CV, a team page or an ID photo. Hair and shoulders keep a natural edge instead of the cardboard cut-out look, and the refine brush is there for the strands the model misses.',
     wide: true,
-    before: '/images/person-before.png',
-    after: '/images/person-after.png',
+    before: '/images/person-before.webp',
+    after: '/images/person-after.webp',
   },
   {
     scene: 'product',
     title: 'Products & e-commerce',
     body: 'Put every listing on the same clean backdrop so a catalogue looks like one shoot.',
-    before: '/images/products-before.png',
-    after: '/images/products-after.png',
+    before: '/images/products-before.webp',
+    after: '/images/products-after.webp',
   },
   {
     scene: 'car',
     title: 'Cars & vehicles',
     body: 'Lift a car off a messy forecourt and drop it onto a studio gradient.',
-    before: '/images/vehicle-before.png',
-    after: '/images/vehicle-after.png',
+    before: '/images/vehicle-before.webp',
+    after: '/images/vehicle-after.webp',
   },
   {
     scene: 'pet',
     title: 'Animals & pets',
     body: 'Fur is the hard case. Keep the Clean edge setting and brush back the whiskers.',
-    before: '/images/pets-before.png',
-    after: '/images/pets-after.png',
+    before: '/images/pets-before.webp',
+    after: '/images/pets-after.webp',
   },
   {
     scene: 'graphics',
     title: 'Graphics & logos',
     body: 'Strip the white box behind a scanned logo and get true transparency.',
-    before: '/images/logos-before.png',
-    after: '/images/logos-after.png',
+    before: '/images/logos-before.webp',
+    after: '/images/logos-after.webp',
   },
 ];
 

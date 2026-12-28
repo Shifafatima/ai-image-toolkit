@@ -1,5 +1,4 @@
 import { useDropzone } from 'react-dropzone';
-import { motion } from 'framer-motion';
 import { UploadCloud, ImagePlus } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
@@ -40,10 +39,10 @@ export function Dropzone({
       )}
     >
       <input {...getInputProps()} />
-      <motion.div
-        animate={{ y: isDragActive ? -6 : 0, scale: isDragActive ? 1.05 : 1 }}
+      <div
         className={cn(
-          'mb-3 flex items-center justify-center rounded-2xl bg-brand-600 text-white shadow-glow',
+          'mb-3 flex items-center justify-center rounded-2xl bg-brand-600 text-white shadow-glow transition-transform',
+          isDragActive && '-translate-y-1.5 scale-105',
           compact ? 'h-12 w-12' : 'h-16 w-16',
         )}
       >
@@ -52,7 +51,7 @@ export function Dropzone({
         ) : (
           <UploadCloud className={compact ? 'h-6 w-6' : 'h-8 w-8'} />
         )}
-      </motion.div>
+      </div>
       <p className="font-display text-base font-bold text-slate-800 dark:text-slate-100">
         {label ?? (isDragActive ? 'Drop to upload' : 'Drag & drop or click to upload')}
       </p>

@@ -84,7 +84,10 @@ export function Footer() {
           <p className="font-display text-sm font-bold text-slate-900 dark:text-white">
             Legal &amp; help
           </p>
-          <p className="mt-4 max-w-xs text-sm leading-relaxed text-slate-500 dark:text-slate-400">
+          <p
+            className="mt-4 max-w-xs text-sm leading-relaxed text-slate-500 dark:text-slate-400"
+            suppressHydrationWarning // the year may have changed since the build
+          >
             © {new Date().getFullYear()} Lumacut. All processing runs on your device.
           </p>
           <div className="mt-4 flex flex-col gap-3">

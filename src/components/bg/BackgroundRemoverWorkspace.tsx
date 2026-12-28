@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import toast from 'react-hot-toast';
 import { Scissors, Wand2 } from 'lucide-react';
 import { Dropzone } from '@/components/ui/Dropzone';
@@ -21,6 +21,8 @@ import { BackgroundPicker, type BgFill } from '@/components/bg/BackgroundPicker'
 import type { RefineOptions } from '@/lib/matting';
 import { cn } from '@/lib/cn';
 import type { ProcessedResult } from '@/types';
+
+export { preloadBackgroundModel };
 
 /**
  * Edge cleanup presets. The model returns a soft, background-tinted edge; these
@@ -60,6 +62,8 @@ interface Props {
   variant?: 'page' | 'hero';
   /** Fires when an image is loaded or cleared, so the host page can re-lay-out. */
   onActiveChange?: (active: boolean) => void;
+  /** Photos the visitor picked before this code had loaded (home page). */
+  initialFiles?: File[];
 }
 
 /**
@@ -67,8 +71,14 @@ interface Props {
  * Shared by the /tool/background-remover page and the home-page hero so the two
  * stay in sync.
  */
-export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange }: Props) {
+export function BackgroundRemoverWorkspace({ variant = 'page', onActiveChange, initialFiles }: Props) {
   const { images, addFiles, clear } = useImageUpload();
+  const pending = useRef(initialFiles);
+  useEffect(() => {
+    if (!pending.current) return;
+    addFiles(pending.current);
+    pending.current = undefined;
+  }, [addFiles]);
   const [busy, setBusy] = useState(false);
   const [progress, setProgress] = useState(0);
   const [stage, setStage] = useState('');

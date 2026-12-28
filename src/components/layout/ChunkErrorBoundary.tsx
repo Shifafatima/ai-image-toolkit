@@ -15,7 +15,7 @@ export class ChunkErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: unknown) {
-    console.error('Tool failed to load:', error);
+    console.error('Page failed to load:', error);
   }
 
   render() {
@@ -26,7 +26,7 @@ export class ChunkErrorBoundary extends Component<Props, State> {
         className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-6 text-center"
       >
         <p className="max-w-sm text-slate-600 dark:text-slate-300">
-          This tool didn&rsquo;t finish loading. This is usually a brief connection hiccup.
+          This page didn&rsquo;t finish loading. This is usually a brief connection hiccup.
         </p>
         <button
           type="button"

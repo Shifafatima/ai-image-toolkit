@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
 import type { LucideIcon } from 'lucide-react';
 import { useToolHeading } from './ToolHeading';
 
@@ -20,11 +19,7 @@ export function ToolShell({ title, description, icon: Icon, gradient, children }
   }
   return (
     <div className="mx-auto w-full max-w-6xl">
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-6 flex items-center gap-4"
-      >
+      <div className="fade-up mb-6 flex items-center gap-4">
         <div
           className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${gradient} text-white shadow-glow`}
         >
@@ -36,7 +31,7 @@ export function ToolShell({ title, description, icon: Icon, gradient, children }
           </h1>
           <p className="text-sm text-slate-500 dark:text-slate-400">{description}</p>
         </div>
-      </motion.div>
+      </div>
       {children}
     </div>
   );

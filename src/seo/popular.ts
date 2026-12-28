@@ -6,23 +6,9 @@
  * Node-safe: no React / browser imports (used by vite-plugin-seo.ts too).
  */
 import { guideBySlug } from './guides';
+import { POPULAR_PAGES, type PopularLink } from './popularPages';
 
-export interface PopularLink {
-  href: string;
-  label: string;
-}
-
-export const POPULAR_PAGES: PopularLink[] = [
-  { href: '/guides/us-passport-photo-requirements', label: 'US passport photo size & rules' },
-  { href: '/passport-photo-2x2', label: '2x2 passport photo maker' },
-  { href: '/guides/sublimation-image-size-and-dpi', label: 'Sublimation mug size chart' },
-  { href: '/compress-image-to-50kb', label: 'Compress image to 50KB' },
-  { href: '/compress-image-to-100kb', label: 'Compress image to 100KB' },
-  { href: '/compress-image-to-200kb', label: 'Compress image to 200KB' },
-  { href: '/compress-image-to-20kb', label: 'Compress image to 20KB' },
-  { href: '/remove-background-from-signature', label: 'Remove background from signature' },
-  { href: '/remove-background-from-logo', label: 'Remove background from logo' },
-];
+export { POPULAR_PAGES, type PopularLink };
 
 /** The guide that explains a landing page's task in depth. */
 const GUIDE_SLUG_FOR_PAGE: Record<string, string> = {

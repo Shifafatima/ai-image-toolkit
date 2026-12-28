@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
@@ -31,21 +30,19 @@ export function FaqAccordion({ items }: Props) {
                 )}
               />
             </button>
-            <AnimatePresence initial={false}>
-              {isOpen && (
-                <motion.div
-                  initial={{ height: 0, opacity: 0 }}
-                  animate={{ height: 'auto', opacity: 1 }}
-                  exit={{ height: 0, opacity: 0 }}
-                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                  className="overflow-hidden"
-                >
-                  <p className="px-5 pb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
-                    {item.a}
-                  </p>
-                </motion.div>
+            {/* Answers stay in the page while closed, so search engines read them. */}
+            <div
+              className={cn(
+                'grid transition-[grid-template-rows,visibility] duration-200 ease-out',
+                isOpen ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]',
               )}
-            </AnimatePresence>
+            >
+              <div className="overflow-hidden">
+                <p className="px-5 pb-5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  {item.a}
+                </p>
+              </div>
+            </div>
           </div>
         );
       })}

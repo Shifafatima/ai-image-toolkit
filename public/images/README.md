@@ -13,6 +13,10 @@ with its background, and the same shot cut out.
 | Graphics & logos      | `logos-before.png`     | `logos-after.png`     |
 | Whole libraries       | — (uses illustration)  | —                     |
 
+The page loads the small `.webp` copy next to each PNG (1000 px wide, about
+10 to 80 KB instead of 1 to 2 MB). After replacing a PNG, make a new `.webp`
+from it: Lumacut's compressor does it with Max width 1000 and WEBP output.
+
 The paths are wired up in `src/lib/homeContent.ts`. A card with no pair falls
 back to its vector illustration automatically (`src/components/home/showcaseArt.tsx`),
 which is why the last card still works with nothing here.

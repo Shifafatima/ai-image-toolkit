@@ -1,5 +1,4 @@
 import { saveAs } from 'file-saver';
-import JSZip from 'jszip';
 import type { ProcessedResult } from '@/types';
 
 /** Trigger a browser download of a single blob. */
@@ -33,6 +32,8 @@ export async function downloadZip(
   zipName = 'lumacut-export.zip',
   onProgress?: (pct: number) => void,
 ) {
+  // Only bulk downloads need the ZIP library, so it is fetched here.
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   const seen = new Map<string, number>();
   for (const r of results) {

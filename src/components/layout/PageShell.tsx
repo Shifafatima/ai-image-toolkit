@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { motion } from 'framer-motion';
 
 interface Props {
   title: string;
@@ -11,18 +10,14 @@ interface Props {
 export function PageShell({ title, subtitle, children }: Props) {
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <motion.div
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="mb-8"
-      >
+      <div className="fade-up mb-8">
         <h1 className="font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {title}
         </h1>
         {subtitle && (
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>
         )}
-      </motion.div>
+      </div>
       <div className="glass space-y-6 p-6 sm:p-8">{children}</div>
     </div>
   );

@@ -1,18 +1,17 @@
 import { useCallback, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowRight, Check, Wand2 } from 'lucide-react';
 import { MODULES, moduleBySlug } from '@/lib/modules';
 import { FAQS, FEATURES, STATS, STEPS, USE_CASES } from '@/lib/homeContent';
 import { GlassCard } from '@/components/ui/GlassCard';
-import { BackgroundRemoverWorkspace } from '@/components/bg/BackgroundRemoverWorkspace';
+import { HomeRemover } from '@/components/home/HomeRemover';
 import { DemoVideo } from '@/components/home/DemoVideo';
 import { FaqAccordion } from '@/components/home/FaqAccordion';
 import { FeedbackSection } from '@/components/home/FeedbackSection';
 import { ShowcaseCard } from '@/components/home/ShowcaseCard';
 import { cn } from '@/lib/cn';
 import { AdSlot } from '@/ads/AdSlot';
-import { POPULAR_PAGES } from '@/seo/popular';
+import { POPULAR_PAGES } from '@/seo/popularPages';
 
 const HERO_POINTS = [
   'Transparent PNG in a few seconds',
@@ -32,13 +31,7 @@ function SectionHeading({
   subtitle?: string;
 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.4 }}
-      className="mx-auto mb-8 max-w-2xl text-center"
-    >
+    <div className="reveal mx-auto mb-8 max-w-2xl text-center">
       {eyebrow && (
         <span className="text-xs font-bold uppercase tracking-widest text-brand-600 dark:text-brand-300">
           {eyebrow}
@@ -52,31 +45,13 @@ function SectionHeading({
           {subtitle}
         </p>
       )}
-    </motion.div>
+    </div>
   );
 }
 
-/** Fade-and-rise wrapper used by the marketing sections below the hero. */
-function Reveal({
-  children,
-  delay = 0,
-  className,
-}: {
-  children: ReactNode;
-  delay?: number;
-  className?: string;
-}) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 18 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.45, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+/** Rise-into-view wrapper for the sections below the hero. CSS only (see .reveal). */
+function Reveal({ children, className }: { children: ReactNode; className?: string }) {
+  return <div className={cn('reveal', className)}>{children}</div>;
 }
 
 export function Dashboard() {
@@ -91,12 +66,7 @@ export function Dashboard() {
   return (
     <div className="mx-auto w-full max-w-6xl">
       {/* ── Hero headline, centred ─────────────────────────────────────── */}
-      <motion.section
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45 }}
-        className="mx-auto mb-10 max-w-3xl text-center"
-      >
+      <section className="mx-auto mb-10 max-w-3xl text-center">
         <span className="inline-flex items-center gap-2 rounded-full border border-brand-500/20 bg-brand-500/10 px-3 py-1 text-xs font-semibold text-brand-700 dark:text-brand-200">
           <Check className="h-3.5 w-3.5" /> Free, no sign-up, nothing uploaded
         </span>
@@ -124,7 +94,7 @@ export function Dashboard() {
             </li>
           ))}
         </ul>
-      </motion.section>
+      </section>
 
       {/* ── Demo on the left, the actual tool on the right ─────────────── */}
       <section id="demo" className="mb-16 scroll-mt-24">
@@ -140,10 +110,7 @@ export function Dashboard() {
             </Reveal>
           )}
           <div className={cn(!working && 'flex flex-col')}>
-            <BackgroundRemoverWorkspace
-              variant="hero"
-              onActiveChange={handleActiveChange}
-            />
+            <HomeRemover onActiveChange={handleActiveChange} />
           </div>
         </div>
       </section>
@@ -156,8 +123,8 @@ export function Dashboard() {
           subtitle="No settings to learn before your first cutout. The defaults are picked for your hardware."
         />
         <div className="relative grid grid-cols-1 gap-4 md:grid-cols-3">
-          {STEPS.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.08}>
+          {STEPS.map((s) => (
+            <Reveal key={s.title} >
               <div className="glass relative h-full overflow-hidden p-6">
                 <span className="relative flex h-11 w-11 items-center justify-center rounded-xl bg-brand-600 text-white shadow-glow">
                   <s.icon className="h-5 w-5" />
@@ -184,10 +151,9 @@ export function Dashboard() {
           subtitle="Hover any card to erase its background and leave the subject on transparency."
         />
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {USE_CASES.map((u, i) => (
+          {USE_CASES.map((u) => (
             <Reveal
               key={u.scene}
-              delay={(i % 3) * 0.06}
               className={cn(u.wide && 'sm:col-span-2')}
             >
               <ShowcaseCard
@@ -202,7 +168,7 @@ export function Dashboard() {
           ))}
 
           {/* Closes the grid with a full-width nudge toward the tool. */}
-          <Reveal delay={0.12} className="sm:col-span-2 lg:col-span-3">
+          <Reveal className="sm:col-span-2 lg:col-span-3">
             <Link
               to="/tool/background-remover"
               className="glass group flex h-full flex-col items-center justify-center gap-3 p-6 text-center transition hover:-translate-y-1 hover:shadow-glow"
@@ -230,8 +196,8 @@ export function Dashboard() {
           three-across layout always left a visible empty cell. */}
       <section className="mb-16">
         <div className="mx-auto max-w-3xl divide-y divide-brand-200/50 overflow-hidden rounded-2xl border border-brand-200/60 bg-brand-50/70 dark:divide-white/10 dark:border-white/10 dark:bg-brand-500/[0.07]">
-          {FEATURES.map((f, i) => (
-            <Reveal key={f.title} delay={i * 0.05}>
+          {FEATURES.map((f) => (
+            <Reveal key={f.title} >
               <div className="flex gap-4 p-5 sm:p-6">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-300">
                   <f.icon className="h-5 w-5" />
@@ -302,7 +268,7 @@ export function Dashboard() {
             </Link>
           </Reveal>
 
-          <Reveal delay={0.08}>
+          <Reveal >
             <div className="glass grid h-full grid-cols-1 gap-px overflow-hidden bg-slate-200/60 p-0 dark:bg-white/10 sm:grid-cols-2">
               {rest.map((m) => (
                 <Link

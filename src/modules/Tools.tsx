@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { MODULES } from '@/lib/modules';
 
@@ -37,12 +36,7 @@ export function Tools() {
           </h2>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {MODULES.filter((m) => m.group === group).map((m, i) => (
-              <motion.div
-                key={m.slug}
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.04 }}
-              >
+              <div key={m.slug} className="fade-up" style={{ animationDelay: `${i * 0.04}s` }}>
                 <Link to={`/tool/${m.slug}`}>
                   <div className="glass group h-full p-5 transition hover:-translate-y-1 hover:shadow-glow">
                     <div
@@ -61,7 +55,7 @@ export function Tools() {
                     </span>
                   </div>
                 </Link>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>

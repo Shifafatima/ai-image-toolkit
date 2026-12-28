@@ -1,6 +1,8 @@
-import { useState } from 'react';
-import { SCENES, type SceneId } from './showcaseArt';
+import { Suspense, lazy, useState } from 'react';
+import type { SceneId } from './showcaseArt';
 import { cn } from '@/lib/cn';
+
+const Artwork = lazy(() => import('./ShowcaseArtwork'));
 
 interface Props {
   scene: SceneId;
@@ -33,7 +35,6 @@ export function ShowcaseCard({
   const [photosBroken, setPhotosBroken] = useState(false);
 
   const usePhotos = Boolean(before && after) && !photosBroken;
-  const art = SCENES[scene];
 
   const frame = (
     <div className="checkerboard relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-white/40 dark:border-white/10">
@@ -43,13 +44,15 @@ export function ShowcaseCard({
           <img
             src={before}
             alt=""
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
             onError={() => setPhotosBroken(true)}
           />
         ) : (
-          <svg viewBox="0 0 320 240" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
-            {art.bg}
-          </svg>
+          <Suspense>
+            <Artwork scene={scene} layer="bg" />
+          </Suspense>
         )}
       </div>
 
@@ -58,19 +61,15 @@ export function ShowcaseCard({
         <img
           src={after}
           alt={title}
+          loading="lazy"
+          decoding="async"
           className="absolute inset-0 h-full w-full object-cover"
           onError={() => setPhotosBroken(true)}
         />
       ) : (
-        <svg
-          viewBox="0 0 320 240"
-          className="absolute inset-0 h-full w-full"
-          preserveAspectRatio="xMidYMid slice"
-          role="img"
-          aria-label={`${title}: subject cut out from its background`}
-        >
-          {art.subject}
-        </svg>
+        <Suspense>
+          <Artwork scene={scene} layer="subject" />
+        </Suspense>
       )}
 
       {/* Cutting edge, swept across while the wipe runs */}

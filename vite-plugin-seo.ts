@@ -4,7 +4,8 @@
  * After `vite build` it writes, from src/seo/content.ts:
  *  - dist/<route>/index.html for every route, each with its own <title>,
  *    description, canonical, Open Graph/Twitter tags, JSON-LD, and a static
- *    text snapshot inside #root (React replaces it on load). Search engines and
+ *    text snapshot inside #root (React replaces it on load). The home page is
+ *    the exception: it is rendered in full and hydrated. Search engines and
  *    AI crawlers that do not execute JavaScript read this snapshot.
  *  - dist/404.html (noindex)
  *  - dist/sitemap.xml, dist/robots.txt, dist/llms.txt, dist/_redirects
@@ -117,15 +118,33 @@ function snapshot(p: PageSeo, body?: string): string {
     </div>`;
 }
 
-function render(template: string, p: PageSeo, siteUrl: string, body?: string): string {
+interface RenderOptions {
+  /** Main content of a text page. */
+  body?: string;
+  /** The complete home page, to be hydrated. */
+  home?: string;
+  /** <link rel="modulepreload"> tags for the page's own code. */
+  preload?: string;
+}
+
+function render(
+  template: string,
+  p: PageSeo,
+  siteUrl: string,
+  { body, home, preload = '' }: RenderOptions = {},
+): string {
   return template
     .replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(fullTitle(p))}</title>`)
     .replace(
       /<meta name="description"[^>]*>/,
       `<meta name="description" content="${esc(p.description)}" />`,
     )
-    .replace('</head>', `    ${headTags(p, siteUrl)}\n  </head>`)
-    .replace('<div id="root"></div>', () => `<div id="root">${snapshot(p, body)}</div>`);
+    .replace('</head>', `    ${headTags(p, siteUrl)}${preload}\n  </head>`)
+    .replace('<div id="root"></div>', () =>
+      home
+        ? `<div id="root" data-prerendered>${home}</div>`
+        : `<div id="root">${snapshot(p, body)}</div>`,
+    );
 }
 
 function sitemap(siteUrl: string): string {
@@ -204,7 +223,10 @@ ${faqs}
 }
 
 /** HTML of the text pages, rendered from the real React components (path → HTML). */
-async function staticPages(root: string, mode: string): Promise<Record<string, string>> {
+async function staticPages(
+  root: string,
+  mode: string,
+): Promise<{ home: string; bodies: Record<string, string> }> {
   const server = await createServer({
     configFile: false,
     root,
@@ -218,10 +240,42 @@ async function staticPages(root: string, mode: string): Promise<Record<string, s
   });
   try {
     const mod = await server.ssrLoadModule('/src/seo/staticPages.tsx');
-    return mod.renderStaticPages();
+    return { home: mod.renderHome(), bodies: mod.renderStaticPages() };
   } finally {
     await server.close();
   }
+}
+
+const TOOL_FILES: Record<string, string> = {
+  'background-remover': 'BackgroundRemover',
+  'crop-resize': 'CropResize',
+  compressor: 'Compressor',
+  converter: 'Converter',
+  upscaler: 'Upscaler',
+  'background-editor': 'BackgroundEditor',
+  watermark: 'Watermark',
+  batch: 'BatchProcessing',
+  social: 'SocialMedia',
+};
+const PAGE_FILES: Record<string, string> = {
+  '/tools': 'src/modules/Tools.tsx',
+  '/guides': 'src/pages/Guides.tsx',
+  '/about': 'src/pages/About.tsx',
+  '/contact': 'src/pages/Contact.tsx',
+  '/faq': 'src/pages/Faq.tsx',
+  '/how-it-works': 'src/pages/HowItWorks.tsx',
+  '/privacy': 'src/pages/Privacy.tsx',
+  '/terms': 'src/pages/Terms.tsx',
+  '/whats-new': 'src/pages/WhatsNew.tsx',
+};
+
+/** Source files whose code a page needs (mirrors src/routes.ts). */
+function sourcesOf(p: PageSeo): string[] {
+  const tool = (slug: string) => `src/modules/${TOOL_FILES[slug]}.tsx`;
+  if (PAGE_FILES[p.path]) return [PAGE_FILES[p.path]];
+  if (p.guide) return [PAGE_FILES['/guides']];
+  if (p.path.startsWith('/tool/')) return ['src/modules/ToolRouter.tsx', tool(p.path.slice(6))];
+  return ['src/pages/LandingPage.tsx', ...(p.tool ? [tool(p.tool)] : [])];
 }
 
 /** dist/_redirects (read by Cloudflare): permanent redirects for pages that were merged into a tool. */
@@ -233,6 +287,22 @@ export function seoPrerender(siteUrl: string): Plugin {
   let outDir = 'dist';
   let root = process.cwd();
   let mode = 'production';
+  /** Source file → the built files it needs (its chunk plus everything that imports). */
+  const filesFor = new Map<string, string[]>();
+  let entryFiles = new Set<string>();
+
+  /** The page's own code, fetched alongside the main bundle instead of after it. */
+  const preloadTags = (p: PageSeo) => {
+    const files = sourcesOf(p).flatMap((src) => {
+      const found = filesFor.get(src);
+      if (!found) throw new Error(`[seo] no built chunk for ${src} (needed by ${p.path})`);
+      return found;
+    });
+    return Array.from(new Set(files))
+      .filter((f) => !entryFiles.has(f))
+      .map((f) => `\n    <link rel="modulepreload" crossorigin href="/${f}" />`)
+      .join('');
+  };
   return {
     name: 'seo-prerender',
     apply: 'build',
@@ -241,15 +311,39 @@ export function seoPrerender(siteUrl: string): Plugin {
       mode = c.mode;
       outDir = path.resolve(c.root, c.build.outDir);
     },
+    generateBundle(_, bundle) {
+      const closure = (file: string, seen = new Set<string>()): Set<string> => {
+        const chunk = bundle[file];
+        if (seen.has(file) || chunk?.type !== 'chunk') return seen;
+        seen.add(file);
+        chunk.imports.forEach((f) => closure(f, seen));
+        return seen;
+      };
+      for (const chunk of Object.values(bundle)) {
+        if (chunk.type !== 'chunk') continue;
+        const files = closure(chunk.fileName);
+        if (chunk.isEntry) entryFiles = files;
+        for (const id of chunk.moduleIds) {
+          filesFor.set(path.relative(root, id).replace(/\\/g, '/'), Array.from(files));
+        }
+      }
+    },
     async closeBundle() {
       const indexPath = path.join(outDir, 'index.html');
       const template = fs.readFileSync(indexPath, 'utf8');
-      const bodies = await staticPages(root, mode);
+      const { home, bodies } = await staticPages(root, mode);
       for (const p of PAGES) {
         const file =
           p.path === '/' ? indexPath : path.join(outDir, p.path.slice(1), 'index.html');
         fs.mkdirSync(path.dirname(file), { recursive: true });
-        fs.writeFileSync(file, render(template, p, siteUrl, bodies[p.path]));
+        fs.writeFileSync(
+          file,
+          render(template, p, siteUrl, {
+            body: bodies[p.path],
+            home: p.path === '/' ? home : undefined,
+            preload: p.path === '/' ? '' : preloadTags(p),
+          }),
+        );
       }
       fs.writeFileSync(path.join(outDir, '404.html'), render(template, NOT_FOUND, siteUrl));
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap(siteUrl));

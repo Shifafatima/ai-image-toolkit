@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, Menu, Moon, Scissors, Sun, X } from 'lucide-react';
 import { MODULES } from '@/lib/modules';
 import { useTheme } from '@/hooks/useTheme';
@@ -77,14 +76,9 @@ function ToolsMenu() {
         <ChevronDown className={cn('h-4 w-4 transition', open && 'rotate-180')} />
       </button>
 
-      <AnimatePresence>
         {open && (
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 4 }}
-            transition={{ duration: 0.16 }}
-            className="absolute right-0 top-full z-50 mt-2 w-[620px] rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl dark:border-white/10 dark:bg-[#141626]"
+          <div
+            className="pop-in absolute right-0 top-full z-50 mt-2 w-[620px] rounded-2xl border border-slate-200 bg-white p-3 shadow-2xl dark:border-white/10 dark:bg-[#141626]"
           >
             <div className="grid grid-cols-2 gap-1">
               {MODULES.map((m) => (
@@ -112,15 +106,24 @@ function ToolsMenu() {
                 </Link>
               ))}
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </div>
   );
 }
 
+/** Chosen by CSS, so the prerendered page shows the right one before React starts. */
+function ThemeIcon() {
+  return (
+    <>
+      <Sun className="hidden h-5 w-5 dark:block" />
+      <Moon className="h-5 w-5 dark:hidden" />
+    </>
+  );
+}
+
 export function Navbar() {
-  const { theme, toggle } = useTheme();
+  const { toggle } = useTheme();
   const [open, setOpen] = useState(false);
   const location = useLocation();
 
@@ -145,13 +148,13 @@ export function Navbar() {
           <span className="mx-2 h-6 w-px bg-slate-200 dark:bg-white/10" />
 
           <button onClick={toggle} className="btn-ghost !px-2.5" aria-label="Toggle theme">
-            {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            <ThemeIcon />
           </button>
         </nav>
 
         <div className="flex items-center gap-2 lg:hidden">
           <button onClick={toggle} className="btn-ghost !px-2.5" aria-label="Toggle theme">
-            {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            <ThemeIcon />
           </button>
           <button
             onClick={() => setOpen((v) => !v)}
@@ -164,14 +167,9 @@ export function Navbar() {
       </div>
 
       {/* Mobile panel */}
-      <AnimatePresence>
         {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-slate-200/70 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#0a0b14]/95 lg:hidden"
+          <div
+            className="pop-in overflow-hidden border-t border-slate-200/70 bg-white/95 backdrop-blur-xl dark:border-white/10 dark:bg-[#0a0b14]/95 lg:hidden"
           >
             <div className="max-h-[70vh] overflow-y-auto px-4 py-4">
               <div className="flex flex-col gap-1">
@@ -205,9 +203,8 @@ export function Navbar() {
                 ))}
               </div>
             </div>
-          </motion.div>
+          </div>
         )}
-      </AnimatePresence>
     </header>
   );
 }

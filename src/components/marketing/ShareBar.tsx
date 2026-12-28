@@ -1,7 +1,7 @@
 import { useLocation } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { Link2, Share2 } from 'lucide-react';
-import { SITE_URL } from '@/seo/Seo';
+import { SITE_URL } from '@/seo/head';
 import { SITE } from '@/seo/content';
 
 /**
