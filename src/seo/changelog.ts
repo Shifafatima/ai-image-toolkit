@@ -10,6 +10,14 @@ export interface ChangeEntry {
 
 export const CHANGELOG: ChangeEntry[] = [
   {
+    date: '2026-12-29',
+    items: [
+      'Five new guides: HEIC to JPG, transparent backgrounds that turn black, eBay photo rules, Canadian passport photos and favicon sizes.',
+      'The home page now appears at once instead of waiting behind a spinner, and its pictures are much smaller.',
+      'Each page downloads only the code it needs.',
+    ],
+  },
+  {
     date: '2026-12-28',
     items: [
       'Three new guides: photo print sizes in pixels, removing the location from photos, and UK passport photo rules.',

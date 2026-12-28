@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif"><title>The icon sizes a website needs</title><rect x="0" y="0" width="1200" height="675" fill="#fff" /><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6b6b6b"/></marker><pattern id="ck" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#fff"/><path d="M0 0h12v12H0zM12 12h12v12H12z" fill="#d9d9d6"/></pattern></defs><text x="60" y="70" font-size="30" fill="#242424" font-weight="700" text-anchor="start">The icon sizes a website needs</text><text x="60" y="104" font-size="19" fill="#6b6b6b" font-weight="400" text-anchor="start">Drawn to scale, except the browser tab</text><svg x="60" y="176" width="384" height="384" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#1d735c" />
+  <g
+    transform="translate(11.6 11.6) scale(1.7)"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <circle cx="6" cy="6" r="3" />
+    <path d="M8.12 8.12 12 12" />
+    <path d="M20 4 8.12 15.88" />
+    <circle cx="6" cy="18" r="3" />
+    <path d="M14.8 14.8 20 20" />
+  </g>
+</svg><text x="252" y="592" font-size="19" fill="#242424" font-weight="700" text-anchor="middle">512 px</text><text x="252" y="617" font-size="16" fill="#6b6b6b" font-weight="400" text-anchor="middle">Android, WordPress</text><svg x="494" y="416" width="144" height="144" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#1d735c" />
+  <g
+    transform="translate(11.6 11.6) scale(1.7)"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <circle cx="6" cy="6" r="3" />
+    <path d="M8.12 8.12 12 12" />
+    <path d="M20 4 8.12 15.88" />
+    <circle cx="6" cy="18" r="3" />
+    <path d="M14.8 14.8 20 20" />
+  </g>
+</svg><text x="566" y="592" font-size="19" fill="#242424" font-weight="700" text-anchor="middle">192 px</text><text x="566" y="617" font-size="16" fill="#6b6b6b" font-weight="400" text-anchor="middle">Android</text><svg x="688" y="425" width="135" height="135" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#1d735c" />
+  <g
+    transform="translate(11.6 11.6) scale(1.7)"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <circle cx="6" cy="6" r="3" />
+    <path d="M8.12 8.12 12 12" />
+    <path d="M20 4 8.12 15.88" />
+    <circle cx="6" cy="18" r="3" />
+    <path d="M14.8 14.8 20 20" />
+  </g>
+</svg><text x="755.5" y="592" font-size="19" fill="#242424" font-weight="700" text-anchor="middle">180 px</text><text x="755.5" y="617" font-size="16" fill="#6b6b6b" font-weight="400" text-anchor="middle">iPhone</text><svg x="893" y="524" width="36" height="36" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#1d735c" />
+  <g
+    transform="translate(11.6 11.6) scale(1.7)"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <circle cx="6" cy="6" r="3" />
+    <path d="M8.12 8.12 12 12" />
+    <path d="M20 4 8.12 15.88" />
+    <circle cx="6" cy="18" r="3" />
+    <path d="M14.8 14.8 20 20" />
+  </g>
+</svg><text x="911" y="592" font-size="19" fill="#242424" font-weight="700" text-anchor="middle">48 px</text><text x="911" y="617" font-size="16" fill="#6b6b6b" font-weight="400" text-anchor="middle">Google</text><rect x="930" y="176" width="220" height="46" fill="#ececea" rx="10"/><svg x="944" y="191" width="16" height="16" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="15" fill="#1d735c" />
+  <g
+    transform="translate(11.6 11.6) scale(1.7)"
+    fill="none"
+    stroke="#ffffff"
+    stroke-width="2.2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <circle cx="6" cy="6" r="3" />
+    <path d="M8.12 8.12 12 12" />
+    <path d="M20 4 8.12 15.88" />
+    <circle cx="6" cy="18" r="3" />
+    <path d="M14.8 14.8 20 20" />
+  </g>
+</svg><text x="968" y="205" font-size="15" fill="#242424" font-weight="400" text-anchor="start">My website</text><text x="930" y="256" font-size="16" fill="#6b6b6b" font-weight="400" text-anchor="start">In a browser tab the icon</text><text x="930" y="279" font-size="16" fill="#6b6b6b" font-weight="400" text-anchor="start">is only about 16 px wide</text></svg>

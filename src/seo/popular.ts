@@ -17,8 +17,10 @@ const GUIDE_SLUG_FOR_PAGE: Record<string, string> = {
   '/compress-image-to-50kb': 'compress-image-to-specific-file-size',
   '/compress-image-to-100kb': 'compress-image-to-specific-file-size',
   '/compress-image-to-200kb': 'compress-image-to-specific-file-size',
-  '/remove-background-from-logo': 'jpg-vs-png-vs-webp',
-  '/remove-background-from-signature': 'jpg-vs-png-vs-webp',
+  '/remove-background-from-logo': 'transparent-background-turns-black',
+  '/remove-background-from-signature': 'transparent-background-turns-black',
+  '/png-to-jpg': 'transparent-background-turns-black',
+  '/jpg-to-png': 'transparent-background-turns-black',
   '/product-photo-white-background': 'white-background-product-photos',
   '/resize-image-for-etsy': 'etsy-listing-photo-size',
 };

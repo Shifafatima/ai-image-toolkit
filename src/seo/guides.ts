@@ -1707,6 +1707,689 @@ export const GUIDES: Guide[] = [
       },
     ],
   },
+  {
+    slug: 'heic-to-jpg',
+    author: 'ehtisham',
+    title: 'HEIC to JPG: iPhone, Mac and Windows Methods',
+    description:
+      'How to turn iPhone HEIC photos into JPG on an iPhone, Mac or Windows PC, how to make the camera save JPG from now on, and which browsers can open HEIC.',
+    h1: 'HEIC to JPG: how to convert iPhone photos on any device',
+    intro:
+      'To make an iPhone save new photos as JPG, open Settings > Camera > Formats and choose Most Compatible. To convert a HEIC photo you already have, open it in Preview on a Mac and choose File > Export > JPEG. On Windows, the simplest route is to import the photos from the iPhone by USB, because they may be converted to JPG on the way. Most browsers other than Safari cannot open HEIC at all, which is why so many upload forms refuse it.',
+    category: 'Formats',
+    published: '2026-12-29',
+    updated: '2026-12-29',
+    sources: [
+      { title: 'Using HEIF or HEVC media on Apple devices - Apple Support', url: 'https://support.apple.com/en-us/116944' },
+      { title: 'Convert image file types in Preview on Mac - Apple Support', url: 'https://support.apple.com/guide/preview/convert-image-file-types-prvw1012/mac' },
+      { title: 'Transfer photos and videos from your iPhone or iPad - Apple Support', url: 'https://support.apple.com/en-us/120267' },
+      { title: 'HEIF/HEIC image format: browser support - Can I use', url: 'https://caniuse.com/heif' },
+    ],
+    tool: 'converter',
+    toolLabel: 'Open the Image Converter',
+    body: [
+      { type: 'h2', text: 'Which method should you use?' },
+      {
+        type: 'table',
+        caption: 'Ways to get a JPG instead of a HEIC file, checked against Apple’s help pages on 29 December 2026',
+        head: ['Your situation', 'What to do'],
+        rows: [
+          ['You want every new photo to be a JPG', 'iPhone: Settings > Camera > Formats > Most Compatible'],
+          ['The photo is on a Mac', 'Preview: File > Export, then choose JPEG'],
+          ['Many photos on a Mac', 'Open them in one Preview window, select them all, then export'],
+          ['The photos are on the iPhone and you use Windows', 'Import by USB with the Keep Originals option off'],
+          ['You are sending one photo to somebody', 'Share it by email, Messages or AirDrop. It may be converted if the other device cannot read HEIC'],
+          ['You are in Safari', 'Open the photo in our converter and choose JPG'],
+        ],
+      },
+      { type: 'h2', text: 'What a HEIC file is' },
+      {
+        type: 'p',
+        text: 'HEIC is the file type an iPhone uses for photos in its High Efficiency setting. Apple added support in iOS 11, and it applies to the iPhone 7 and later. It exists to save space: the same picture takes up less room than it would as a JPG. The drawback is that far fewer programs, websites and forms can read it.',
+      },
+      {
+        type: 'figure',
+        src: '/guides/heic-to-jpg.svg',
+        alt: 'Diagram: a HEIC photo opens in Safari but not in Chrome, Edge or Firefox, while a JPG opens in all of them',
+        caption: 'Where each file opens. Browser support as listed by Can I use in November 2026.',
+        width: 1200,
+        height: 675,
+      },
+      { type: 'h2', text: 'Make the iPhone save JPG from now on' },
+      {
+        type: 'ol',
+        items: [
+          'Open Settings and tap Camera.',
+          'Tap Formats.',
+          'Choose Most Compatible. New photos are saved as JPG, and new videos as H.264.',
+          'To go back to smaller files, choose High Efficiency.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'This changes new photos only. Anything already in your library stays HEIC. The cost is storage, because JPG files are larger, so if you rarely share outside Apple devices you may prefer to leave it on High Efficiency and convert the odd photo when you need to.',
+      },
+      { type: 'h2', text: 'Convert HEIC to JPG on a Mac' },
+      {
+        type: 'ol',
+        items: [
+          'Open the photo in Preview. For several photos, open them together so that they share one window and select them in the sidebar.',
+          'Choose File > Export.',
+          'Open the Format menu and choose JPEG.',
+          'Set the quality. Keep it high if you plan to edit the photo again.',
+          'Pick a folder and click Save. The original HEIC file is not changed.',
+        ],
+      },
+      { type: 'h2', text: 'Get JPGs onto a Windows PC' },
+      {
+        type: 'p',
+        text: 'Apple says HEIC photos might be converted to JPG when you import them from a connected iPhone to a PC. One setting stops that. On the iPhone, open Settings > Apps > Photos and scroll to the bottom. If Keep Originals is selected, the PC receives HEIC files.',
+      },
+      {
+        type: 'ol',
+        items: [
+          'Install the Apple Devices app from the Microsoft Store.',
+          'Connect the iPhone with a USB cable, unlock it and tap Trust or Allow if it asks.',
+          'Import the photos with the Windows Photos app.',
+          'Look at the file names. If they end in .jpg, you are done.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'If you use iCloud Photos, download the full-size originals to the phone first. Apple says this is needed before you import to a PC. If you only want to look at HEIC files on Windows, search the Microsoft Store for the HEIF Image Extension. It is for viewing and does not turn the files into JPGs.',
+      },
+      { type: 'h2', text: 'Why a website will not accept your HEIC photo' },
+      {
+        type: 'p',
+        text: 'Browsers do most of the work when a site previews or resizes your picture, and most of them cannot read HEIC. Can I use lists support in Safari 17 and later, on Mac and iPhone, and none in Chrome, Edge, Firefox or Samsung Internet. Renaming photo.heic to photo.jpg does not help, because the contents stay the same.',
+      },
+      {
+        type: 'p',
+        text: 'Our own tools have the same limit. They run inside your browser, so a HEIC photo normally opens in Safari and not in Chrome. We would rather tell you that here than after you have chosen the file.',
+      },
+      {
+        type: 'cta',
+        text: 'Using Safari, or already have a PNG or WEBP? Convert it to JPG without uploading it anywhere.',
+        href: '/tool/converter',
+        label: 'Open the converter',
+      },
+      { type: 'h2', text: 'What you lose when you convert' },
+      {
+        type: 'ul',
+        items: [
+          'A little detail. JPG discards information each time it is saved, so convert once, from the original, at high quality.',
+          'Extras such as Live Photo movement. A JPG is a single still picture.',
+          'Possibly the date and location. Some converters drop this hidden data. Ours does, because it saves a fresh picture.',
+        ],
+      },
+      {
+        type: 'tip',
+        text: 'Keep the HEIC original until you have checked the JPG. You can always make another JPG from it, but you cannot get lost detail back.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'How do I change HEIC to JPG on an iPhone?',
+        a: 'For new photos, go to Settings > Camera > Formats and choose Most Compatible. Existing photos stay HEIC, but they may be converted when you email or message them to a device that cannot read HEIC.',
+      },
+      {
+        q: 'Is HEIC better than JPG?',
+        a: 'HEIC files are smaller, which saves storage. JPG opens almost everywhere. Keep HEIC for your own library and use JPG for forms, websites and people who do not use Apple devices.',
+      },
+      {
+        q: 'Can Chrome open HEIC files?',
+        a: 'No. Can I use lists no HEIC support in any version of Chrome, Edge or Firefox. Safari 17 and later can show them.',
+      },
+      {
+        q: 'Can I just rename .heic to .jpg?',
+        a: 'No. Renaming changes the label, not the contents, and most programs will still fail to open the file. Export or convert it instead.',
+      },
+      {
+        q: 'Does converting HEIC to JPG reduce quality?',
+        a: 'Slightly. At a high quality setting you are unlikely to see it. Convert from the original once instead of re-saving the same JPG many times.',
+      },
+    ],
+  },
+  {
+    slug: 'transparent-background-turns-black',
+    author: 'ehtisham',
+    title: 'Why Your Transparent Background Turns Black or White',
+    description:
+      'Saved a cutout and got a black or white box? See why JPG cannot hold transparency, what we measured in PNG, WEBP and JPG, and how to fix the file.',
+    h1: 'Why a transparent background turns black or white, and how to fix it',
+    intro:
+      'A transparent background turns black or white because the picture was saved in a format that cannot store transparency, nearly always JPG. The see-through pixels need some colour, and the program either leaves them black or fills them with white. Go back to the original PNG or WEBP and save it again as PNG or WEBP. If only the JPG is left, the transparency is gone and the background has to be removed again.',
+    category: 'Formats',
+    published: '2026-12-29',
+    updated: '2026-12-29',
+    sources: [
+      { title: 'Image file type and format guide - MDN Web Docs', url: 'https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types' },
+      { title: 'HTMLCanvasElement: toBlob() method - MDN Web Docs', url: 'https://developer.mozilla.org/en-US/docs/Web/API/HTMLCanvasElement/toBlob' },
+    ],
+    tool: 'background-remover',
+    toolLabel: 'Open the Background Remover',
+    body: [
+      { type: 'h2', text: 'What happens in each format' },
+      {
+        type: 'p',
+        text: 'We took one cutout, a portrait of 1023 × 767 px with the background removed, and saved it three ways in our own converter on 29 December 2026. Then we read the colour of the top left pixel, which should be fully see-through.',
+      },
+      {
+        type: 'table',
+        caption: 'The same cutout saved in three formats, measured by us',
+        head: ['Saved as', 'Corner pixel', 'File size'],
+        rows: [
+          ['PNG', 'Still transparent', '592 KB'],
+          ['WEBP', 'Still transparent', '74 KB'],
+          ['JPG', 'Solid white', '99 KB'],
+          ['JPG, with no fill colour', 'Solid black', 'Not measured'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'The last row is what you get from software that does not think about transparency. We turned the same cutout into a JPG in Chrome without painting anything behind it first, and the empty corner came out as pure black (0, 0, 0). Our tools paint white first, so you get white instead. Neither can be undone in the JPG.',
+      },
+      {
+        type: 'figure',
+        src: '/guides/transparent-background.svg',
+        alt: 'Diagram: one cutout saved as PNG or WEBP keeps its transparent background, saved as JPG it gets a white or a black background',
+        caption: 'One cutout, three results. The grey checks stand for “nothing here” and are not part of the picture.',
+        width: 1200,
+        height: 675,
+      },
+      { type: 'h2', text: 'Why it happens' },
+      {
+        type: 'p',
+        text: 'A PNG or WEBP can store four values for each pixel: red, green, blue and a fourth called alpha, which says how solid the pixel is. JPG stores colour only. When a cutout becomes a JPG, the fourth value is thrown away. A fully see-through pixel often has red, green and blue all set to zero, and zero in all three is black.',
+      },
+      { type: 'h2', text: 'Find your cause and fix it' },
+      {
+        type: 'table',
+        caption: 'Common causes of a black or white box',
+        head: ['What you see', 'Likely cause', 'Fix'],
+        rows: [
+          ['The file name ends in .jpg or .jpeg', 'Saved as JPG', 'Export the original again as PNG'],
+          ['It was fine until you sent it in a chat', 'The app turned it into a JPG', 'Send it as a file or document, or share a link'],
+          ['Black only in one viewer', 'The viewer shows empty areas on a dark page', 'Open the file in a browser to check. It may be fine'],
+          ['A grey and white checkerboard that will not go away', 'The checks are part of the picture', 'Remove the background, or find the real PNG'],
+          ['A thin white edge around the subject', 'Leftover colour from the old background', 'Refine the edge, or use a similar background colour'],
+        ],
+      },
+      { type: 'h2', text: 'How to check that a PNG is really transparent' },
+      {
+        type: 'ol',
+        items: [
+          'Look at the file name. If it ends in .jpg, it cannot be transparent.',
+          'Drop the picture on a coloured slide or page. If you see a box around the subject, the background is solid.',
+          'Do it on both a dark and a light colour. This also shows up pale edges you would miss on white.',
+        ],
+      },
+      { type: 'h2', text: 'Fix a file that has already gone black' },
+      {
+        type: 'ol',
+        items: [
+          'Look for the original first. If you still have the PNG, export it again and you are finished.',
+          'If only the JPG is left, open it in a background remover.',
+          'Check the edges at full size. Dark hair or dark clothes on a black box are hard to separate, so expect to touch those areas up by hand.',
+          'Download the result as PNG, and do not pass it through a JPG step again.',
+        ],
+      },
+      {
+        type: 'cta',
+        text: 'Only the JPG left? Remove the solid background and download a transparent PNG. The photo stays on your device.',
+        href: '/tool/background-remover',
+        label: 'Remove the background',
+      },
+      { type: 'h2', text: 'PNG or WEBP for a cutout?' },
+      {
+        type: 'p',
+        text: 'For a website, WEBP is usually the better choice. In our test it was about one eighth of the size of the PNG and kept the transparency. Choose PNG for design programs, print shops and marketplaces, because more of them accept it. If you want a coloured background, add the colour before you save as JPG so that you choose it, not the software.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'Why does my PNG have a black background?',
+        a: 'Either the file was turned into a JPG along the way, or your viewer shows empty areas on a dark background. Open it in a web browser or on a coloured slide to find out which.',
+      },
+      {
+        q: 'Can a JPG have a transparent background?',
+        a: 'No. JPG stores colour only and has nowhere to record transparency. Use PNG or WEBP.',
+      },
+      {
+        q: 'How do I turn a black background back to transparent?',
+        a: 'Export the original PNG again if you have it. If not, run the picture through a background remover and save the result as PNG. The old transparency cannot be recovered from a JPG.',
+      },
+      {
+        q: 'Why do I see a checkerboard when I download a transparent image?',
+        a: 'Editors use a checkerboard to show empty areas. If it is still there after you place the picture on a page, the checks were saved as part of the image and it is not really transparent.',
+      },
+      {
+        q: 'Does WEBP support transparency?',
+        a: 'Yes. In our test, a cutout saved as WEBP kept its transparent corner and was 74 KB, compared with 592 KB as a PNG.',
+      },
+    ],
+  },
+  {
+    slug: 'ebay-photo-size-and-rules',
+    author: 'ehtisham',
+    title: 'eBay Photo Size and Picture Rules for Sellers (2026)',
+    description:
+      'eBay photo size: 500 px minimum, 1600 × 1600 px recommended, 12 MB per file, 24 photos. Plus the picture rules on borders, text, watermarks and stock photos.',
+    h1: 'eBay photo size and picture rules: what sellers need to know',
+    intro:
+      'eBay photos must be at least 500 px on the longest side, and eBay recommends 1600 × 1600 px. Each file can be up to 12 MB, and you can add up to 24 photos to a listing. You may not add borders, text, artwork or watermarks, and you may not use a stock photo for a used item. A white or plain background is recommended, not required.',
+    category: 'Selling online',
+    published: '2026-12-29',
+    updated: '2026-12-29',
+    sources: [
+      { title: 'Adding pictures to your listings - eBay Help', url: 'https://www.ebay.com/help/listings/creating-managing-listings/adding-pictures-listings?id=4148' },
+      { title: 'Picture policy - eBay Help', url: 'https://www.ebay.com/help/policies/listing-policies/picture-policy?id=4370' },
+      { title: 'Photo tips - eBay Seller Center', url: 'https://www.ebay.com/sellercenter/listings/photo-tips' },
+      { title: 'Managing images - eBay Developers Program', url: 'https://developer.ebay.com/api-docs/sell/static/inventory/managing-image-media.html' },
+    ],
+    tool: 'crop-resize',
+    toolLabel: 'Crop to 1600 × 1600',
+    body: [
+      { type: 'h2', text: 'eBay photo requirements at a glance' },
+      {
+        type: 'table',
+        caption: 'eBay picture requirements, checked on eBay’s help pages on 29 December 2026',
+        head: ['', 'eBay’s figure'],
+        rows: [
+          ['Minimum size', '500 px on the longest side'],
+          ['Recommended size', '1600 × 1600 px'],
+          ['Shape that looks best', 'Square (1:1) or 16:9'],
+          ['Largest file', '12 MB per photo'],
+          ['Largest dimensions', 'Width plus height no more than 15,000 px'],
+          ['Number of photos', 'At least 1, up to 24'],
+          ['File types', 'JPG, PNG, GIF, TIFF, BMP, WEBP, HEIC, AVIF'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Two cases differ. In a listing with several variations, such as sizes or colours, the limit is 12 photos for each variation. For vehicles, the number depends on the package you pay for.',
+      },
+      {
+        type: 'figure',
+        src: '/guides/ebay-photo-size.svg',
+        alt: 'Diagram comparing a 500 px eBay photo with a 1600 px square photo, beside a list of what eBay does not allow in pictures',
+        caption: 'The minimum and the recommended size drawn to the same scale. A 1600 px square holds about ten times as many pixels as a 500 px one.',
+        width: 1200,
+        height: 675,
+      },
+      { type: 'h2', text: 'What you cannot put in an eBay photo' },
+      {
+        type: 'ul',
+        items: [
+          'Borders around the picture.',
+          'Added text, artwork or marketing, such as “Free shipping” or “Sale”.',
+          'Watermarks of any kind, including your shop name.',
+          'Stock or catalogue photos if the item is used, damaged or faulty.',
+          'A placeholder picture that only carries a message.',
+          'A photo that does not show the item accurately.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'eBay says it may remove a listing, send a warning, or restrict or suspend an account that breaks its picture policy. The watermark rule surprises people who sell on several sites. If your pictures carry a logo for another shop, keep a clean set for eBay. Our watermark tool is not for eBay photos.',
+      },
+      { type: 'h2', text: 'Prepare a photo for eBay in five steps' },
+      {
+        type: 'ol',
+        items: [
+          'Take the picture in daylight without a flash, with the whole item in the frame and some space around it.',
+          'Crop to a square with the item in the middle.',
+          'Set the output size to 1600 × 1600 px. If your crop is smaller than that, leave it at its own size, because enlarging adds no detail.',
+          'Save it as JPG. A photo this size is normally far below the 12 MB limit.',
+          'Add it first in the listing, because the first photo is the one shoppers see in search results.',
+        ],
+      },
+      {
+        type: 'cta',
+        text: 'Choose 1:1 and type 1600 in both output boxes. It runs in your browser, so the photo is not uploaded to us.',
+        href: '/tool/crop-resize',
+        label: 'Open the crop tool',
+      },
+      { type: 'h2', text: 'Do you need a white background?' },
+      {
+        type: 'p',
+        text: 'No. eBay’s advice is an uncluttered space and a neutral backdrop. It says white is generally best, and that a darker background can suit shiny things such as jewellery. Replacing the background is allowed, and eBay’s own app has a tool for it. What matters is that the item itself still looks the way it does in real life.',
+      },
+      {
+        type: 'p',
+        text: 'Be careful with used items. A background remover can also wipe out a frayed edge, a missing corner or a pale label. Compare the result with the original before you list it, and include at least one untouched photo.',
+      },
+      {
+        type: 'cta',
+        text: 'Want a clean white backdrop for the main photo?',
+        href: '/product-photo-white-background',
+        label: 'Make the background white',
+      },
+      { type: 'h2', text: 'Which photos to include' },
+      {
+        type: 'ol',
+        items: [
+          'The whole item from the front, centred. Show only the version you are selling.',
+          'The back and the sides.',
+          'Labels, model numbers and size tags, close enough to read.',
+          'Every mark, scratch or worn area. eBay asks for close-ups of damage, and they help you if a buyer complains later.',
+          'Everything that is in the box, laid out together.',
+          'Something that shows the scale, such as a ruler beside the item.',
+        ],
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the best size for eBay photos?',
+        a: '1600 × 1600 px, which is the size eBay recommends. The minimum is 500 px on the longest side.',
+      },
+      {
+        q: 'How many photos can I add to an eBay listing?',
+        a: 'Up to 24 in most categories, at no cost. Listings with variations allow 12 photos per variation, and vehicle listings depend on the package.',
+      },
+      {
+        q: 'Are watermarks allowed on eBay?',
+        a: 'No. The picture policy bans watermarks of any type, including ones that show who owns the photo.',
+      },
+      {
+        q: 'Can I use stock photos on eBay?',
+        a: 'Not for used, damaged or faulty items. You need to show the actual item.',
+      },
+      {
+        q: 'Why will eBay not accept my picture?',
+        a: 'Check that it is at least 500 px on the longest side, no larger than 12 MB, and in a supported format such as JPG or PNG.',
+      },
+    ],
+  },
+  {
+    slug: 'canada-passport-photo-size',
+    author: 'ehtisham',
+    title: 'Canada Passport Photo Size: mm, Inches, Pixels (2026)',
+    description:
+      'Canadian passport photo size: 50 × 70 mm, face 31 to 36 mm. Digital renewal specs in pixels, who must take the photo, what goes on the back, and editing rules.',
+    h1: 'Canada passport photo size and requirements',
+    intro:
+      'A Canadian passport photo is 50 mm wide and 70 mm high (2 × 2¾ inches), and the face must measure 31 to 36 mm from chin to crown. You need two identical prints, taken in the last six months by a commercial photographer. For an online renewal you also need a digital copy: a JPG from 1,200 × 1,800 to 3,000 × 4,500 px, between 200 KB and 5 MB. You cannot take or edit the photo yourself.',
+    category: 'ID photos',
+    published: '2026-12-29',
+    updated: '2026-12-29',
+    sources: [
+      { title: 'Passport photos - Government of Canada', url: 'https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html' },
+    ],
+    tool: 'crop-resize',
+    toolLabel: 'Crop a photo for other forms',
+    body: [
+      { type: 'h2', text: 'Canadian passport photo size at a glance' },
+      {
+        type: 'table',
+        caption: 'Canadian passport photo requirements, checked on Canada.ca on 29 December 2026',
+        head: ['', 'Printed photo', 'Digital photo for online renewal'],
+        rows: [
+          ['Size', '50 × 70 mm (2 × 2¾ in)', '1,200 × 1,800 px to 3,000 × 4,500 px'],
+          ['Face, chin to crown', '31 to 36 mm', '45% to 50% of the photo’s height'],
+          ['File', 'Two identical prints', 'JPG, 200 KB to 5 MB'],
+          ['Taken by', 'Commercial photographer', 'Commercial photographer, in person'],
+          ['Age of photo', '6 months at most', '6 months at most'],
+          ['Background', 'Plain white or light-coloured', 'Same as printed'],
+          ['Colour', 'Colour or black and white', 'Colour or black and white'],
+          ['Editing', 'Not allowed', 'Not allowed'],
+        ],
+      },
+      {
+        type: 'figure',
+        src: '/guides/canada-passport-photo.svg',
+        alt: 'Diagram of a Canadian passport photo, 50 mm wide and 70 mm high, with the face marked as 31 to 36 mm from chin to crown',
+        caption: 'The printed photo. Measure the face from the chin to the crown, not the whole head and shoulders.',
+        width: 1200,
+        height: 675,
+      },
+      { type: 'h2', text: 'You cannot take this photo at home' },
+      {
+        type: 'p',
+        text: 'This is the main difference from a US or UK application. The Government of Canada tells you to go to a commercial photographer or photo studio, and says photos printed at home are not accepted. The prints must be on plain, high-quality photographic paper.',
+      },
+      {
+        type: 'p',
+        text: 'Editing is ruled out as well. The official list covers changes to colour, brightness and sharpness, cropping around the head and shoulders, fixing glare or red eyes, removing marks, changing the background, filters and AI tools. An altered photo means the application is rejected. So do not use our background remover, or any other tool on this site, for a Canadian passport photo.',
+      },
+      { type: 'h2', text: 'What to check before you leave the studio' },
+      {
+        type: 'ul',
+        items: [
+          'Two prints that are exactly the same.',
+          'A face height between 31 and 36 mm. Measure it with a ruler from the chin to the crown.',
+          'The studio’s name, its full address and the date on the back of one print.',
+          'No shadows on the face or behind it, and no glare on glasses.',
+          'A digital copy as well, if you plan to renew online. Ask for the original file from the camera, not a scan of the print.',
+        ],
+      },
+      { type: 'h2', text: 'What goes on the back' },
+      {
+        type: 'p',
+        text: 'The photographer writes or stamps the date the photo was taken and the studio’s name and full address on the back of one photo. If your application needs a guarantor, that person writes on the back that it is a true likeness of you, adds your name and signs. The official page gives the exact sentence. Adults who are renewing do not need a guarantor.',
+      },
+      { type: 'h2', text: 'The digital photo for an online renewal' },
+      {
+        type: 'p',
+        text: 'The digital photo is in addition to a printed copy, not instead of it. It must be upright, with a 3:2 shape, and saved straight from the camera’s original file. The face takes up 45% to 50% of the height. In a photo 1,800 px high that is 810 to 900 px, and in one 4,500 px high it is 2,025 to 2,250 px.',
+      },
+      {
+        type: 'p',
+        text: 'When you upload it you also give the photographer’s or studio’s name, their address and the date. The studio can send you the file by email, USB stick or a cloud link.',
+      },
+      { type: 'h2', text: 'Glasses, head coverings and expression' },
+      {
+        type: 'ul',
+        items: [
+          'Expression: neutral, with the mouth closed and the eyes open, looking straight at the camera.',
+          'Glasses: allowed if the eyes are clearly visible and there is no glare. Sunglasses and tinted lenses are not allowed, even on prescription.',
+          'Head coverings: only if worn every day for religious or medical reasons. The whole face must show, with no shadows on it.',
+          'Hair: up or down is fine, as long as the edges of the face can be seen.',
+        ],
+      },
+      { type: 'h2', text: 'Children and newborns' },
+      {
+        type: 'p',
+        text: 'A child’s photo is the same size, with the same 31 to 36 mm face height. No hands may show, neither yours nor the child’s. A newborn can be photographed in a car seat with a white blanket behind the head. The rules allow some leeway for a baby’s expression.',
+      },
+      { type: 'h2', text: 'Canada, US and UK compared' },
+      {
+        type: 'table',
+        caption: 'Printed passport photos in three countries',
+        head: ['', 'Canada', 'United States', 'United Kingdom'],
+        rows: [
+          ['Size', '50 × 70 mm', '51 × 51 mm (2 × 2 in)', '35 × 45 mm'],
+          ['Head height', '31 to 36 mm', '25 to 35 mm', '29 to 34 mm'],
+          ['Photo no older than', '6 months', '6 months', '1 month'],
+        ],
+      },
+      {
+        type: 'cta',
+        text: 'Applying for a US passport? The photo is square, and you are allowed to take it yourself.',
+        href: '/guides/us-passport-photo-requirements',
+        label: 'Read the US guide',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What size is a Canadian passport photo in inches?',
+        a: '2 inches wide and 2¾ inches high, which is 50 × 70 mm. The face must be 1¼ to 1 7/16 inches from chin to crown.',
+      },
+      {
+        q: 'What size is a Canadian passport photo in pixels?',
+        a: 'For an online renewal, at least 1,200 × 1,800 px and no more than 3,000 × 4,500 px. For printed photos the government gives sizes in millimetres and inches only.',
+      },
+      {
+        q: 'Can I take my own Canadian passport photo?',
+        a: 'No. Printed and digital photos both have to be taken by a commercial photographer, and home-printed photos are not accepted.',
+      },
+      {
+        q: 'Can I use a US passport photo for a Canadian passport?',
+        a: 'No. A US photo is a 2 × 2 inch square. A Canadian one is 2 × 2¾ inches and also needs the photographer’s details on the back.',
+      },
+      {
+        q: 'Can I wear glasses in a Canadian passport photo?',
+        a: 'Yes, if your eyes are clearly visible and there is no glare. Tinted lenses are not accepted.',
+      },
+    ],
+  },
+  {
+    slug: 'favicon-size',
+    author: 'ehtisham',
+    title: 'Favicon Size Guide: Which Sizes You Need in 2026',
+    description:
+      'The favicon sizes a website needs: 48 px or more for Google, 180 px for iPhone, 192 and 512 px for Android, and 512 px for WordPress, with the HTML to copy.',
+    h1: 'Favicon size: which sizes and formats your website needs',
+    intro:
+      'Most websites need four square icons: one of at least 48 × 48 px for browser tabs and Google Search, a 180 × 180 px icon for iPhone home screens, and 192 × 192 and 512 × 512 px icons for Android. If you use WordPress, upload one square PNG of 512 × 512 px and you are finished. Design at 512 px or larger and make the small sizes from it.',
+    category: 'Resizing',
+    published: '2026-12-29',
+    updated: '2026-12-29',
+    sources: [
+      { title: 'Define a favicon to show in search results - Google Search Central', url: 'https://developers.google.com/search/docs/appearance/favicon-in-search' },
+      { title: 'Configuring web applications - Apple Developer (archive)', url: 'https://developer.apple.com/library/archive/documentation/AppleApplications/Reference/SafariWebContent/ConfiguringWebApplications/ConfiguringWebApplications.html' },
+      { title: 'Add a web app manifest - web.dev', url: 'https://web.dev/articles/add-manifest' },
+      { title: 'Adaptive icon support with maskable icons - web.dev', url: 'https://web.dev/articles/maskable-icon' },
+      { title: 'Creating a favicon - WordPress.org', url: 'https://wordpress.org/documentation/article/creating-a-favicon/' },
+    ],
+    tool: 'crop-resize',
+    toolLabel: 'Make a square icon',
+    body: [
+      { type: 'h2', text: 'Favicon sizes at a glance' },
+      {
+        type: 'table',
+        caption: 'Icon sizes and where they are used, checked on 29 December 2026',
+        head: ['Size', 'Used for', 'Format'],
+        rows: [
+          ['48 × 48 px or larger', 'Google Search results, browser tabs', 'PNG or ICO'],
+          ['180 × 180 px', 'iPhone home screen (apple-touch-icon)', 'PNG'],
+          ['192 × 192 px', 'Android home screen, through the manifest', 'PNG'],
+          ['512 × 512 px', 'Android start screen, through the manifest', 'PNG'],
+          ['512 × 512 px', 'WordPress Site Icon', 'PNG'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'A browser tab shows the icon at about 16 px, or 32 px on a high-resolution screen. You do not have to supply those sizes, because browsers shrink a larger icon. Supply them only if you want to draw a simpler version by hand for tiny sizes.',
+      },
+      {
+        type: 'figure',
+        src: '/guides/favicon-sizes.svg',
+        alt: 'Diagram showing the same icon at 512, 192, 180 and 48 pixels, and how it looks at 16 pixels in a browser tab',
+        caption: 'Our own icon at the sizes a site needs, drawn to scale. At 16 px only a simple shape is still readable.',
+        width: 1200,
+        height: 675,
+      },
+      { type: 'h2', text: 'What Google asks for' },
+      {
+        type: 'ul',
+        items: [
+          'The icon must be square and at least 8 × 8 px. Google recommends larger than 48 × 48 px.',
+          'Accepted formats include PNG, ICO, GIF and JPEG.',
+          'One icon for each hostname. A folder such as example.com/shop cannot have its own, but shop.example.com can.',
+          'Google must be allowed to fetch both your home page and the icon file, so check that robots.txt does not block either.',
+          'Keep the icon at the same address. Do not rename the file each time you update it.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'A new icon can take from several days to several weeks to appear in search results. You can ask Google to look at your home page again with the URL Inspection tool in Search Console. Google does not promise to show an icon even if you follow every rule.',
+      },
+      { type: 'h2', text: 'The HTML to copy' },
+      {
+        type: 'p',
+        text: 'Put these lines between <head> and </head> on every page, and change the file names to yours:',
+      },
+      {
+        type: 'ul',
+        items: [
+          '<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">',
+          '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">',
+          '<link rel="manifest" href="/site.webmanifest">',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'The manifest is a small text file that lists your 192 px and 512 px icons. Leave out the old rel="shortcut icon" form. MDN says it must not be used any more, although Google still accepts it.',
+      },
+      { type: 'h2', text: 'How to make the icons from your logo' },
+      {
+        type: 'ol',
+        items: [
+          'Start with the largest version of your logo. If it is a wide wordmark, use only the symbol or the first letter.',
+          'Crop it to a square (1:1) and set the output size to 512 × 512 px. Save it as PNG.',
+          'Make the 192, 180 and 96 px versions from the same 512 px file, not from each other.',
+          'Look at the smallest one at its real size, on a light and a dark background. If you cannot tell what it is, remove detail or make the lines thicker.',
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Our crop tool saves PNG, JPG and WEBP, but not ICO. You rarely need ICO now, because browsers and Google both accept PNG.',
+      },
+      {
+        type: 'cta',
+        text: 'Choose 1:1, type the size you need and download a PNG.',
+        href: '/tool/crop-resize',
+        label: 'Open the crop tool',
+      },
+      { type: 'h2', text: 'Transparent or solid background?' },
+      {
+        type: 'p',
+        text: 'A transparent PNG is fine in a browser tab, but test it on a dark theme, where a black logo disappears. For the iPhone icon, use a solid background and leave no transparent areas. For Android, a “maskable” icon also needs a solid background, because phones cut it into circles and other shapes. Keep the important part inside a centred circle that is 80% of the icon’s width.',
+      },
+      {
+        type: 'cta',
+        text: 'Logo stuck on a white box? Remove the background first.',
+        href: '/remove-background-from-logo',
+        label: 'Remove a logo background',
+      },
+      { type: 'h2', text: 'How large should the files be?' },
+      {
+        type: 'table',
+        caption: 'File size of our own icon, saved as PNG on 29 December 2026',
+        head: ['Icon size', 'File size'],
+        rows: [
+          ['16 × 16 px', '0.4 KB'],
+          ['48 × 48 px', '1 KB'],
+          ['96 × 96 px', '2.1 KB'],
+          ['180 × 180 px', '4.2 KB'],
+          ['192 × 192 px', '4.6 KB'],
+          ['512 × 512 px', '16.9 KB'],
+        ],
+      },
+      {
+        type: 'p',
+        text: 'Flat colours and simple shapes stay this small. If your 48 px icon is more than a few kilobytes, it probably contains a photo or a gradient that nobody can see at that size.',
+      },
+      { type: 'h2', text: 'Add a favicon in WordPress' },
+      {
+        type: 'p',
+        text: 'In WordPress 6.5 and later, go to Settings > General and choose a Site Icon. In versions 4.3 to 6.4, use Appearance > Customize > Site Identity. WordPress asks for a square image of at least 512 × 512 px and recommends PNG.',
+      },
+    ],
+    faqs: [
+      {
+        q: 'What is the best size for a favicon?',
+        a: 'If you make only one, make a 512 × 512 px square PNG. For a hand-coded site, add 96 px for tabs and Google, 180 px for iPhone, and 192 px and 512 px for Android.',
+      },
+      {
+        q: 'Should a favicon be PNG or ICO?',
+        a: 'PNG works in modern browsers and in Google Search. ICO is worth adding only for very old software that looks for /favicon.ico.',
+      },
+      {
+        q: 'Why is my favicon not showing in Google?',
+        a: 'It may not have been crawled yet, which can take several weeks. Check that the icon is square, that robots.txt does not block it, and that your home page links to it.',
+      },
+      {
+        q: 'What size is a WordPress favicon?',
+        a: 'At least 512 × 512 px and square. PNG is the recommended format.',
+      },
+      {
+        q: 'Can a favicon be transparent?',
+        a: 'Yes, for browser tabs. Use a solid background for the iPhone and maskable Android icons.',
+      },
+    ],
+  },
 ];
 
 export const guideBySlug = (slug: string) => GUIDES.find((g) => g.slug === slug);
